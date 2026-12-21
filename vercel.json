@@ -1,0 +1,37 @@
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/health",
+      "destination": "/api/services/health"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/satellite",
+      "destination": "/dashboard/fields#field-map",
+      "permanent": false
+    }
+  ],
+  "crons": [],
+  "buildCommand": "node release-check.mjs && npm run build",
+  "installCommand": "npm ci --no-audit --no-fund"
+}

@@ -1,0 +1,15 @@
+{
+  "project": "adham-agritech",
+  "deployment_id": "dpl_24vWNh4PhtorAMUHowRgawxom1rz",
+  "production_env_file": "../.env.production.local",
+  "vercel_pull_note": "Vercel CLI marked 42 secret values as [SENSITIVE].",
+  "decrypted_values_available": [
+    "NEXT_PUBLIC_AGRITECH_ARCGIS_IMAGERY_KEY",
+    "NEXT_PUBLIC_AGRITECH_GEOAPIFY_MAP_KEY"
+  ],
+  "withheld_secret_values": 42,
+  "notes": [
+    "No secret values are committed.",
+    "Mapbox browser/server tokens, Supabase service role, Groq, CDSE and other sensitive values require secure re-entry/rotation or approved retrieval."
+  ]
+}

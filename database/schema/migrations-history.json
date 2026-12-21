@@ -1,0 +1,80 @@
+{
+  "migrations": [
+    {
+      "version": "20260214225500",
+      "name": "adham_agritech_v2"
+    },
+    {
+      "version": "202603010001",
+      "name": "init"
+    },
+    {
+      "version": "202603010002",
+      "name": "performance_retention"
+    },
+    {
+      "version": "202603010003",
+      "name": "production_readiness"
+    },
+    {
+      "version": "202603010004",
+      "name": "rls_policies"
+    },
+    {
+      "version": "202603010005",
+      "name": "security_scheduler"
+    },
+    {
+      "version": "202603010006",
+      "name": "agritech_existing_schema_integration"
+    },
+    {
+      "version": "20261125164324",
+      "name": "mvp_rpc_access_hardening"
+    },
+    {
+      "version": "20261125164415",
+      "name": "mvp_tenant_and_field_geometry"
+    },
+    {
+      "version": "20261125165855",
+      "name": "mvp_observation_storage"
+    },
+    {
+      "version": "20261126102811",
+      "name": "mvp_private_assistant_history"
+    },
+    {
+      "version": "20261126103717",
+      "name": "field_scouting_notes"
+    },
+    {
+      "version": "20261126130145",
+      "name": "scouting_visit_follow_up"
+    },
+    {
+      "version": "20261126142929",
+      "name": "daily_field_refresh"
+    },
+    {
+      "version": "20261126144326",
+      "name": "field_refresh_free_limits"
+    },
+    {
+      "version": "20261126144826",
+      "name": "scheduled_field_interpretations"
+    },
+    {
+      "version": "20261126145610",
+      "name": "automatic_interpretation_billing_gate"
+    },
+    {
+      "version": "20261126150730",
+      "name": "provider_rate_limit_retry"
+    },
+    {
+      "version": "20261130155020",
+      "name": "shared_agronomy_memory_and_reviewed_references"
+    }
+  ]
+}

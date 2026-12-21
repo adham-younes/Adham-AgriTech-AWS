@@ -1,0 +1,6961 @@
+{
+  "tables": [
+    {
+      "name": "public.tenants",
+      "rls_enabled": true,
+      "rows": 3,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "name",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "region",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "country_code",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "market_segment",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'B2B2F'::text"
+        },
+        {
+          "name": "pilot_package",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'pilot_3_months'::text"
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "soil_tests_tenant_id_fkey",
+          "source_table": "public.soil_tests",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "memberships_tenant_id_fkey",
+          "source_table": "public.memberships",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "farms_tenant_id_fkey",
+          "source_table": "public.farms",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "fields_tenant_id_fkey",
+          "source_table": "public.fields",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "sites_tenant_id_fkey",
+          "source_table": "public.sites",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "greenhouses_tenant_id_fkey",
+          "source_table": "public.greenhouses",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "zones_tenant_id_fkey",
+          "source_table": "public.zones",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "gateways_tenant_id_fkey",
+          "source_table": "public.gateways",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "sensors_tenant_id_fkey",
+          "source_table": "public.sensors",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "devices_tenant_id_fkey",
+          "source_table": "public.devices",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "device_tokens_tenant_id_fkey",
+          "source_table": "public.device_tokens",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "sensor_readings_tenant_id_fkey",
+          "source_table": "public.sensor_readings",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "irrigation_events_tenant_id_fkey",
+          "source_table": "public.irrigation_events",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "fertigation_events_tenant_id_fkey",
+          "source_table": "public.fertigation_events",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "ndvi_records_tenant_id_fkey",
+          "source_table": "public.ndvi_records",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "weather_forecasts_tenant_id_fkey",
+          "source_table": "public.weather_forecasts",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "alerts_tenant_id_fkey",
+          "source_table": "public.alerts",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "incidents_tenant_id_fkey",
+          "source_table": "public.incidents",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "incident_actions_tenant_id_fkey",
+          "source_table": "public.incident_actions",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "work_orders_tenant_id_fkey",
+          "source_table": "public.work_orders",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "work_order_tasks_tenant_id_fkey",
+          "source_table": "public.work_order_tasks",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "work_order_assignments_tenant_id_fkey",
+          "source_table": "public.work_order_assignments",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "job_runs_tenant_id_fkey",
+          "source_table": "public.job_runs",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "data_quality_events_tenant_id_fkey",
+          "source_table": "public.data_quality_events",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "audit_events_tenant_id_fkey",
+          "source_table": "public.audit_events",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "plans_tenant_id_fkey",
+          "source_table": "public.plans",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "subscriptions_tenant_id_fkey",
+          "source_table": "public.subscriptions",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "invoices_tenant_id_fkey",
+          "source_table": "public.invoices",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "usage_events_tenant_id_fkey",
+          "source_table": "public.usage_events",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "knowledge_documents_tenant_id_fkey",
+          "source_table": "public.knowledge_documents",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "knowledge_chunks_tenant_id_fkey",
+          "source_table": "public.knowledge_chunks",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "ai_conversations_tenant_id_fkey",
+          "source_table": "public.ai_conversations",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "ai_messages_tenant_id_fkey",
+          "source_table": "public.ai_messages",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "reports_tenant_id_fkey",
+          "source_table": "public.reports",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.memberships",
+      "rls_enabled": true,
+      "rows": 2,
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "role",
+          "data_type": "USER-DEFINED",
+          "format": "membership_role_enum",
+          "options": [
+            "updatable"
+          ],
+          "enums": [
+            "owner",
+            "ops_manager",
+            "agronomist",
+            "viewer"
+          ]
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "user_id",
+        "tenant_id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "memberships_user_id_fkey",
+          "source_table": "public.memberships",
+          "source_columns": [
+            "user_id"
+          ],
+          "target_table": "auth.users",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "memberships_tenant_id_fkey",
+          "source_table": "public.memberships",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.farms",
+      "rls_enabled": true,
+      "rows": 4,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "name",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "location_name",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "org_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "country",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "governorate",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "location_lat",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "location_lng",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "mvp_fields_farm_tenant_fk",
+          "source_table": "public.fields",
+          "source_columns": [
+            "farm_id",
+            "tenant_id"
+          ],
+          "target_table": "public.farms",
+          "target_columns": [
+            "id",
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "weather_forecasts_farm_id_fkey",
+          "source_table": "public.weather_forecasts",
+          "source_columns": [
+            "farm_id"
+          ],
+          "target_table": "public.farms",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "fields_farm_id_fkey",
+          "source_table": "public.fields",
+          "source_columns": [
+            "farm_id"
+          ],
+          "target_table": "public.farms",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "farms_tenant_id_fkey",
+          "source_table": "public.farms",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.fields",
+      "rls_enabled": true,
+      "rows": 4,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "farm_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "name",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "boundary",
+          "data_type": "USER-DEFINED",
+          "format": "geometry",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "area_ha",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "soil_type",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "current_crop",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "geometry",
+          "data_type": "jsonb",
+          "format": "jsonb",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "centroid_lat",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "centroid_lng",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "crop_type",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "planting_date",
+          "data_type": "date",
+          "format": "date",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "irrigation_method",
+          "data_type": "USER-DEFINED",
+          "format": "irrigation_method",
+          "options": [
+            "nullable",
+            "updatable"
+          ],
+          "default_value": "'other'::irrigation_method",
+          "enums": [
+            "flood",
+            "drip",
+            "sprinkler",
+            "other"
+          ]
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "field_refresh_status_field_id_tenant_id_fkey",
+          "source_table": "public.field_refresh_status",
+          "source_columns": [
+            "field_id",
+            "tenant_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id",
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "field_scouting_notes_field_tenant_fk",
+          "source_table": "public.field_scouting_notes",
+          "source_columns": [
+            "field_id",
+            "tenant_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id",
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "mvp_observation_field_fk",
+          "source_table": "public.mvp_observations",
+          "source_columns": [
+            "field_id",
+            "tenant_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id",
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "mvp_soil_field_tenant_fk",
+          "source_table": "public.soil_tests",
+          "source_columns": [
+            "field_id",
+            "tenant_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id",
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "mvp_ndvi_field_tenant_fk",
+          "source_table": "public.ndvi_records",
+          "source_columns": [
+            "field_id",
+            "tenant_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id",
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "mvp_fields_farm_tenant_fk",
+          "source_table": "public.fields",
+          "source_columns": [
+            "farm_id",
+            "tenant_id"
+          ],
+          "target_table": "public.farms",
+          "target_columns": [
+            "id",
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "irrigation_events_field_id_fkey",
+          "source_table": "public.irrigation_events",
+          "source_columns": [
+            "field_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "irrigation_recommendations_daily_field_id_fkey",
+          "source_table": "public.irrigation_recommendations_daily",
+          "source_columns": [
+            "field_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "weather_snapshots_daily_field_id_fkey",
+          "source_table": "public.weather_snapshots_daily",
+          "source_columns": [
+            "field_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "alerts_field_id_fkey",
+          "source_table": "public.alerts",
+          "source_columns": [
+            "field_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "satellite_ndvi_timeseries_field_id_fkey",
+          "source_table": "public.satellite_ndvi_timeseries",
+          "source_columns": [
+            "field_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "soil_tests_field_id_fkey",
+          "source_table": "public.soil_tests",
+          "source_columns": [
+            "field_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "ai_work_field_id_tenant_id_fkey",
+          "source_table": "field_scheduler.ai_work",
+          "source_columns": [
+            "field_id",
+            "tenant_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id",
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "field_observation_interpretations_field_id_tenant_id_fkey",
+          "source_table": "public.field_observation_interpretations",
+          "source_columns": [
+            "field_id",
+            "tenant_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id",
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "deliveries_field_id_fkey",
+          "source_table": "field_scheduler.deliveries",
+          "source_columns": [
+            "field_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "work_field_id_tenant_id_fkey",
+          "source_table": "field_scheduler.work",
+          "source_columns": [
+            "field_id",
+            "tenant_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id",
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "agro_memory_submissions_field_id_fkey",
+          "source_table": "public.agro_memory_submissions",
+          "source_columns": [
+            "field_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "fields_tenant_id_fkey",
+          "source_table": "public.fields",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "fields_farm_id_fkey",
+          "source_table": "public.fields",
+          "source_columns": [
+            "farm_id"
+          ],
+          "target_table": "public.farms",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "ndvi_records_field_id_fkey",
+          "source_table": "public.ndvi_records",
+          "source_columns": [
+            "field_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "sensors_field_id_fkey",
+          "source_table": "public.sensors",
+          "source_columns": [
+            "field_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.sites",
+      "rls_enabled": true,
+      "rows": 1,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "name",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "location_name",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "gateways_site_id_fkey",
+          "source_table": "public.gateways",
+          "source_columns": [
+            "site_id"
+          ],
+          "target_table": "public.sites",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "sites_tenant_id_fkey",
+          "source_table": "public.sites",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "greenhouses_site_id_fkey",
+          "source_table": "public.greenhouses",
+          "source_columns": [
+            "site_id"
+          ],
+          "target_table": "public.sites",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.greenhouses",
+      "rls_enabled": true,
+      "rows": 1,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "site_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "name",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "greenhouse_type",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "greenhouses_tenant_id_fkey",
+          "source_table": "public.greenhouses",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "zones_greenhouse_id_fkey",
+          "source_table": "public.zones",
+          "source_columns": [
+            "greenhouse_id"
+          ],
+          "target_table": "public.greenhouses",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "greenhouses_site_id_fkey",
+          "source_table": "public.greenhouses",
+          "source_columns": [
+            "site_id"
+          ],
+          "target_table": "public.sites",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.zones",
+      "rls_enabled": true,
+      "rows": 1,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "greenhouse_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "name",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "area_m2",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "irrigation_events_zone_id_fkey",
+          "source_table": "public.irrigation_events",
+          "source_columns": [
+            "zone_id"
+          ],
+          "target_table": "public.zones",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "fertigation_events_zone_id_fkey",
+          "source_table": "public.fertigation_events",
+          "source_columns": [
+            "zone_id"
+          ],
+          "target_table": "public.zones",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "alerts_zone_id_fkey",
+          "source_table": "public.alerts",
+          "source_columns": [
+            "zone_id"
+          ],
+          "target_table": "public.zones",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "zones_tenant_id_fkey",
+          "source_table": "public.zones",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "zones_greenhouse_id_fkey",
+          "source_table": "public.zones",
+          "source_columns": [
+            "greenhouse_id"
+          ],
+          "target_table": "public.greenhouses",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "sensors_zone_id_fkey",
+          "source_table": "public.sensors",
+          "source_columns": [
+            "zone_id"
+          ],
+          "target_table": "public.zones",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.gateways",
+      "rls_enabled": true,
+      "rows": 0,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "site_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "serial_number",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable",
+            "unique"
+          ]
+        },
+        {
+          "name": "connectivity",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "status",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'active'::text"
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "sensors_gateway_id_fkey",
+          "source_table": "public.sensors",
+          "source_columns": [
+            "gateway_id"
+          ],
+          "target_table": "public.gateways",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "devices_gateway_id_fkey",
+          "source_table": "public.devices",
+          "source_columns": [
+            "gateway_id"
+          ],
+          "target_table": "public.gateways",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "gateways_tenant_id_fkey",
+          "source_table": "public.gateways",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "gateways_site_id_fkey",
+          "source_table": "public.gateways",
+          "source_columns": [
+            "site_id"
+          ],
+          "target_table": "public.sites",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.sensors",
+      "rls_enabled": true,
+      "rows": 1,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "gateway_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "field_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "zone_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "type",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "unit",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "meta_json",
+          "data_type": "jsonb",
+          "format": "jsonb",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'{}'::jsonb"
+        },
+        {
+          "name": "installed_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "devices_sensor_id_fkey",
+          "source_table": "public.devices",
+          "source_columns": [
+            "sensor_id"
+          ],
+          "target_table": "public.sensors",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "data_quality_events_sensor_id_fkey",
+          "source_table": "public.data_quality_events",
+          "source_columns": [
+            "sensor_id"
+          ],
+          "target_table": "public.sensors",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "sensors_gateway_id_fkey",
+          "source_table": "public.sensors",
+          "source_columns": [
+            "gateway_id"
+          ],
+          "target_table": "public.gateways",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "sensors_tenant_id_fkey",
+          "source_table": "public.sensors",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "sensors_field_id_fkey",
+          "source_table": "public.sensors",
+          "source_columns": [
+            "field_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "sensors_zone_id_fkey",
+          "source_table": "public.sensors",
+          "source_columns": [
+            "zone_id"
+          ],
+          "target_table": "public.zones",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "sensor_readings_sensor_id_fkey",
+          "source_table": "public.sensor_readings",
+          "source_columns": [
+            "sensor_id"
+          ],
+          "target_table": "public.sensors",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.devices",
+      "rls_enabled": true,
+      "rows": 1,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "gateway_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "sensor_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "serial_number",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable",
+            "unique"
+          ]
+        },
+        {
+          "name": "device_type",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "status",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'active'::text"
+        },
+        {
+          "name": "last_seen_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "devices_tenant_id_fkey",
+          "source_table": "public.devices",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "device_tokens_device_id_fkey",
+          "source_table": "public.device_tokens",
+          "source_columns": [
+            "device_id"
+          ],
+          "target_table": "public.devices",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "devices_sensor_id_fkey",
+          "source_table": "public.devices",
+          "source_columns": [
+            "sensor_id"
+          ],
+          "target_table": "public.sensors",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "devices_gateway_id_fkey",
+          "source_table": "public.devices",
+          "source_columns": [
+            "gateway_id"
+          ],
+          "target_table": "public.gateways",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.device_tokens",
+      "rls_enabled": true,
+      "rows": 1,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "device_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "token_hash",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "is_active",
+          "data_type": "boolean",
+          "format": "bool",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "true"
+        },
+        {
+          "name": "expires_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "last_used_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "device_tokens_device_id_fkey",
+          "source_table": "public.device_tokens",
+          "source_columns": [
+            "device_id"
+          ],
+          "target_table": "public.devices",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "device_tokens_tenant_id_fkey",
+          "source_table": "public.device_tokens",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.sensor_readings",
+      "rls_enabled": true,
+      "rows": 12,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "sensor_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "ts",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "value",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "quality_flag",
+          "data_type": "USER-DEFINED",
+          "format": "quality_flag_enum",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'OK'::quality_flag_enum",
+          "enums": [
+            "OK",
+            "OUTLIER",
+            "STALE",
+            "MISSING",
+            "CALIBRATION_REQUIRED",
+            "SENSOR_OFFLINE"
+          ]
+        },
+        {
+          "name": "source",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'simulated'::text"
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "sensor_readings_sensor_id_fkey",
+          "source_table": "public.sensor_readings",
+          "source_columns": [
+            "sensor_id"
+          ],
+          "target_table": "public.sensors",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "sensor_readings_tenant_id_fkey",
+          "source_table": "public.sensor_readings",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.irrigation_events",
+      "rls_enabled": true,
+      "rows": 0,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "zone_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "field_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "ts",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "volume_liters",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "source",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'manual'::text"
+        },
+        {
+          "name": "notes",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "irrigation_events_field_id_fkey",
+          "source_table": "public.irrigation_events",
+          "source_columns": [
+            "field_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "irrigation_events_zone_id_fkey",
+          "source_table": "public.irrigation_events",
+          "source_columns": [
+            "zone_id"
+          ],
+          "target_table": "public.zones",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "irrigation_events_tenant_id_fkey",
+          "source_table": "public.irrigation_events",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.fertigation_events",
+      "rls_enabled": true,
+      "rows": 0,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "zone_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "ts",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "recipe_name",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "ec_ds_m",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "ph",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "notes",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "fertigation_events_tenant_id_fkey",
+          "source_table": "public.fertigation_events",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "fertigation_events_zone_id_fkey",
+          "source_table": "public.fertigation_events",
+          "source_columns": [
+            "zone_id"
+          ],
+          "target_table": "public.zones",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.soil_tests",
+      "rls_enabled": true,
+      "rows": 0,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "field_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "sample_date",
+          "data_type": "date",
+          "format": "date",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "ph",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "ec_ds_m",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "n",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "p",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "k",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "om_pct",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "soil_tests_field_id_fkey",
+          "source_table": "public.soil_tests",
+          "source_columns": [
+            "field_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "soil_tests_tenant_id_fkey",
+          "source_table": "public.soil_tests",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "mvp_soil_field_tenant_fk",
+          "source_table": "public.soil_tests",
+          "source_columns": [
+            "field_id",
+            "tenant_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id",
+            "tenant_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.ndvi_records",
+      "rls_enabled": true,
+      "rows": 1,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "field_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "obs_date",
+          "data_type": "date",
+          "format": "date",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "ndvi_mean",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "evi_mean",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "valid_pixel_ratio",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "cloud_fraction",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "cloud_cover",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "data_source",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'mock'::text"
+        },
+        {
+          "name": "scene_id",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "image_ref",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "aoi_hash",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "processing_version",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'v1'::text"
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "ndvi_records_field_id_fkey",
+          "source_table": "public.ndvi_records",
+          "source_columns": [
+            "field_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "ndvi_records_tenant_id_fkey",
+          "source_table": "public.ndvi_records",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "mvp_ndvi_field_tenant_fk",
+          "source_table": "public.ndvi_records",
+          "source_columns": [
+            "field_id",
+            "tenant_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id",
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "data_quality_events_ndvi_record_id_fkey",
+          "source_table": "public.data_quality_events",
+          "source_columns": [
+            "ndvi_record_id"
+          ],
+          "target_table": "public.ndvi_records",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.weather_forecasts",
+      "rls_enabled": true,
+      "rows": 1,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "farm_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "forecast_time",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "temperature_c",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "precipitation_mm",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "humidity_pct",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "wind_speed_m_s",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "provider",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "provider_payload",
+          "data_type": "jsonb",
+          "format": "jsonb",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'{}'::jsonb"
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "weather_forecasts_farm_id_fkey",
+          "source_table": "public.weather_forecasts",
+          "source_columns": [
+            "farm_id"
+          ],
+          "target_table": "public.farms",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "weather_forecasts_tenant_id_fkey",
+          "source_table": "public.weather_forecasts",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.alerts",
+      "rls_enabled": true,
+      "rows": 2,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "field_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "zone_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "severity",
+          "data_type": "USER-DEFINED",
+          "format": "alert_severity_enum",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'medium'::alert_severity_enum",
+          "enums": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        {
+          "name": "title",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "message",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "status",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'open'::text"
+        },
+        {
+          "name": "source",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "metadata",
+          "data_type": "jsonb",
+          "format": "jsonb",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'{}'::jsonb"
+        },
+        {
+          "name": "triggered_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "date",
+          "data_type": "date",
+          "format": "date",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "type",
+          "data_type": "USER-DEFINED",
+          "format": "alert_type",
+          "options": [
+            "nullable",
+            "updatable"
+          ],
+          "enums": [
+            "heat",
+            "wind",
+            "cold",
+            "ndvi_drop",
+            "water_stress",
+            "system"
+          ]
+        },
+        {
+          "name": "resolved_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "incidents_alert_id_fkey",
+          "source_table": "public.incidents",
+          "source_columns": [
+            "alert_id"
+          ],
+          "target_table": "public.alerts",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "alerts_tenant_id_fkey",
+          "source_table": "public.alerts",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "alerts_field_id_fkey",
+          "source_table": "public.alerts",
+          "source_columns": [
+            "field_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "alerts_zone_id_fkey",
+          "source_table": "public.alerts",
+          "source_columns": [
+            "zone_id"
+          ],
+          "target_table": "public.zones",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.incidents",
+      "rls_enabled": true,
+      "rows": 1,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "alert_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "title",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "description",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "status",
+          "data_type": "USER-DEFINED",
+          "format": "incident_status_enum",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'open'::incident_status_enum",
+          "enums": [
+            "open",
+            "investigating",
+            "resolved",
+            "closed"
+          ]
+        },
+        {
+          "name": "source",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "opened_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "resolved_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "incidents_alert_id_fkey",
+          "source_table": "public.incidents",
+          "source_columns": [
+            "alert_id"
+          ],
+          "target_table": "public.alerts",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "incidents_tenant_id_fkey",
+          "source_table": "public.incidents",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "work_orders_incident_id_fkey",
+          "source_table": "public.work_orders",
+          "source_columns": [
+            "incident_id"
+          ],
+          "target_table": "public.incidents",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "incident_actions_incident_id_fkey",
+          "source_table": "public.incident_actions",
+          "source_columns": [
+            "incident_id"
+          ],
+          "target_table": "public.incidents",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.incident_actions",
+      "rls_enabled": true,
+      "rows": 0,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "incident_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "actor_user_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "action_type",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "note",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "incident_actions_actor_user_id_fkey",
+          "source_table": "public.incident_actions",
+          "source_columns": [
+            "actor_user_id"
+          ],
+          "target_table": "auth.users",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "incident_actions_incident_id_fkey",
+          "source_table": "public.incident_actions",
+          "source_columns": [
+            "incident_id"
+          ],
+          "target_table": "public.incidents",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "incident_actions_tenant_id_fkey",
+          "source_table": "public.incident_actions",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.work_orders",
+      "rls_enabled": true,
+      "rows": 1,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "incident_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "title",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "description",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "status",
+          "data_type": "USER-DEFINED",
+          "format": "work_order_status_enum",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'open'::work_order_status_enum",
+          "enums": [
+            "open",
+            "in_progress",
+            "done",
+            "canceled"
+          ]
+        },
+        {
+          "name": "due_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "work_order_tasks_work_order_id_fkey",
+          "source_table": "public.work_order_tasks",
+          "source_columns": [
+            "work_order_id"
+          ],
+          "target_table": "public.work_orders",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "work_orders_incident_id_fkey",
+          "source_table": "public.work_orders",
+          "source_columns": [
+            "incident_id"
+          ],
+          "target_table": "public.incidents",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "work_orders_tenant_id_fkey",
+          "source_table": "public.work_orders",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "work_order_assignments_work_order_id_fkey",
+          "source_table": "public.work_order_assignments",
+          "source_columns": [
+            "work_order_id"
+          ],
+          "target_table": "public.work_orders",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.work_order_tasks",
+      "rls_enabled": true,
+      "rows": 0,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "work_order_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "title",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "is_done",
+          "data_type": "boolean",
+          "format": "bool",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "false"
+        },
+        {
+          "name": "done_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "evidence_image_url",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "work_order_tasks_work_order_id_fkey",
+          "source_table": "public.work_order_tasks",
+          "source_columns": [
+            "work_order_id"
+          ],
+          "target_table": "public.work_orders",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "work_order_tasks_tenant_id_fkey",
+          "source_table": "public.work_order_tasks",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.work_order_assignments",
+      "rls_enabled": true,
+      "rows": 0,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "work_order_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "assigned_user_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "assigned_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "work_order_assignments_work_order_id_fkey",
+          "source_table": "public.work_order_assignments",
+          "source_columns": [
+            "work_order_id"
+          ],
+          "target_table": "public.work_orders",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "work_order_assignments_tenant_id_fkey",
+          "source_table": "public.work_order_assignments",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "work_order_assignments_assigned_user_id_fkey",
+          "source_table": "public.work_order_assignments",
+          "source_columns": [
+            "assigned_user_id"
+          ],
+          "target_table": "auth.users",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.ingestion_jobs",
+      "rls_enabled": true,
+      "rows": 5,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "job_name",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable",
+            "unique"
+          ]
+        },
+        {
+          "name": "schedule",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "description",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "is_active",
+          "data_type": "boolean",
+          "format": "bool",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "true"
+        },
+        {
+          "name": "last_run_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "job_runs_job_id_fkey",
+          "source_table": "public.job_runs",
+          "source_columns": [
+            "job_id"
+          ],
+          "target_table": "public.ingestion_jobs",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.job_runs",
+      "rls_enabled": true,
+      "rows": 75560,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "job_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "idempotency_key",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "status",
+          "data_type": "USER-DEFINED",
+          "format": "job_status_enum",
+          "options": [
+            "updatable"
+          ],
+          "enums": [
+            "running",
+            "success",
+            "failed",
+            "skipped",
+            "retrying"
+          ]
+        },
+        {
+          "name": "started_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "finished_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "duration_ms",
+          "data_type": "integer",
+          "format": "int4",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "error_message",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "metadata",
+          "data_type": "jsonb",
+          "format": "jsonb",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'{}'::jsonb"
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "job_runs_job_id_fkey",
+          "source_table": "public.job_runs",
+          "source_columns": [
+            "job_id"
+          ],
+          "target_table": "public.ingestion_jobs",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "job_runs_tenant_id_fkey",
+          "source_table": "public.job_runs",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.data_quality_events",
+      "rls_enabled": true,
+      "rows": 0,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "sensor_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "ndvi_record_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "event_type",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "severity",
+          "data_type": "USER-DEFINED",
+          "format": "alert_severity_enum",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'low'::alert_severity_enum",
+          "enums": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        {
+          "name": "details",
+          "data_type": "jsonb",
+          "format": "jsonb",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'{}'::jsonb"
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "data_quality_events_tenant_id_fkey",
+          "source_table": "public.data_quality_events",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "data_quality_events_ndvi_record_id_fkey",
+          "source_table": "public.data_quality_events",
+          "source_columns": [
+            "ndvi_record_id"
+          ],
+          "target_table": "public.ndvi_records",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "data_quality_events_sensor_id_fkey",
+          "source_table": "public.data_quality_events",
+          "source_columns": [
+            "sensor_id"
+          ],
+          "target_table": "public.sensors",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.audit_events",
+      "rls_enabled": true,
+      "rows": 1,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "actor_user_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "action",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "entity_type",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "entity_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "context",
+          "data_type": "jsonb",
+          "format": "jsonb",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'{}'::jsonb"
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "audit_events_actor_user_id_fkey",
+          "source_table": "public.audit_events",
+          "source_columns": [
+            "actor_user_id"
+          ],
+          "target_table": "auth.users",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "audit_events_tenant_id_fkey",
+          "source_table": "public.audit_events",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.plans",
+      "rls_enabled": true,
+      "rows": 1,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "plan_code",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "name",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "billing_cycle",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "is_active",
+          "data_type": "boolean",
+          "format": "bool",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "true"
+        },
+        {
+          "name": "features",
+          "data_type": "jsonb",
+          "format": "jsonb",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'{}'::jsonb"
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "plans_tenant_id_fkey",
+          "source_table": "public.plans",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "subscriptions_plan_id_fkey",
+          "source_table": "public.subscriptions",
+          "source_columns": [
+            "plan_id"
+          ],
+          "target_table": "public.plans",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.subscriptions",
+      "rls_enabled": true,
+      "rows": 1,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "plan_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "status",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "starts_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "ends_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "renewal_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "subscriptions_plan_id_fkey",
+          "source_table": "public.subscriptions",
+          "source_columns": [
+            "plan_id"
+          ],
+          "target_table": "public.plans",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "invoices_subscription_id_fkey",
+          "source_table": "public.invoices",
+          "source_columns": [
+            "subscription_id"
+          ],
+          "target_table": "public.subscriptions",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "subscriptions_tenant_id_fkey",
+          "source_table": "public.subscriptions",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "usage_events_subscription_id_fkey",
+          "source_table": "public.usage_events",
+          "source_columns": [
+            "subscription_id"
+          ],
+          "target_table": "public.subscriptions",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.invoices",
+      "rls_enabled": true,
+      "rows": 0,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "subscription_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "amount",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "currency",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'USD'::text"
+        },
+        {
+          "name": "status",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "issued_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "due_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "paid_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "invoices_tenant_id_fkey",
+          "source_table": "public.invoices",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "invoices_subscription_id_fkey",
+          "source_table": "public.invoices",
+          "source_columns": [
+            "subscription_id"
+          ],
+          "target_table": "public.subscriptions",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.usage_events",
+      "rls_enabled": true,
+      "rows": 0,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "subscription_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "metric",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "quantity",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "unit",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "measured_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "metadata",
+          "data_type": "jsonb",
+          "format": "jsonb",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'{}'::jsonb"
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "usage_events_subscription_id_fkey",
+          "source_table": "public.usage_events",
+          "source_columns": [
+            "subscription_id"
+          ],
+          "target_table": "public.subscriptions",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "usage_events_tenant_id_fkey",
+          "source_table": "public.usage_events",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.knowledge_documents",
+      "rls_enabled": true,
+      "rows": 0,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "title",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "source",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "language",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'en'::text"
+        },
+        {
+          "name": "source_url",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "content",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "metadata",
+          "data_type": "jsonb",
+          "format": "jsonb",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'{}'::jsonb"
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "knowledge_chunks_document_id_fkey",
+          "source_table": "public.knowledge_chunks",
+          "source_columns": [
+            "document_id"
+          ],
+          "target_table": "public.knowledge_documents",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "knowledge_documents_tenant_id_fkey",
+          "source_table": "public.knowledge_documents",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.knowledge_chunks",
+      "rls_enabled": true,
+      "rows": 0,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "document_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "chunk_index",
+          "data_type": "integer",
+          "format": "int4",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "content",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "embedding",
+          "data_type": "USER-DEFINED",
+          "format": "vector",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "metadata",
+          "data_type": "jsonb",
+          "format": "jsonb",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'{}'::jsonb"
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "knowledge_chunks_document_id_fkey",
+          "source_table": "public.knowledge_chunks",
+          "source_columns": [
+            "document_id"
+          ],
+          "target_table": "public.knowledge_documents",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "knowledge_chunks_tenant_id_fkey",
+          "source_table": "public.knowledge_chunks",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.ai_conversations",
+      "rls_enabled": true,
+      "rows": 0,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "title",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "ai_conversations_tenant_id_fkey",
+          "source_table": "public.ai_conversations",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "ai_conversations_user_id_fkey",
+          "source_table": "public.ai_conversations",
+          "source_columns": [
+            "user_id"
+          ],
+          "target_table": "auth.users",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "ai_messages_conversation_id_fkey",
+          "source_table": "public.ai_messages",
+          "source_columns": [
+            "conversation_id"
+          ],
+          "target_table": "public.ai_conversations",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.ai_messages",
+      "rls_enabled": true,
+      "rows": 0,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "conversation_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "role",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "content",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "citations",
+          "data_type": "jsonb",
+          "format": "jsonb",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'[]'::jsonb"
+        },
+        {
+          "name": "uncertainty_score",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "ai_messages_tenant_id_fkey",
+          "source_table": "public.ai_messages",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "ai_messages_conversation_id_fkey",
+          "source_table": "public.ai_messages",
+          "source_columns": [
+            "conversation_id"
+          ],
+          "target_table": "public.ai_conversations",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.reports",
+      "rls_enabled": true,
+      "rows": 1,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "report_type",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "storage_path",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "generated_by",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "generated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "metadata",
+          "data_type": "jsonb",
+          "format": "jsonb",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'{}'::jsonb"
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "org_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "farm_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "field_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "month",
+          "data_type": "date",
+          "format": "date",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "type",
+          "data_type": "USER-DEFINED",
+          "format": "report_type",
+          "options": [
+            "nullable",
+            "updatable"
+          ],
+          "enums": [
+            "wapor_water_productivity",
+            "monthly_summary"
+          ]
+        },
+        {
+          "name": "status",
+          "data_type": "USER-DEFINED",
+          "format": "report_status",
+          "options": [
+            "nullable",
+            "updatable"
+          ],
+          "enums": [
+            "queued",
+            "ready",
+            "failed"
+          ]
+        },
+        {
+          "name": "public_token",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable",
+            "unique"
+          ]
+        },
+        {
+          "name": "artifact_url",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "payload",
+          "data_type": "jsonb",
+          "format": "jsonb",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "reports_generated_by_fkey",
+          "source_table": "public.reports",
+          "source_columns": [
+            "generated_by"
+          ],
+          "target_table": "auth.users",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "reports_tenant_id_fkey",
+          "source_table": "public.reports",
+          "source_columns": [
+            "tenant_id"
+          ],
+          "target_table": "public.tenants",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.weather_snapshots_daily",
+      "rls_enabled": true,
+      "rows": 1,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "field_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "date",
+          "data_type": "date",
+          "format": "date",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "source",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'NASA_POWER'::text"
+        },
+        {
+          "name": "payload",
+          "data_type": "jsonb",
+          "format": "jsonb",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "weather_snapshots_daily_field_id_fkey",
+          "source_table": "public.weather_snapshots_daily",
+          "source_columns": [
+            "field_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.irrigation_recommendations_daily",
+      "rls_enabled": true,
+      "rows": 1,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "field_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "date",
+          "data_type": "date",
+          "format": "date",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "et0_mm",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "recommended_mm",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "reasoning",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "confidence",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "irrigation_recommendations_daily_field_id_fkey",
+          "source_table": "public.irrigation_recommendations_daily",
+          "source_columns": [
+            "field_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.satellite_ndvi_timeseries",
+      "rls_enabled": true,
+      "rows": 0,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "field_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "date",
+          "data_type": "date",
+          "format": "date",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "source",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'SENTINEL_HUB'::text"
+        },
+        {
+          "name": "ndvi_mean",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "cloud_pct",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "preview_url",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "satellite_ndvi_timeseries_field_id_fkey",
+          "source_table": "public.satellite_ndvi_timeseries",
+          "source_columns": [
+            "field_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.articles",
+      "rls_enabled": true,
+      "rows": 0,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "slug",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable",
+            "unique"
+          ]
+        },
+        {
+          "name": "title",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "excerpt",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "content_md",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "tags",
+          "data_type": "ARRAY",
+          "format": "_text",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'{}'::text[]"
+        },
+        {
+          "name": "locale",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'ar'::text"
+        },
+        {
+          "name": "published_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ]
+    },
+    {
+      "name": "public.plan_limits",
+      "rls_enabled": true,
+      "rows": 3,
+      "columns": [
+        {
+          "name": "plan",
+          "data_type": "USER-DEFINED",
+          "format": "plan_type",
+          "options": [
+            "updatable"
+          ],
+          "enums": [
+            "free",
+            "pro",
+            "b2b"
+          ]
+        },
+        {
+          "name": "fields_limit",
+          "data_type": "integer",
+          "format": "int4",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "reports_per_month",
+          "data_type": "integer",
+          "format": "int4",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "ndvi_checks_per_month",
+          "data_type": "integer",
+          "format": "int4",
+          "options": [
+            "updatable"
+          ]
+        }
+      ],
+      "primary_keys": [
+        "plan"
+      ]
+    },
+    {
+      "name": "public.external_api_cache",
+      "rls_enabled": true,
+      "rows": 0,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "provider",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "cache_key",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable",
+            "unique"
+          ]
+        },
+        {
+          "name": "payload",
+          "data_type": "jsonb",
+          "format": "jsonb",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "expires_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ]
+    },
+    {
+      "name": "public.weather_snapshots_daily_archive",
+      "rls_enabled": true,
+      "rows": 0,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable",
+            "unique"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "field_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "date",
+          "data_type": "date",
+          "format": "date",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "source",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'NASA_POWER'::text"
+        },
+        {
+          "name": "payload",
+          "data_type": "jsonb",
+          "format": "jsonb",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "archived_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "archived_reason",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'retention_policy'::text"
+        }
+      ],
+      "primary_keys": []
+    },
+    {
+      "name": "public.satellite_ndvi_timeseries_archive",
+      "rls_enabled": true,
+      "rows": 0,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable",
+            "unique"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "field_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "date",
+          "data_type": "date",
+          "format": "date",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "source",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'SENTINEL_HUB'::text"
+        },
+        {
+          "name": "ndvi_mean",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "cloud_pct",
+          "data_type": "numeric",
+          "format": "numeric",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "preview_url",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "archived_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "archived_reason",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'retention_policy'::text"
+        }
+      ],
+      "primary_keys": []
+    },
+    {
+      "name": "public.mvp_observations",
+      "rls_enabled": true,
+      "rows": 10,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "field_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "kind",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "check": "kind = ANY (ARRAY['optical'::text, 'radar'::text])"
+        },
+        {
+          "name": "source_key",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "check": "length(source_key) >= 1 AND length(source_key) <= 250"
+        },
+        {
+          "name": "processor_version",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "check": "length(processor_version) >= 1 AND length(processor_version) <= 50"
+        },
+        {
+          "name": "boundary_hash",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "check": "boundary_hash ~ '^[a-f0-9]{64}$'::text"
+        },
+        {
+          "name": "captured_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "payload",
+          "data_type": "jsonb",
+          "format": "jsonb",
+          "options": [
+            "updatable"
+          ],
+          "check": "jsonb_typeof(payload) = 'object'::text AND pg_column_size(payload) <= 2500000"
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "acquisition_mode",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'manual'::text",
+          "check": "acquisition_mode = ANY (ARRAY['manual'::text, 'scheduled'::text])"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "mvp_observation_field_fk",
+          "source_table": "public.mvp_observations",
+          "source_columns": [
+            "field_id",
+            "tenant_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id",
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "ai_work_observation_id_fkey",
+          "source_table": "field_scheduler.ai_work",
+          "source_columns": [
+            "observation_id"
+          ],
+          "target_table": "public.mvp_observations",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "field_observation_interpretations_observation_id_fkey",
+          "source_table": "public.field_observation_interpretations",
+          "source_columns": [
+            "observation_id"
+          ],
+          "target_table": "public.mvp_observations",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "field_refresh_status_last_successful_observation_id_fkey",
+          "source_table": "public.field_refresh_status",
+          "source_columns": [
+            "last_successful_observation_id"
+          ],
+          "target_table": "public.mvp_observations",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.mvp_private_assistant_history",
+      "rls_enabled": true,
+      "rows": 10,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "auth.uid()"
+        },
+        {
+          "name": "message",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "check": "length(btrim(message)) >= 1 AND length(btrim(message)) <= 16000 AND length(message) <= 16000"
+        },
+        {
+          "name": "response",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "check": "length(btrim(response)) >= 1 AND length(btrim(response)) <= 32000 AND length(response) <= 32000"
+        },
+        {
+          "name": "language",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "check": "language = ANY (ARRAY['ar'::text, 'en'::text])"
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "mvp_private_assistant_history_user_fk",
+          "source_table": "public.mvp_private_assistant_history",
+          "source_columns": [
+            "user_id"
+          ],
+          "target_table": "auth.users",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.field_scouting_notes",
+      "rls_enabled": true,
+      "rows": 1,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "field_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "observed_on",
+          "data_type": "date",
+          "format": "date",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "author_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "auth.uid()"
+        },
+        {
+          "name": "note",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "check": "length(note) <= 1500 AND length(btrim(note)) > 0"
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "category",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ],
+          "check": "category = ANY (ARRAY['crop_condition'::text, 'pests_disease'::text, 'water_irrigation'::text, 'soil_nutrition'::text, 'other'::text])"
+        },
+        {
+          "name": "action_taken",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ],
+          "check": "length(action_taken) <= 500 AND length(btrim(action_taken)) > 0"
+        },
+        {
+          "name": "follow_up_on",
+          "data_type": "date",
+          "format": "date",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "field_scouting_notes_author_id_fkey",
+          "source_table": "public.field_scouting_notes",
+          "source_columns": [
+            "author_id"
+          ],
+          "target_table": "auth.users",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "field_scouting_notes_field_tenant_fk",
+          "source_table": "public.field_scouting_notes",
+          "source_columns": [
+            "field_id",
+            "tenant_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id",
+            "tenant_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.field_refresh_status",
+      "rls_enabled": true,
+      "rows": 2,
+      "columns": [
+        {
+          "name": "field_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "status",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "check": "status = ANY (ARRAY['queued'::text, 'running'::text, 'updated'::text, 'unchanged'::text, 'cloudy'::text, 'no_scene'::text, 'error'::text])"
+        },
+        {
+          "name": "checked_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "last_checked_boundary_hash",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "last_scene_id",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "last_successful_observation_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "last_successful_captured_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "last_successful_boundary_hash",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "reason",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        }
+      ],
+      "primary_keys": [
+        "field_id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "field_refresh_status_field_id_tenant_id_fkey",
+          "source_table": "public.field_refresh_status",
+          "source_columns": [
+            "field_id",
+            "tenant_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id",
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "field_refresh_status_last_successful_observation_id_fkey",
+          "source_table": "public.field_refresh_status",
+          "source_columns": [
+            "last_successful_observation_id"
+          ],
+          "target_table": "public.mvp_observations",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.field_refresh_capacity",
+      "rls_enabled": true,
+      "rows": 1,
+      "columns": [
+        {
+          "name": "singleton",
+          "data_type": "boolean",
+          "format": "bool",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "true",
+          "check": "singleton"
+        },
+        {
+          "name": "limit_reason",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ],
+          "check": "limit_reason = ANY (ARRAY['FREE_DB_SIZE_LIMIT'::text, 'FREE_DAILY_LIMIT'::text, 'FREE_MONTHLY_LIMIT'::text])"
+        },
+        {
+          "name": "next_check_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        }
+      ],
+      "primary_keys": [
+        "singleton"
+      ]
+    },
+    {
+      "name": "public.field_observation_interpretations",
+      "rls_enabled": true,
+      "rows": 14,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "field_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "observation_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "language",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "check": "language = ANY (ARRAY['ar'::text, 'en'::text])"
+        },
+        {
+          "name": "boundary_hash",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "source_key",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "processor_version",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "captured_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "status",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'pending'::text",
+          "check": "status = ANY (ARRAY['pending'::text, 'running'::text, 'ready'::text, 'retry'::text, 'unavailable'::text])"
+        },
+        {
+          "name": "report",
+          "data_type": "jsonb",
+          "format": "jsonb",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "model",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "reason",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "completed_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "field_observation_interpretations_field_id_tenant_id_fkey",
+          "source_table": "public.field_observation_interpretations",
+          "source_columns": [
+            "field_id",
+            "tenant_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id",
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "field_observation_interpretations_observation_id_fkey",
+          "source_table": "public.field_observation_interpretations",
+          "source_columns": [
+            "observation_id"
+          ],
+          "target_table": "public.mvp_observations",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.agro_memory_editions",
+      "rls_enabled": true,
+      "rows": 5,
+      "columns": [
+        {
+          "name": "knowledge_key",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "check": "knowledge_key ~ '^[a-z0-9][a-z0-9_-]{1,95}$'::text"
+        },
+        {
+          "name": "revision",
+          "data_type": "integer",
+          "format": "int4",
+          "options": [
+            "updatable"
+          ],
+          "check": "revision > 0"
+        },
+        {
+          "name": "crop",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "check": "crop ~ '^[a-z][a-z0-9_-]{0,47}$'::text"
+        },
+        {
+          "name": "topic",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "check": "topic = ANY (ARRAY['pests'::text, 'diseases'::text, 'fertility'::text, 'pesticides'::text, 'remote_sensing'::text, 'irrigation'::text, 'agronomy'::text])"
+        },
+        {
+          "name": "country",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ],
+          "check": "country ~ '^[A-Z]{2}$'::text"
+        },
+        {
+          "name": "evidence_type",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "check": "evidence_type = ANY (ARRAY['reference'::text, 'field_lesson'::text])"
+        },
+        {
+          "name": "body_ar",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "check": "length(btrim(body_ar)) >= 10 AND length(btrim(body_ar)) <= 2400"
+        },
+        {
+          "name": "body_en",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "check": "length(btrim(body_en)) >= 10 AND length(btrim(body_en)) <= 2400"
+        },
+        {
+          "name": "keywords",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "check": "length(keywords) <= 1000"
+        },
+        {
+          "name": "citation",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "check": "length(btrim(citation)) >= 3 AND length(btrim(citation)) <= 300"
+        },
+        {
+          "name": "source_url",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ],
+          "check": "source_url ~ '^https://[^[:space:]]+$'::text AND length(source_url) <= 2000"
+        },
+        {
+          "name": "reviewed_by",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "check": "length(btrim(reviewed_by)) >= 3 AND length(btrim(reviewed_by)) <= 200"
+        },
+        {
+          "name": "published_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "valid_until",
+          "data_type": "date",
+          "format": "date",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "retired_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "search_vector",
+          "data_type": "tsvector",
+          "format": "tsvector",
+          "options": [
+            "generated",
+            "nullable",
+            "updatable"
+          ],
+          "default_value": "(setweight(to_tsvector('simple'::regconfig, agro_memory_terms(keywords)), 'A'::\"char\") || to_tsvector('simple'::regconfig, agro_memory_terms(((body_ar || ' '::text) || body_en))))"
+        }
+      ],
+      "primary_keys": [
+        "knowledge_key",
+        "revision"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "agro_memory_submissions_knowledge_key_revision_fkey",
+          "source_table": "public.agro_memory_submissions",
+          "source_columns": [
+            "knowledge_key",
+            "revision"
+          ],
+          "target_table": "public.agro_memory_editions",
+          "target_columns": [
+            "knowledge_key",
+            "revision"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.agro_memory_submissions",
+      "rls_enabled": true,
+      "rows": 0,
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "field_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "submitted_by",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "auth.uid()"
+        },
+        {
+          "name": "verification",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "check": "length(btrim(verification)) >= 10 AND length(btrim(verification)) <= 2400"
+        },
+        {
+          "name": "outcome",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "check": "length(btrim(outcome)) >= 10 AND length(btrim(outcome)) <= 2400"
+        },
+        {
+          "name": "allow_generalization",
+          "data_type": "boolean",
+          "format": "bool",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "false",
+          "check": "allow_generalization"
+        },
+        {
+          "name": "submitted_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "decision",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'pending'::text",
+          "check": "decision = ANY (ARRAY['pending'::text, 'published'::text, 'declined'::text])"
+        },
+        {
+          "name": "knowledge_key",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "revision",
+          "data_type": "integer",
+          "format": "int4",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "agro_memory_submissions_field_id_fkey",
+          "source_table": "public.agro_memory_submissions",
+          "source_columns": [
+            "field_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "agro_memory_submissions_knowledge_key_revision_fkey",
+          "source_table": "public.agro_memory_submissions",
+          "source_columns": [
+            "knowledge_key",
+            "revision"
+          ],
+          "target_table": "public.agro_memory_editions",
+          "target_columns": [
+            "knowledge_key",
+            "revision"
+          ]
+        }
+      ]
+    }
+  ]
+}

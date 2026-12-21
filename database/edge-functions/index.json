@@ -1,0 +1,69 @@
+{
+  "functions": [
+    {
+      "id": "0fe80977-10ce-4571-aeb5-504a33811de8",
+      "slug": "job-dispatcher",
+      "name": "job-dispatcher",
+      "status": "ACTIVE",
+      "version": 3,
+      "created_at": 1771110005534,
+      "updated_at": 1771110005534,
+      "verify_jwt": false,
+      "import_map": false,
+      "entrypoint_path": "file:///tmp/user_fn_utuhqykvoqurmqzpovuu_0fe80977-10ce-4571-aeb5-504a33811de8_1/source/supabase/functions/job-dispatcher/index.ts",
+      "ezbr_sha256": "21eddfae31b6b562c667da99dc23fce352aa2f41c87afe5efecbafbc17b40c9c"
+    },
+    {
+      "id": "6bb236ff-91ce-4aa3-b0f8-136900160ed4",
+      "slug": "system-health",
+      "name": "system-health",
+      "status": "ACTIVE",
+      "version": 4,
+      "created_at": 1771606703917,
+      "updated_at": 1771607116510,
+      "verify_jwt": false,
+      "import_map": false,
+      "entrypoint_path": "file:///tmp/user_fn_utuhqykvoqurmqzpovuu_6bb236ff-91ce-4aa3-b0f8-136900160ed4_2/source/supabase/functions/system-health/index.ts",
+      "ezbr_sha256": "30e099cc444b6987d3f14ada76963354915375dd5f9fc708c95714723a398de0"
+    },
+    {
+      "id": "73456667-f4ce-487c-a288-7792c44edb06",
+      "slug": "fetch-weather-daily",
+      "name": "fetch-weather-daily",
+      "status": "ACTIVE",
+      "version": 3,
+      "created_at": 1771606787146,
+      "updated_at": 1771606787146,
+      "verify_jwt": false,
+      "import_map": false,
+      "entrypoint_path": "file:///tmp/user_fn_utuhqykvoqurmqzpovuu_73456667-f4ce-487c-a288-7792c44edb06_1/source/supabase/functions/fetch-weather-daily/index.ts",
+      "ezbr_sha256": "77df75013e85a880905b34b55d45b63ad71b2b10756ac38a7101d960473ce387"
+    },
+    {
+      "id": "3d378abe-4303-44e3-8700-0403237a5c5d",
+      "slug": "fetch-ndvi",
+      "name": "fetch-ndvi",
+      "status": "ACTIVE",
+      "version": 4,
+      "created_at": 1771606804980,
+      "updated_at": 1771607081151,
+      "verify_jwt": false,
+      "import_map": false,
+      "entrypoint_path": "file:///tmp/user_fn_utuhqykvoqurmqzpovuu_3d378abe-4303-44e3-8700-0403237a5c5d_2/source/supabase/functions/fetch-ndvi/index.ts",
+      "ezbr_sha256": "00c1b0c1b1c56513c7ef39f42c7f9a84ce0059830a35b37086ef1b9a32a741d0"
+    },
+    {
+      "id": "6e3d25b6-71a6-428f-88ff-32850131ccb6",
+      "slug": "generate-report-monthly",
+      "name": "generate-report-monthly",
+      "status": "ACTIVE",
+      "version": 3,
+      "created_at": 1771606856295,
+      "updated_at": 1771606856295,
+      "verify_jwt": false,
+      "import_map": false,
+      "entrypoint_path": "file:///tmp/user_fn_utuhqykvoqurmqzpovuu_6e3d25b6-71a6-428f-88ff-32850131ccb6_1/source/supabase/functions/generate-report-monthly/index.ts",
+      "ezbr_sha256": "9afc578e7ce67002ab9bdf0065c0876120d9a93c5f9a10d9556377cbc0d6eb43"
+    }
+  ]
+}

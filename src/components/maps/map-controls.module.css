@@ -1,0 +1,8 @@
+.map :global(.maplibregl-ctrl-attrib) {
+  color: #1c2520;
+  background-color: #fff;
+}
+
+.map :global(.maplibregl-ctrl-attrib a) {
+  color: #164d36;
+}

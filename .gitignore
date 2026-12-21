@@ -1,0 +1,32 @@
+# Dependencies and build output
+node_modules/
+.next/
+out/
+dist/
+.turbo/
+coverage/
+
+# Local and production secrets
+.env
+.env.*
+!.env.example
+.vercel/
+.vercel
+*.pem
+*.key
+*service-account*.json
+*credentials*.json
+
+# Local machine / IDE
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Database backups and private production exports
+database/production-data/
+database/private-storage/
+*.dump
+*.backup
+*.sql.gz
+*.tar.gz

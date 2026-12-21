@@ -1,0 +1,24 @@
+.article {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 48rem;
+  min-width: 0;
+  margin-inline: auto;
+  padding: 2.5rem 1rem;
+}
+.article > * + * { margin-block-start: 1.5rem; }
+.body { min-width: 0; line-height: 1.8; overflow-wrap: anywhere; }
+.body > * + * { margin-block-start: 1rem; }
+.body h2, .body h3 { color: var(--foreground); font-weight: 650; line-height: 1.4; margin-block-start: 1.8em; }
+.body h2 { font-size: 1.4rem; }
+.body h3 { font-size: 1.15rem; }
+.body ul, .body ol { padding-inline-start: 1.5rem; }
+.body ol { list-style: decimal; }
+.body ul { list-style: disc; }
+.body li + li { margin-block-start: .4rem; }
+.body blockquote { padding-inline-start: 1rem; color: var(--muted-foreground); }
+.body pre { white-space: pre-wrap; overflow-wrap: anywhere; border-radius: .6rem; padding: .8rem 1rem; background: var(--muted); }
+.body pre code { white-space: pre-wrap; }
+.body table { display: block; width: max-content; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: .9rem; }
+.body th, .body td { padding: .5rem .65rem; text-align: start; vertical-align: top; border: 1px solid var(--border); }
+.body th { background: var(--muted); }

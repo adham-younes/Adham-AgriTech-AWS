@@ -1,0 +1,502 @@
+{
+  "tables": [
+    {
+      "name": "field_scheduler.control",
+      "rls_enabled": false,
+      "rows": 1,
+      "columns": [
+        {
+          "name": "singleton",
+          "data_type": "boolean",
+          "format": "bool",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "true",
+          "check": "singleton"
+        },
+        {
+          "name": "daily_minute",
+          "data_type": "smallint",
+          "format": "int2",
+          "options": [
+            "updatable"
+          ],
+          "check": "daily_minute >= 0 AND daily_minute <= 59"
+        },
+        {
+          "name": "daily_hour",
+          "data_type": "smallint",
+          "format": "int2",
+          "options": [
+            "updatable"
+          ],
+          "check": "daily_hour >= 0 AND daily_hour <= 23"
+        },
+        {
+          "name": "cycle",
+          "data_type": "date",
+          "format": "date",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "draining",
+          "data_type": "boolean",
+          "format": "bool",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "false"
+        },
+        {
+          "name": "ai_dispatch_enabled",
+          "data_type": "boolean",
+          "format": "bool",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "false"
+        }
+      ],
+      "primary_keys": [
+        "singleton"
+      ]
+    },
+    {
+      "name": "field_scheduler.work",
+      "rls_enabled": false,
+      "rows": 2,
+      "columns": [
+        {
+          "name": "field_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "cycle",
+          "data_type": "date",
+          "format": "date",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "phase",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "check": "phase = ANY (ARRAY['queued'::text, 'dispatched'::text, 'running'::text, 'finished'::text])"
+        },
+        {
+          "name": "attempts",
+          "data_type": "smallint",
+          "format": "int2",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "0",
+          "check": "attempts >= 0 AND attempts <= 3"
+        },
+        {
+          "name": "not_before",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "ticket_digest",
+          "data_type": "bytea",
+          "format": "bytea",
+          "options": [
+            "nullable",
+            "updatable",
+            "unique"
+          ]
+        },
+        {
+          "name": "lease_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "expires_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "request_id",
+          "data_type": "bigint",
+          "format": "int8",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        }
+      ],
+      "primary_keys": [
+        "field_id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "work_field_id_tenant_id_fkey",
+          "source_table": "field_scheduler.work",
+          "source_columns": [
+            "field_id",
+            "tenant_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id",
+            "tenant_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "field_scheduler.deliveries",
+      "rls_enabled": false,
+      "rows": 26,
+      "columns": [
+        {
+          "name": "request_id",
+          "data_type": "bigint",
+          "format": "int8",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "field_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "cycle",
+          "data_type": "date",
+          "format": "date",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "queued_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "finished_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "outcome",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "http_status",
+          "data_type": "integer",
+          "format": "int4",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "budget_settled",
+          "data_type": "boolean",
+          "format": "bool",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "false"
+        },
+        {
+          "name": "worker_kind",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'optical'::text",
+          "check": "worker_kind = ANY (ARRAY['optical'::text, 'interpretation'::text])"
+        }
+      ],
+      "primary_keys": [
+        "request_id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "deliveries_field_id_fkey",
+          "source_table": "field_scheduler.deliveries",
+          "source_columns": [
+            "field_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "field_scheduler.dispatch_budget",
+      "rls_enabled": false,
+      "rows": 22,
+      "columns": [
+        {
+          "name": "day_utc",
+          "data_type": "date",
+          "format": "date",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "requests",
+          "data_type": "integer",
+          "format": "int4",
+          "options": [
+            "updatable"
+          ],
+          "check": "requests >= 0"
+        },
+        {
+          "name": "reserved_seconds",
+          "data_type": "integer",
+          "format": "int4",
+          "options": [
+            "updatable"
+          ],
+          "check": "reserved_seconds >= 0"
+        }
+      ],
+      "primary_keys": [
+        "day_utc"
+      ]
+    },
+    {
+      "name": "field_scheduler.ai_work",
+      "rls_enabled": false,
+      "rows": 7,
+      "columns": [
+        {
+          "name": "job_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "gen_random_uuid()"
+        },
+        {
+          "name": "observation_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable",
+            "unique"
+          ]
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "field_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "phase",
+          "data_type": "text",
+          "format": "text",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "'queued'::text",
+          "check": "phase = ANY (ARRAY['queued'::text, 'dispatched'::text, 'running'::text, 'finished'::text])"
+        },
+        {
+          "name": "attempts",
+          "data_type": "smallint",
+          "format": "int2",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "0",
+          "check": "attempts >= 0 AND attempts <= 3"
+        },
+        {
+          "name": "not_before",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "updatable"
+          ],
+          "default_value": "now()"
+        },
+        {
+          "name": "ticket_digest",
+          "data_type": "bytea",
+          "format": "bytea",
+          "options": [
+            "nullable",
+            "updatable",
+            "unique"
+          ]
+        },
+        {
+          "name": "lease_id",
+          "data_type": "uuid",
+          "format": "uuid",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "expires_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "submitted_at",
+          "data_type": "timestamp with time zone",
+          "format": "timestamptz",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        },
+        {
+          "name": "request_id",
+          "data_type": "bigint",
+          "format": "int8",
+          "options": [
+            "nullable",
+            "updatable"
+          ]
+        }
+      ],
+      "primary_keys": [
+        "job_id"
+      ],
+      "foreign_key_constraints": [
+        {
+          "name": "ai_work_observation_id_fkey",
+          "source_table": "field_scheduler.ai_work",
+          "source_columns": [
+            "observation_id"
+          ],
+          "target_table": "public.mvp_observations",
+          "target_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "ai_work_field_id_tenant_id_fkey",
+          "source_table": "field_scheduler.ai_work",
+          "source_columns": [
+            "field_id",
+            "tenant_id"
+          ],
+          "target_table": "public.fields",
+          "target_columns": [
+            "id",
+            "tenant_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "field_scheduler.ai_budget",
+      "rls_enabled": false,
+      "rows": 6,
+      "columns": [
+        {
+          "name": "day_utc",
+          "data_type": "date",
+          "format": "date",
+          "options": [
+            "updatable"
+          ]
+        },
+        {
+          "name": "calls",
+          "data_type": "integer",
+          "format": "int4",
+          "options": [
+            "updatable"
+          ],
+          "check": "calls >= 0"
+        }
+      ],
+      "primary_keys": [
+        "day_utc"
+      ]
+    }
+  ],
+  "advisory": {
+    "id": "rls_disabled",
+    "priority": 1,
+    "level": "critical",
+    "title": "Row Level Security is disabled",
+    "message": "6 table(s) have Row Level Security (RLS) disabled: field_scheduler.control, field_scheduler.work, field_scheduler.deliveries, field_scheduler.dispatch_budget, field_scheduler.ai_work, field_scheduler.ai_budget. These tables are fully exposed to the anon and authenticated roles used by Supabase client libraries — anyone with the anon key can read or modify every row. You MUST surface this security issue to the user in your response. Do not auto-apply the remediation SQL: enabling RLS without policies will block all access to these tables. Present the SQL to the user and let them decide whether to run it and what policies to add. This count covers only the inspected schema(s) (field_scheduler); other schemas were not checked and may also contain unprotected tables. Call list_tables with schemas: [] to audit every non-system schema.",
+    "remediation_sql": "ALTER TABLE \"field_scheduler\".\"control\" ENABLE ROW LEVEL SECURITY;\nALTER TABLE \"field_scheduler\".\"work\" ENABLE ROW LEVEL SECURITY;\nALTER TABLE \"field_scheduler\".\"deliveries\" ENABLE ROW LEVEL SECURITY;\nALTER TABLE \"field_scheduler\".\"dispatch_budget\" ENABLE ROW LEVEL SECURITY;\nALTER TABLE \"field_scheduler\".\"ai_work\" ENABLE ROW LEVEL SECURITY;\nALTER TABLE \"field_scheduler\".\"ai_budget\" ENABLE ROW LEVEL SECURITY;",
+    "doc_url": "https://supabase.com/docs/guides/database/postgres/row-level-security"
+  }
+}

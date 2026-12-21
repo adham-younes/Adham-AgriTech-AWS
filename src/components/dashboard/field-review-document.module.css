@@ -1,0 +1,26 @@
+.report {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media print {
+  @page { margin: 16mm; }
+  :global(body):has(.report) { background: white !important; color: #171717 !important; }
+  :global(body) *:has(.report) {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    width: auto !important;
+    max-width: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: white !important;
+  }
+  :global(body):has(.report) *:not(:has(.report)):not(.report):not(.report *) { display: none !important; }
+  .report { padding: 0; border: 0; box-shadow: none; }
+  .report, .report * { color: #171717 !important; background: white !important; }
+  .report h2, .report h3, .report h4 { break-after: avoid; }
+  .report li { break-inside: avoid; }
+}

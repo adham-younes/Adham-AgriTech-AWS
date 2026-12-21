@@ -1,0 +1,627 @@
+{
+  "common": {
+    "loading": "جاري التحميل...",
+    "error": "حدث خطأ",
+    "success": "تم بنجاح",
+    "cancel": "إلغاء",
+    "save": "حفظ",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "confirm": "تأكيد",
+    "back": "رجوع",
+    "next": "التالي",
+    "previous": "السابق",
+    "search": "بحث",
+    "filter": "تصفية",
+    "sort": "ترتيب",
+    "export": "تصدير",
+    "import": "استيراد",
+    "refresh": "تحديث",
+    "close": "إغلاق",
+    "open": "فتح",
+    "view": "عرض",
+    "details": "التفاصيل",
+    "settings": "الإعدادات",
+    "help": "المساعدة",
+    "about": "حول",
+    "contact": "اتصل بنا",
+    "logout": "تسجيل الخروج",
+    "login": "تسجيل الدخول",
+    "register": "تسجيل",
+    "welcome": "مرحباً",
+    "goodbye": "وداعاً",
+    "yes": "نعم",
+    "no": "لا",
+    "ok": "موافق",
+    "retry": "إعادة المحاولة",
+    "continue": "متابعة",
+    "finish": "إنهاء",
+    "start": "بدء",
+    "stop": "إيقاف",
+    "pause": "إيقاف مؤقت",
+    "resume": "استئناف",
+    "all": "الكل"
+  },
+  "education": {
+    "title": "دليل العمل في الحقل",
+    "subtitle": "أدلة عملية لقراءة صور الأقمار الصناعية وتسجيل ملاحظات الحقل ومتابعة ظروف الزراعة المحمية.",
+    "cards": {
+      "satellite": {
+        "title": "أساسيات صور الأقمار الصناعية",
+        "body": "افحص الأجزاء المقروءة في صورة الحقل واختر مكانين تزورهما لمقارنة نمو النبات."
+      },
+      "greenhouse": {
+        "title": "الدفيئات والإضاءة",
+        "body": "تحكم في المناخ وأطياف الإضاءة لتحسين التمثيل الضوئي والإنتاجية، خصوصاً في مواسم الإشعاع المنخفض."
+      },
+      "revolutionary": {
+        "title": "من الخريطة إلى المعاينة",
+        "body": "اربط ملاحظتك بصورة مؤرخة ودوّن ما ستراجعه في الزيارة التالية."
+      }
+    },
+    "more_link": "افتح دليل التعلّم"
+  },
+  "navigation": {
+    "dashboard": "لوحة التحكم",
+    "farms": "المزارع",
+    "fields": "الحقول",
+    "crops": "المحاصيل",
+    "weather": "الطقس",
+    "irrigation": "الري",
+    "soil_analysis": "تحليل التربة",
+    "crop_monitoring": "مراقبة المحاصيل",
+    "reports": "التقارير",
+    "marketplace": "السوق",
+    "ai_assistant": "المساعد الذكي",
+    "satellite": "الأقمار الصناعية",
+    "agronomy_insights": "تحليلات المحاصيل",
+    "features": "الميزات",
+    "forum": "المنتدى",
+    "services": "الخدمات",
+    "partners": "الشركاء",
+    "notifications": "الإشعارات",
+    "profile": "الملف الشخصي",
+    "settings": "الإعدادات"
+  },
+  "navigation_groups": {
+    "overview": "النظرة العامة",
+    "operations": "إدارة الحقول",
+    "insights": "التحليلات",
+    "engagement": "التفاعل والخدمات",
+    "platform": "البنية والمنصة"
+  },
+  "branding": {
+    "name": "Adham AgriTech",
+    "tagline": "منصة الزراعة الذكية"
+  },
+  "landing": {
+    "hero_title": "منصة الزراعة الذكية",
+    "hero_subtitle": "نظّم سجلات المزرعة، وتابع الحقول على الخريطة، وراجع الطقس قبل ترتيب الزيارة أو الري.",
+    "primary_cta": "افتح لوحة التحكم",
+    "secondary_cta": "افتح خريطة الحقول",
+    "auth": {
+      "login": "تسجيل الدخول",
+      "signup": "إنشاء حساب جديد"
+    },
+    "features_title": "مميزات المنصة",
+    "features_subtitle": "حلول متقدمة لإدارة المزرعة بكفاءة",
+    "features": {
+      "crop_monitoring": {
+        "title": "مراقبة المحاصيل",
+        "description": "اقرأ خريطة الغطاء النباتي وحدد أين تبدأ الزيارة الميدانية."
+      },
+      "smart_irrigation": {
+        "title": "الري الذكي",
+        "description": "راجع سجلات الري مع المطر المتوقع وقراءة الرطوبة عند توفرها."
+      },
+      "weather": {
+        "title": "توقعات الطقس",
+        "description": "راجع درجات الحرارة والأمطار المتوقعة لموقع الحقل."
+      },
+      "soil": {
+        "title": "تحليل التربة",
+        "description": "احفظ نتائج فحص التربة وتاريخ العينة للمقارنة بين المواسم."
+      },
+      "assistant": {
+        "title": "المساعد الذكي",
+        "description": "اطرح سؤالًا عن الحقل وراجع الإجابة مع المهندس الزراعي."
+      },
+      "security": {
+        "title": "الأمان",
+        "description": "استخدم حسابك للوصول إلى سجلات المزرعة."
+      },
+      "insights": {
+        "title": "تحليلات المحاصيل",
+        "description": "رؤى استباقية مبنية على الحساسات وصور الأقمار الصناعية وتنبيهات الذكاء الاصطناعي"
+      }
+    },
+    "stats": {
+      "active_farms": "مزارع نشطة",
+      "managed_hectares": "هكتار مُدار",
+      "productivity_increase": "زيادة الإنتاجية"
+    },
+    "cta": {
+      "title": "ابدأ من مزرعتك",
+      "subtitle": "سجّل دخولك لفتح سجل المزرعة والحقول المرتبطة بها.",
+      "button": "افتح مساحة المزرعة"
+    },
+    "footer": {
+      "partners": "شركاؤنا",
+      "rights": "جميع الحقوق محفوظة."
+    }
+  },
+  "dashboard_header": {
+    "welcome": "مرحباً، {name}",
+    "fallback_name": "مستخدم",
+    "role": {
+      "farmer": "مزارع",
+      "engineer": "مهندس زراعي",
+      "manager": "مدير",
+      "default": "عضو"
+    },
+    "menu": {
+      "account": "حسابي",
+      "profile": "الملف الشخصي",
+      "settings": "الإعدادات",
+      "sign_out": "تسجيل الخروج"
+    },
+    "notifications": "الإشعارات"
+  },
+  "dashboard": {
+    "title": "لوحة التحكم الرئيسية",
+    "welcome_message": "مرحباً بك في منصة Adham AgriTech",
+    "overview": "نظرة عامة",
+    "quick_actions": "إجراءات سريعة",
+    "recent_activity": "النشاط الأخير",
+    "statistics": "الإحصائيات",
+    "alerts": "التنبيهات",
+    "weather_summary": "ملخص الطقس",
+    "farm_status": "حالة المزرعة",
+    "crop_health": "صحة المحاصيل",
+    "irrigation_status": "حالة الري",
+    "market_prices": "أسعار السوق",
+    "ai_recommendations": "توصيات الذكاء الاصطناعي"
+  },
+  "farms": {
+    "title": "إدارة المزارع",
+    "add_farm": "إضافة مزرعة",
+    "farm_name": "اسم المزرعة",
+    "farm_description": "وصف المزرعة",
+    "location": "الموقع",
+    "size": "المساحة",
+    "soil_type": "نوع التربة",
+    "climate_zone": "المنطقة المناخية",
+    "established_date": "تاريخ التأسيس",
+    "owner": "المالك",
+    "status": "الحالة",
+    "actions": "الإجراءات",
+    "view_details": "عرض التفاصيل",
+    "edit_farm": "تعديل المزرعة",
+    "delete_farm": "حذف المزرعة",
+    "farm_created": "تم إنشاء المزرعة بنجاح",
+    "farm_updated": "تم تحديث المزرعة بنجاح",
+    "farm_deleted": "تم حذف المزرعة بنجاح"
+  },
+  "fields": {
+    "title": "إدارة الحقول",
+    "add_field": "إضافة حقل",
+    "field_name": "اسم الحقل",
+    "field_description": "وصف الحقل",
+    "area": "المساحة",
+    "coordinates": "الإحداثيات",
+    "soil_analysis": "تحليل التربة",
+    "irrigation_system": "نظام الري",
+    "current_crop": "المحصول الحالي",
+    "planting_date": "تاريخ الزراعة",
+    "expected_harvest": "التوقعات الحصاد",
+    "field_created": "تم إنشاء الحقل بنجاح",
+    "field_updated": "تم تحديث الحقل بنجاح",
+    "field_deleted": "تم حذف الحقل بنجاح"
+  },
+  "weather": {
+    "title": "بيانات الطقس",
+    "current_weather": "الطقس الحالي",
+    "forecast": "التوقعات",
+    "temperature": "درجة الحرارة",
+    "humidity": "الرطوبة",
+    "precipitation": "الأمطار",
+    "wind_speed": "سرعة الرياح",
+    "wind_direction": "اتجاه الرياح",
+    "pressure": "الضغط الجوي",
+    "uv_index": "مؤشر الأشعة فوق البنفسجية",
+    "visibility": "الرؤية",
+    "weather_condition": "حالة الطقس",
+    "clear": "صافي",
+    "cloudy": "غائم",
+    "rainy": "ممطر",
+    "stormy": "عاصف",
+    "foggy": "ضبابي",
+    "snowy": "ثلجي",
+    "weather_impact": "تأثير الطقس",
+    "recommendations": "التوصيات"
+  },
+  "irrigation": {
+    "title": "إدارة الري",
+    "irrigation_systems": "أنظمة الري",
+    "water_requirements": "متطلبات المياه",
+    "irrigation_schedule": "جدول الري",
+    "water_usage": "استهلاك المياه",
+    "efficiency": "الكفاءة",
+    "sensors": "المستشعرات",
+    "automation": "الأتمتة",
+    "drip": "الري بالتنقيط",
+    "sprinkler": "الري بالرش",
+    "flood": "الري بالغمر",
+    "center_pivot": "الري المحوري",
+    "manual": "الري اليدوي",
+    "irrigation_recommendation": "توصية الري",
+    "water_deficit": "عجز المياه",
+    "optimal_moisture": "الرطوبة المثلى",
+    "current_moisture": "الرطوبة الحالية"
+  },
+  "soil_analysis": {
+    "title": "تحليل التربة",
+    "ph_level": "مستوى الحموضة",
+    "nitrogen": "النيتروجين",
+    "phosphorus": "الفوسفور",
+    "potassium": "البوتاسيوم",
+    "organic_matter": "المادة العضوية",
+    "moisture_content": "محتوى الرطوبة",
+    "analysis_date": "تاريخ التحليل",
+    "recommendations": "التوصيات",
+    "soil_health": "صحة التربة",
+    "nutrient_balance": "توازن المغذيات",
+    "improvement_suggestions": "اقتراحات التحسين"
+  },
+  "crop_monitoring": {
+    "title": "مراقبة المحاصيل",
+    "crop_health": "صحة المحاصيل",
+    "growth_stage": "مرحلة النمو",
+    "pest_detection": "كشف الآفات",
+    "disease_detection": "كشف الأمراض",
+    "yield_prediction": "توقع المحصول",
+    "harvest_readiness": "جاهزية الحصاد",
+    "germination": "الإنبات",
+    "vegetative": "النمو الخضري",
+    "flowering": "الإزهار",
+    "fruiting": "الإثمار",
+    "maturity": "النضج",
+    "crop_recommendations": "توصيات المحاصيل"
+  },
+  "reports": {
+    "title": "التقارير",
+    "generate_report": "إنشاء تقرير",
+    "report_types": "أنواع التقارير",
+    "farm_summary": "ملخص المزرعة",
+    "field_analysis": "تحليل الحقل",
+    "weather_report": "تقرير الطقس",
+    "irrigation_optimization": "تحسين الري",
+    "market_analysis": "تحليل السوق",
+    "ai_recommendations": "توصيات الذكاء الاصطناعي",
+    "export_pdf": "تصدير PDF",
+    "export_excel": "تصدير Excel",
+    "report_generated": "تم إنشاء التقرير بنجاح"
+  },
+  "marketplace": {
+    "title": "السوق",
+    "buy": "شراء",
+    "sell": "بيع",
+    "products": "المنتجات",
+    "seeds": "البذور",
+    "fertilizers": "الأسمدة",
+    "equipment": "المعدات",
+    "price": "السعر",
+    "quantity": "الكمية",
+    "quality": "الجودة",
+    "supplier": "المورد",
+    "rating": "التقييم",
+    "reviews": "المراجعات",
+    "add_to_cart": "إضافة للسلة",
+    "buy_now": "شراء الآن"
+  },
+  "ai_assistant": {
+    "title": "المساعد الذكي",
+    "subtitle": "اطرح أي سؤال حول عملياتك وتحليلات منصة أدهم",
+    "placeholder": "اكتب سؤالك هنا...",
+    "examples_title": "أمثلة على الأسئلة:",
+    "example1": "ما قراءات الطقس وسجلات المحصول التي تساعدني في اختيار موعد زراعة القمح؟",
+    "example2": "كيف أعالج نقص النيتروجين في التربة؟",
+    "example3": "ما هي أفضل طرق الري للمحاصيل الصيفية؟",
+    "ask_question": "اسأل سؤالاً",
+    "chat_history": "تاريخ المحادثة",
+    "recent_chats": "المحادثات الأخيرة",
+    "no_history": "لا توجد محادثات سابقة",
+    "history_toggle": {
+      "show": "عرض المحادثات الأخيرة",
+      "hide": "إخفاء المحادثات الأخيرة"
+    },
+    "recommendations": "التوصيات",
+    "diagnosis": "التشخيص",
+    "advice": "النصائح",
+    "send": "إرسال",
+    "clear_chat": "مسح المحادثة",
+    "voice_input": "الإدخال الصوتي",
+    "image_upload": "رفع صورة",
+    "ai_thinking": "المساعد يفكر...",
+    "ai_response": "رد المساعد",
+    "language_toggle": {
+      "label_en": "الإنجليزية",
+      "label_ar": "العربية",
+      "switch_to_en": "التبديل إلى الإنجليزية",
+      "switch_to_ar": "التبديل إلى العربية"
+    }
+  },
+  "smart_companion": {
+    "title": "Adham AgriTech Eng",
+    "launcher_label": "افتح المساعد الزراعي",
+    "welcome": "مرحبًا! أنا Adham AgriTech Eng، المساعد الزراعي التشغيلي لمنصة أدهم. اسألني عن الحقول، الري، مؤشرات NDVI، أو كيفية تفسير القراءات.",
+    "placeholder": "اكتب سؤالك حول الحقول أو الري أو مؤشرات NDVI أو أي جزء في المنصة...",
+    "agent_name": "Adham AgriTech Eng",
+    "examples": {
+      "operations": "ما المهام الجارية على المزارع الآن؟",
+      "alerts": "اشرح آخر تنبيه للري.",
+      "explain": "فسر مخطط NDVI بطريقة بسيطة."
+    },
+    "status": {
+      "ready": "المساعد جاهز",
+      "error": "المساعد غير متوفر"
+    },
+    "typing": "المساعد يكتب..."
+  },
+  "satellite": {
+    "title": "الأقمار الصناعية",
+    "satellite_view": "عرض الأقمار الصناعية",
+    "ndvi_analysis": "تحليل NDVI",
+    "vegetation_health": "صحة الغطاء النباتي",
+    "crop_monitoring": "مراقبة المحاصيل",
+    "field_boundaries": "حدود الحقول",
+    "zoom_in": "تكبير",
+    "zoom_out": "تصغير",
+    "fullscreen": "ملء الشاشة",
+    "layers": "الطبقات",
+    "satellite": "الأقمار الصناعية",
+    "terrain": "التضاريس",
+    "hybrid": "مختلط",
+    "poor": "ضعيف",
+    "fair": "متوسط",
+    "good": "جيد",
+    "excellent": "ممتاز"
+  },
+  "satellite3d": {
+    "title": "ذكاء المزارع ثلاثي الأبعاد",
+    "subtitle": "تضاريس تفاعلية ثلاثية الأبعاد مع تحليلات على مستوى الحقل",
+    "live_view": "الخريطة ثلاثية الأبعاد المباشرة",
+    "analysis_panel": "تحليلات الحقل",
+    "ndvi": "مؤشر NDVI",
+    "moisture": "الرطوبة",
+    "yield": "إمكانات الإنتاج",
+    "last_updated": "آخر تحديث",
+    "select_prompt": "اختر حقلاً لعرض التشخيصات",
+    "quick_actions": "إجراءات سريعة",
+    "actions": {
+      "ndvi": "تحليل NDVI",
+      "growth": "تتبع النمو",
+      "issues": "كشف المشكلات",
+      "export": "تصدير البيانات"
+    },
+    "ndvi_missing": "لا توجد قراءات NDVI محفوظة لهذا الحقل بعد. افتح الرصد البصري واختر مشهدًا صالحًا داخل حدود الحقل.",
+    "summary": {
+      "fields": "الحقول المراقبة",
+      "health": "متوسط الصحة",
+      "area": "إجمالي المساحة"
+    }
+  },
+  "services_status": {
+    "title": "حالة الخدمات",
+    "subtitle": "راقب صحة وأداء جميع التكاملات",
+    "refresh": "تحديث",
+    "sync_mode": "وضع المزامنة",
+    "sync": "متزامن",
+    "async": "غير متزامن",
+    "auto_refresh": "تحديث تلقائي",
+    "last_update": "آخر تحديث",
+    "overall_status": "الحالة العامة",
+    "latency": "الزمن المستغرق",
+    "status_labels": {
+      "healthy": "سليمة",
+      "degraded": "متدهورة",
+      "error": "خطأ"
+    },
+    "services": {
+      "weather": "خدمة الطقس",
+      "sensors": "شبكة الحساسات",
+      "esd": "خدمة الأقمار الصناعية",
+      "copernicus_catalog": "توافر مشاهد الحقل",
+      "geoapify_maps": "خريطة الأساس",
+      "supabase": "قاعدة البيانات"
+    },
+    "sensors_hint": "ستظهر قراءات الحقل عند ربط جهاز فعلي.",
+    "timeline": "خط سير التنفيذ",
+    "timeline_empty": "لا يوجد تنفيذ حديث بعد"
+  },
+  "notifications": {
+    "title": "الإشعارات",
+    "new_notification": "إشعار جديد",
+    "mark_as_read": "تعيين كمقروء",
+    "mark_all_read": "تعيين الكل كمقروء",
+    "delete_notification": "حذف الإشعار",
+    "clear_all": "مسح الكل",
+    "irrigation_alert": "تنبيه الري",
+    "weather_warning": "تحذير الطقس",
+    "pest_alert": "تنبيه الآفات",
+    "harvest_reminder": "تذكير الحصاد",
+    "maintenance_due": "صيانة مستحقة",
+    "price_alert": "تنبيه السعر"
+  },
+  "errors": {
+    "network_error": "خطأ في الشبكة",
+    "server_error": "خطأ في الخادم",
+    "validation_error": "خطأ في التحقق",
+    "authentication_error": "خطأ في المصادقة",
+    "authorization_error": "خطأ في التفويض",
+    "not_found": "غير موجود",
+    "forbidden": "غير مسموح",
+    "timeout": "انتهت المهلة",
+    "unknown_error": "خطأ غير معروف",
+    "try_again": "حاول مرة أخرى",
+    "contact_support": "اتصل بالدعم الفني"
+  },
+  "success": {
+    "data_saved": "تم حفظ البيانات بنجاح",
+    "data_updated": "تم تحديث البيانات بنجاح",
+    "data_deleted": "تم حذف البيانات بنجاح",
+    "operation_completed": "تمت العملية بنجاح",
+    "email_sent": "تم إرسال البريد الإلكتروني",
+    "password_changed": "تم تغيير كلمة المرور",
+    "profile_updated": "تم تحديث الملف الشخصي",
+    "settings_saved": "تم حفظ الإعدادات"
+  },
+  "validation": {
+    "required": "هذا الحقل مطلوب",
+    "email_invalid": "البريد الإلكتروني غير صحيح",
+    "phone_invalid": "رقم الهاتف غير صحيح",
+    "password_weak": "كلمة المرور ضعيفة",
+    "password_mismatch": "كلمات المرور غير متطابقة",
+    "min_length": "يجب أن يكون على الأقل {min} أحرف",
+    "max_length": "يجب أن يكون على الأكثر {max} أحرف",
+    "min_value": "يجب أن تكون القيمة على الأقل {min}",
+    "max_value": "يجب أن تكون القيمة على الأكثر {max}",
+    "numeric": "يجب أن تكون القيمة رقمية",
+    "positive": "يجب أن تكون القيمة موجبة",
+    "date_invalid": "التاريخ غير صحيح",
+    "url_invalid": "الرابط غير صحيح"
+  },
+  "landing_home": {
+    "hero": {
+      "image_alt": "طائرة درون تراقب حقلاً زراعياً",
+      "steps": {
+        "record": {
+          "label": "سجل المزرعة",
+          "value": "الحقول",
+          "detail": "الحدود والمحصول"
+        },
+        "observe": {
+          "label": "متابعة الموسم",
+          "value": "الخريطة",
+          "detail": "الغطاء النباتي والطقس"
+        },
+        "review": {
+          "label": "المتابعة الميدانية",
+          "value": "الزيارات",
+          "detail": "ملاحظات الفريق والتقارير"
+        }
+      }
+    },
+    "live": {
+      "title": "قراءات داخل حدود حقل مرجعي",
+      "subtitle": "عينة عامة من نوفمبر 2026. لكل قراءة مصدر وتاريخ، ويمكن فتح صورة المؤشر لفحصها.",
+      "button": "افتح خريطة الحقول"
+    },
+    "stories": {
+      "irrigation": {
+        "title": "تفاوت النمو داخل الحقل",
+        "impact": "متابعة الغطاء النباتي",
+        "summary": "إذا ظهرت بقعة أقل خضرة، قارنها بتاريخ الزراعة ثم زرها وسجّل حالة الأوراق والتربة.",
+        "check": "قبل تفسير التغير، راجع تاريخ الصورة ووجود سحب أو ظل."
+      },
+      "sensors": {
+        "title": "مراجعة الري بعد المطر",
+        "impact": "سجل الري والطقس",
+        "summary": "قارن المطر المسجل بموعد آخر رية، ثم افحص رطوبة التربة عند عمق الجذور قبل الجدولة.",
+        "check": "دوّن وقت القراءة ومكانها حتى يستطيع الفريق مقارنتها في الزيارة التالية."
+      }
+    },
+    "impact": {
+      "eyebrow": "في الحقل",
+      "title": "كيف تستخدم القراءات؟",
+      "description": "مثالان لترتيب الزيارة وتوثيق ما تلاحظه."
+    },
+    "ndvi": {
+      "tip": "نصيحة سريعة",
+      "heading": "كيف نقرأ خرائط NDVI",
+      "description": "يقارن NDVI انعكاس الضوء الأحمر وتحت الأحمر القريب. يفيد في تتبع تغيّر الغطاء النباتي، وتساعد الزيارة الميدانية على تفسير السبب.",
+      "cta": "تعرّف أكثر",
+      "image_alt": "طبقات طيفية توضح صحة الغطاء النباتي"
+    },
+    "footer": {
+      "rights": "جميع الحقوق محفوظة.",
+      "education_link": "المركز التعليمي"
+    },
+    "readings": {
+      "ndvi": {
+        "title": "مؤشر الغطاء النباتي",
+        "value": "0.655",
+        "date": "25 نوفمبر · صورة بصرية",
+        "description": "متوسط NDVI للبكسلات الصالحة داخل حدود العينة بعد استبعاد السحب والظلال."
+      },
+      "radar": {
+        "title": "شدة الإشارة الرادارية",
+        "value": "−8.05 dB",
+        "date": "24 نوفمبر · رصد راداري",
+        "description": "يعرض استقطاب VV اختلاف الإشارة عبر الحقل. تؤثر خشونة السطح وبنية النبات في هذه القراءة."
+      },
+      "coverage": {
+        "title": "تغطية العينة",
+        "value": "2,750",
+        "date": "25 نوفمبر · دقة 10 م",
+        "description": "عدد البكسلات الصالحة التي دخلت في حساب متوسط NDVI لهذا المضلع."
+      }
+    },
+    "open_raster": "عرض صورة القياس"
+  },
+  "farm_form": {
+    "title": "إضافة مزرعة جديدة",
+    "back": "رجوع",
+    "fields": {
+      "name": {
+        "label": "اسم المزرعة",
+        "placeholder": "اكتب اسم المزرعة"
+      },
+      "location": {
+        "label": "الموقع",
+        "placeholder": "المدينة / المحافظة"
+      },
+      "crop": {
+        "label": "المحصول الرئيسي",
+        "placeholder": "قمح، ذرة، نخيل..."
+      },
+      "area": {
+        "label": "المساحة (هكتار)",
+        "placeholder": "مثلاً 12.5"
+      }
+    },
+    "geo": {
+      "heading": "الإحداثيات الحالية",
+      "latitude": "خط العرض",
+      "longitude": "خط الطول",
+      "use_location": "استخدم موقعي كنقطة",
+      "locating": "جاري تحديد الموقع...",
+      "message": "نعتمد موقعك الحالي عند السماح بالوصول، ويمكنك تعديله بالنقر على الخريطة أو إدخال الإحداثيات يدويًا.",
+      "unsupported": "المتصفح لا يدعم تحديد الموقع.",
+      "denied": "تعذر الوصول إلى موقعك. عدّل النقطة يدوياً."
+    },
+    "map": {
+      "label": "ثبّت موقع المزرعة على الخريطة",
+      "hint": "انقر على الخريطة أو اسحب النقطة لضبط الموقع بدقة، ويمكنك تعديلها في أي وقت قبل الحفظ."
+    },
+    "actions": {
+      "cancel": "إلغاء",
+      "save": "حفظ المزرعة",
+      "saving": "جاري الحفظ..."
+    },
+    "alerts": {
+      "create_failed": "حدث خطأ أثناء إنشاء المزرعة"
+    }
+  },
+  "analytics": {
+    "soil_crop_title": "تحليلات التربة والمحاصيل",
+    "health_score": "نقاط الصحة",
+    "ndvi": "مؤشر NDVI",
+    "moisture": "الرطوبة",
+    "temperature": "درجة الحرارة",
+    "last_updated": "آخر تحديث",
+    "loading": "جاري تحميل البيانات...",
+    "error": "فشل تحميل البيانات",
+    "no_data": "لا توجد بيانات متاحة"
+  }
+}

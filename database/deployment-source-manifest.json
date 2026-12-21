@@ -1,0 +1,2560 @@
+{
+  "deployment_id": "dpl_24vWNh4PhtorAMUHowRgawxom1rz",
+  "deployment_url": "adham-agritech-rm41g61qz-adhamlouxors-projects.vercel.app",
+  "source_root": "src/",
+  "files_expected": 510,
+  "files_downloaded": 510,
+  "files_failed": [],
+  "files": [
+    {
+      "path": ".vercelignore",
+      "bytes": 36,
+      "vercel_uid": "85ffdce334223fbb3b01272df0b4d34ec62c8073"
+    },
+    {
+      "path": "next.config.mjs",
+      "bytes": 4269,
+      "vercel_uid": "d3ddbd49c18d5ecfd8942173a2ed9c083bc181c4"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 733793,
+      "vercel_uid": "b4022155c757c608d771130449d14c5a0fecb4c5"
+    },
+    {
+      "path": "package.json",
+      "bytes": 4769,
+      "vercel_uid": "805f8139fe568d8fa139d8393c65bbcc47d68cdb"
+    },
+    {
+      "path": "postcss.config.mjs",
+      "bytes": 144,
+      "vercel_uid": "8bc8c94648c8732e1890d7d4c14370a82b8d98d9"
+    },
+    {
+      "path": "public/.gitkeep",
+      "bytes": 62,
+      "vercel_uid": "93e5497cd3477fefed8ea34fee8b2873e29bfbd5"
+    },
+    {
+      "path": "public/assets/images/real_photos/credits.json",
+      "bytes": 1917,
+      "vercel_uid": "6cf2da9875cb917c0e77f3332eacd6f303511f86"
+    },
+    {
+      "path": "public/assets/images/real_photos/drone-monitoring.jpg",
+      "bytes": 243032,
+      "vercel_uid": "3c58b32c93b5dc6de1c98d6c413f3930e5a8856d"
+    },
+    {
+      "path": "public/assets/images/real_photos/drone-overview.mp4",
+      "bytes": 5046063,
+      "vercel_uid": "f520af798441f87d9a2a6aea5275451b5a9296ec"
+    },
+    {
+      "path": "public/assets/images/real_photos/drone-scouting.jpg",
+      "bytes": 77079,
+      "vercel_uid": "355606ff6ecde458bda12e1b089359a4009f710b"
+    },
+    {
+      "path": "public/assets/images/real_photos/farmer-tablet.jpg",
+      "bytes": 208883,
+      "vercel_uid": "1a82c811d0e1db1ac5555be8ac3d5580864bde3b"
+    },
+    {
+      "path": "public/assets/images/real_photos/greenhouse-insights.mp4",
+      "bytes": 1568719,
+      "vercel_uid": "f2dedd21763af126bb841a20318462d67d692d33"
+    },
+    {
+      "path": "public/assets/images/real_photos/greenhouse-lights.png",
+      "bytes": 1362138,
+      "vercel_uid": "e15de2c5a97a8c7dfc12da74e2bc3da5397841d5"
+    },
+    {
+      "path": "public/assets/images/real_photos/monitoring-dashboard.jpg",
+      "bytes": 143135,
+      "vercel_uid": "ea0413ea61b7961acee06224e8053993fe9129a1"
+    },
+    {
+      "path": "public/assets/images/real_photos/precision-harvest.jpg",
+      "bytes": 274176,
+      "vercel_uid": "ed9d7eb1f23052cf098b4c85c4a17a48e2c24484"
+    },
+    {
+      "path": "public/assets/images/real_photos/project-lead.jpg",
+      "bytes": 208883,
+      "vercel_uid": "1a82c811d0e1db1ac5555be8ac3d5580864bde3b"
+    },
+    {
+      "path": "public/assets/images/real_photos/smart-farming-console.jpg",
+      "bytes": 241470,
+      "vercel_uid": "a386a4e0e6eb5917f0884e4b49da9d3a2b4049e0"
+    },
+    {
+      "path": "public/assets/images/real_photos/smart-farming-technology.jpg",
+      "bytes": 44678,
+      "vercel_uid": "d8675d491f9a33da4a35de3bee4d2953a393f1a9"
+    },
+    {
+      "path": "public/assets/images/real_photos/soil-sensor.jpg",
+      "bytes": 206273,
+      "vercel_uid": "5f65c6939f9217e5a2819572f47b0150fb2122ba"
+    },
+    {
+      "path": "public/assets/images/real_photos/weather-station.jpg",
+      "bytes": 167067,
+      "vercel_uid": "fecb8ff3886eb98e328891939f99140412dd0934"
+    },
+    {
+      "path": "public/education/greenhouse.jpg",
+      "bytes": 151627,
+      "vercel_uid": "5d329eb8370b080cb6764eb57a365ea831fec6a4"
+    },
+    {
+      "path": "public/education/precision.jpg",
+      "bytes": 323710,
+      "vercel_uid": "cb8366da754ad9ace043e05565828f1800351700"
+    },
+    {
+      "path": "public/education/satellite.jpg",
+      "bytes": 543589,
+      "vercel_uid": "5888192a8492be7c73c11e62b66b6f1fb3882296"
+    },
+    {
+      "path": "public/favicon.ico",
+      "bytes": 0,
+      "vercel_uid": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+    },
+    {
+      "path": "public/favicon.svg",
+      "bytes": 780,
+      "vercel_uid": "440d936930d3a5992fc94bfdbb213ac3635b78b2"
+    },
+    {
+      "path": "public/icon-192x192.png",
+      "bytes": 5904,
+      "vercel_uid": "95747168c03ff2ad42ac4cf486c175fda5dcf42d"
+    },
+    {
+      "path": "public/icon-512x512.png",
+      "bytes": 21550,
+      "vercel_uid": "7dd3a249fd69af0b44d880de29f9401b1dbcf081"
+    },
+    {
+      "path": "public/images/StockCake-Drone_Agricultural_Monitoring_1762501699.jpg",
+      "bytes": 243032,
+      "vercel_uid": "3c58b32c93b5dc6de1c98d6c413f3930e5a8856d"
+    },
+    {
+      "path": "public/images/StockCake-Farmer_Using_Technology_1762501722.jpg",
+      "bytes": 208883,
+      "vercel_uid": "1a82c811d0e1db1ac5555be8ac3d5580864bde3b"
+    },
+    {
+      "path": "public/images/StockCake-Smart_Farming_Technology_1762501220.jpg",
+      "bytes": 241470,
+      "vercel_uid": "a386a4e0e6eb5917f0884e4b49da9d3a2b4049e0"
+    },
+    {
+      "path": "public/images/StockCake-agriculture_Images_and_Photos_1762501288.jpg",
+      "bytes": 206273,
+      "vercel_uid": "5f65c6939f9217e5a2819572f47b0150fb2122ba"
+    },
+    {
+      "path": "public/images/StockCake-agriculture_Images_and_Photos_1762501339.jpg",
+      "bytes": 274176,
+      "vercel_uid": "ed9d7eb1f23052cf098b4c85c4a17a48e2c24484"
+    },
+    {
+      "path": "public/images/agriculture-patterns-satellite-imager-nasa.jpg",
+      "bytes": 717446,
+      "vercel_uid": "be9119cfbb5774a39f45a7dbff323b6dd6052e9d"
+    },
+    {
+      "path": "public/images/ai-generated-8851632.png",
+      "bytes": 23569199,
+      "vercel_uid": "a338e5b09cfebfead80f5b6e192cef0658d3bedc"
+    },
+    {
+      "path": "public/images/ai-generated-9078772_1920.jpg",
+      "bytes": 1172003,
+      "vercel_uid": "f73327185646b33044d1a2101f05bd0b6e37b988"
+    },
+    {
+      "path": "public/images/generated-9258309.png",
+      "bytes": 37058102,
+      "vercel_uid": "bbecc65847465771f05b5a0d68c1b8176b5c2ee3"
+    },
+    {
+      "path": "public/images/istockphoto-1386172700-1024x1024.jpg",
+      "bytes": 90685,
+      "vercel_uid": "33f4ba3106d364648f622e59f4e8db48aae88310"
+    },
+    {
+      "path": "public/images/istockphoto-1463452333-1024x1024.jpg",
+      "bytes": 116654,
+      "vercel_uid": "7f8c88029c439fe20b75bd4fc48d133549c74969"
+    },
+    {
+      "path": "public/images/istockphoto-2063149512-1024x1024.jpg",
+      "bytes": 77965,
+      "vercel_uid": "ede3f9c7e006e3e1d65fb3ed3f3d4536c79e52c8"
+    },
+    {
+      "path": "public/images/istockphoto-2236213113-1024x1024.jpg",
+      "bytes": 77079,
+      "vercel_uid": "355606ff6ecde458bda12e1b089359a4009f710b"
+    },
+    {
+      "path": "public/images/library/StockCake-Drone_Agricultural_Monitoring_1762501699.jpg",
+      "bytes": 243032,
+      "vercel_uid": "3c58b32c93b5dc6de1c98d6c413f3930e5a8856d"
+    },
+    {
+      "path": "public/images/library/StockCake-Farmer_Using_Technology_1762501722.jpg",
+      "bytes": 208883,
+      "vercel_uid": "1a82c811d0e1db1ac5555be8ac3d5580864bde3b"
+    },
+    {
+      "path": "public/images/library/StockCake-Smart_Farming_Technology_1762501220.jpg",
+      "bytes": 241470,
+      "vercel_uid": "a386a4e0e6eb5917f0884e4b49da9d3a2b4049e0"
+    },
+    {
+      "path": "public/images/library/StockCake-agriculture_Images_and_Photos_1762501288.jpg",
+      "bytes": 206273,
+      "vercel_uid": "5f65c6939f9217e5a2819572f47b0150fb2122ba"
+    },
+    {
+      "path": "public/images/library/StockCake-agriculture_Images_and_Photos_1762501339.jpg",
+      "bytes": 274176,
+      "vercel_uid": "ed9d7eb1f23052cf098b4c85c4a17a48e2c24484"
+    },
+    {
+      "path": "public/images/library/ai-generated-8851632.png",
+      "bytes": 23569199,
+      "vercel_uid": "a338e5b09cfebfead80f5b6e192cef0658d3bedc"
+    },
+    {
+      "path": "public/images/library/generated-9258309.png",
+      "bytes": 37058102,
+      "vercel_uid": "bbecc65847465771f05b5a0d68c1b8176b5c2ee3"
+    },
+    {
+      "path": "public/images/library/istockphoto-1322050396-1024x1024.jpg",
+      "bytes": 167067,
+      "vercel_uid": "fecb8ff3886eb98e328891939f99140412dd0934"
+    },
+    {
+      "path": "public/images/library/istockphoto-1386172700-1024x1024.jpg",
+      "bytes": 90685,
+      "vercel_uid": "33f4ba3106d364648f622e59f4e8db48aae88310"
+    },
+    {
+      "path": "public/images/library/istockphoto-1387815816-640_adpp_is.mp4",
+      "bytes": 5046063,
+      "vercel_uid": "f520af798441f87d9a2a6aea5275451b5a9296ec"
+    },
+    {
+      "path": "public/images/library/istockphoto-1463452333-1024x1024.jpg",
+      "bytes": 116654,
+      "vercel_uid": "7f8c88029c439fe20b75bd4fc48d133549c74969"
+    },
+    {
+      "path": "public/images/library/istockphoto-1620386550-640_adpp_is.mp4",
+      "bytes": 1568719,
+      "vercel_uid": "f2dedd21763af126bb841a20318462d67d692d33"
+    },
+    {
+      "path": "public/images/library/istockphoto-2063149512-1024x1024.jpg",
+      "bytes": 77965,
+      "vercel_uid": "ede3f9c7e006e3e1d65fb3ed3f3d4536c79e52c8"
+    },
+    {
+      "path": "public/images/library/istockphoto-2173432058-640_adpp_is.mp4",
+      "bytes": 4075734,
+      "vercel_uid": "4bf486bc0494b026aa0e39e42c2147324f24ecaf"
+    },
+    {
+      "path": "public/images/library/istockphoto-2190887595-640_adpp_is.mp4",
+      "bytes": 739587,
+      "vercel_uid": "ab19f8b40701fa7e94e052e198b183fc65a76844"
+    },
+    {
+      "path": "public/images/library/istockphoto-2236213113-1024x1024.jpg",
+      "bytes": 77079,
+      "vercel_uid": "355606ff6ecde458bda12e1b089359a4009f710b"
+    },
+    {
+      "path": "public/images/library/istockphoto-866534464-1024x1024.jpg",
+      "bytes": 143135,
+      "vercel_uid": "ea0413ea61b7961acee06224e8053993fe9129a1"
+    },
+    {
+      "path": "public/images/library/modern-farming-8836913_1280.png",
+      "bytes": 1362138,
+      "vercel_uid": "e15de2c5a97a8c7dfc12da74e2bc3da5397841d5"
+    },
+    {
+      "path": "public/images/library/pexels-drone.jpg",
+      "bytes": 259242,
+      "vercel_uid": "98e638cd4ae8e94d48e3bd3fc320f107e5b58fa8"
+    },
+    {
+      "path": "public/images/library/pexels-farmer-tablet.jpg",
+      "bytes": 83467,
+      "vercel_uid": "7cd9496dbef494033056415e9c05022b6b72f9c0"
+    },
+    {
+      "path": "public/images/library/pexels-founder.jpg",
+      "bytes": 48061,
+      "vercel_uid": "cf0bf5c22030784667106b1aa67077ecde83a02a"
+    },
+    {
+      "path": "public/images/library/pexels-irrigation.jpg",
+      "bytes": 390170,
+      "vercel_uid": "cb6800213672a5e6f861cbb807c0841322c3e795"
+    },
+    {
+      "path": "public/images/library/pexels-sensors.jpg",
+      "bytes": 123052,
+      "vercel_uid": "0ab887e12052cd1d5ae20a694072c2660ad8382f"
+    },
+    {
+      "path": "public/images/library/smart-farming-technology-stockcake.jpg",
+      "bytes": 44678,
+      "vercel_uid": "d8675d491f9a33da4a35de3bee4d2953a393f1a9"
+    },
+    {
+      "path": "public/images/library/unsplash-drone-field.jpg",
+      "bytes": 150899,
+      "vercel_uid": "9a2f0489a99b040132ee64bfc2cf3f06e81e09d7"
+    },
+    {
+      "path": "public/images/modern-farming-8836913_1280.png",
+      "bytes": 1362138,
+      "vercel_uid": "e15de2c5a97a8c7dfc12da74e2bc3da5397841d5"
+    },
+    {
+      "path": "public/images/smart-farming-technology-stockcake.jpg",
+      "bytes": 44678,
+      "vercel_uid": "d8675d491f9a33da4a35de3bee4d2953a393f1a9"
+    },
+    {
+      "path": "public/images/web/StockCake-Drone_Agricultural_Monitoring_1762501699.webp",
+      "bytes": 30220,
+      "vercel_uid": "994d022df66caebb62b035a2da9d0a60ac2bf64c"
+    },
+    {
+      "path": "public/images/web/StockCake-Farmer_Using_Technology_1762501722.webp",
+      "bytes": 43688,
+      "vercel_uid": "6eabcec2ff40a95c1c0a9d02411906538ee99563"
+    },
+    {
+      "path": "public/images/web/StockCake-Smart_Farming_Technology_1762501220.webp",
+      "bytes": 67260,
+      "vercel_uid": "de7bd310e51de4e075ee4f2ca0e1b3b1557a0604"
+    },
+    {
+      "path": "public/images/web/StockCake-agriculture_Images_and_Photos_1762501288.webp",
+      "bytes": 53420,
+      "vercel_uid": "d4120c45cfa7f03bf5d977dd130749ca09a43976"
+    },
+    {
+      "path": "public/images/web/StockCake-agriculture_Images_and_Photos_1762501339.webp",
+      "bytes": 106114,
+      "vercel_uid": "72874da3adb0d2079b8333a6f967f8585cdcfa7d"
+    },
+    {
+      "path": "public/images/web/ai-generated-8851632.webp",
+      "bytes": 129612,
+      "vercel_uid": "f7ac45f95f15ce6a29c505b7a1b2a4dbc6531fea"
+    },
+    {
+      "path": "public/images/web/ai-generated-9078772_1920.webp",
+      "bytes": 153772,
+      "vercel_uid": "80f38e354ad9f53486b930762e2f6b17af6ea8bd"
+    },
+    {
+      "path": "public/images/web/istockphoto-1386172700-1024x1024.webp",
+      "bytes": 36342,
+      "vercel_uid": "595f7ba0d6dae63c3078165194ffc78a721fa0bd"
+    },
+    {
+      "path": "public/images/web/istockphoto-1463452333-1024x1024.webp",
+      "bytes": 52642,
+      "vercel_uid": "4a3738f9cd1c7980b6bc04ff6a9497d2d5833115"
+    },
+    {
+      "path": "public/images/web/istockphoto-2063149512-1024x1024.webp",
+      "bytes": 33592,
+      "vercel_uid": "ae37241ae00c74036dfb521468ba2b07a1b6249b"
+    },
+    {
+      "path": "public/images/web/istockphoto-2236213113-1024x1024.webp",
+      "bytes": 35596,
+      "vercel_uid": "12f24231a3a5e26628240dbcf97b1292f02f7512"
+    },
+    {
+      "path": "public/images/web/smart-farming-technology-stockcake.webp",
+      "bytes": 27536,
+      "vercel_uid": "91c92d7b27e31d4a40b23c393cf6ec8e8e2c2cd3"
+    },
+    {
+      "path": "public/manifest.json",
+      "bytes": 535,
+      "vercel_uid": "f3d10c70da35993c558373d73457517c1098a959"
+    },
+    {
+      "path": "public/mapbox-logo.svg",
+      "bytes": 3012,
+      "vercel_uid": "50f9f684f853481a4ea9ebe07dd56ff662b81ee3"
+    },
+    {
+      "path": "public/mvp-evidence/evi.png",
+      "bytes": 5460,
+      "vercel_uid": "a422d555dc1cc2de8247a6a8c48e2d8e1f56a5ae"
+    },
+    {
+      "path": "public/mvp-evidence/ndmi.png",
+      "bytes": 1622,
+      "vercel_uid": "f95799989cf7b923fd360f7e7038f4586db39a54"
+    },
+    {
+      "path": "public/mvp-evidence/ndre.png",
+      "bytes": 1629,
+      "vercel_uid": "21e7293d03698656661780c087f2a0e852ae55fd"
+    },
+    {
+      "path": "public/mvp-evidence/ndvi-coverage.png",
+      "bytes": 181,
+      "vercel_uid": "f7996ff52a6a84e849e6ad7f3aa6cc16910ed642"
+    },
+    {
+      "path": "public/mvp-evidence/ndvi.png",
+      "bytes": 5243,
+      "vercel_uid": "e1b2ccb732db343748c91f782e8cd32d6a6d7726"
+    },
+    {
+      "path": "public/mvp-evidence/radar-vh.png",
+      "bytes": 4595,
+      "vercel_uid": "dc19e6e423f1f5e93e0e1fb200071066bb14c5a6"
+    },
+    {
+      "path": "public/mvp-evidence/radar-vv.png",
+      "bytes": 4980,
+      "vercel_uid": "21029bade9053991f072c89eb3a45967c3325ca7"
+    },
+    {
+      "path": "public/mvp-evidence/reference-observation.json",
+      "bytes": 5393,
+      "vercel_uid": "eae14b541ddf593bc8bc7fd3fbd95da30174124e"
+    },
+    {
+      "path": "public/offline.html",
+      "bytes": 1639,
+      "vercel_uid": "cbc00db2bda415599c9c5dc1e13b1d3556c70518"
+    },
+    {
+      "path": "public/partners/global/eosda.svg",
+      "bytes": 830,
+      "vercel_uid": "5f888149db23e8eb1cb7e6b36ac3f02a2d850083"
+    },
+    {
+      "path": "public/partners/global/google-earth-engine.svg",
+      "bytes": 1026,
+      "vercel_uid": "257f6bf719b55c9d8ab3eb940b080d91a5d5983b"
+    },
+    {
+      "path": "public/partners/global/nasa.svg",
+      "bytes": 1000,
+      "vercel_uid": "0667a77f3fa5b4852b5871cbf36dcd0cfec9ed08"
+    },
+    {
+      "path": "public/partners/global/openai.svg",
+      "bytes": 1269,
+      "vercel_uid": "be8a748895ec1e4db4627b426528cea4b8337f23"
+    },
+    {
+      "path": "public/partners/global/planet.svg",
+      "bytes": 524,
+      "vercel_uid": "9f97ff74300a38621dcb01cd4e6005dbefa55ec5"
+    },
+    {
+      "path": "public/partners/global/sentinel.png",
+      "bytes": 73717,
+      "vercel_uid": "20e3a5eef1d2b6cbd73204c47dcdb047de89ee49"
+    },
+    {
+      "path": "public/placeholder.svg",
+      "bytes": 346,
+      "vercel_uid": "11e4c32f43dbdab3f0129ce976ce8d571db993d3"
+    },
+    {
+      "path": "public/sw.js",
+      "bytes": 1748,
+      "vercel_uid": "d3727e7d9a04b732ab3cd7df6696b7bc5036e1e5"
+    },
+    {
+      "path": "public/vendor/mapbox-gl-draw.css",
+      "bytes": 4492,
+      "vercel_uid": "e3acb7cda7072e6b6fd13bb250ff495ef2e8a5ba"
+    },
+    {
+      "path": "public/vendor/mapbox-gl-draw.js",
+      "bytes": 79151,
+      "vercel_uid": "bde6d35c6341245b61f13b5afbc1e1151cfd1264"
+    },
+    {
+      "path": "release-check.mjs",
+      "bytes": 6898,
+      "vercel_uid": "de904791ff0590ed1e290f82002026bb05c0415c"
+    },
+    {
+      "path": "scripts/verify-assistant-finish.cjs",
+      "bytes": 4777,
+      "vercel_uid": "97a92d3f4b486b7aa658fd6a837bcb3d8b245432"
+    },
+    {
+      "path": "scripts/verify-assistant-markdown.cjs",
+      "bytes": 2229,
+      "vercel_uid": "cc2ddab3c6e0dbf82c23cfb063878d75708d88b7"
+    },
+    {
+      "path": "scripts/verify-atlas-providers.cjs",
+      "bytes": 11057,
+      "vercel_uid": "2b8e52d504e26c96f00e83bdefd01966d5c66176"
+    },
+    {
+      "path": "scripts/verify-automatic-interpretation.cjs",
+      "bytes": 12248,
+      "vercel_uid": "b15a1c18eb81061aa792dc40353d3857245064cd"
+    },
+    {
+      "path": "scripts/verify-comparison.cjs",
+      "bytes": 4697,
+      "vercel_uid": "552532f467d6e5a5aaa79b966421920749872e51"
+    },
+    {
+      "path": "scripts/verify-daily-refresh.cjs",
+      "bytes": 7942,
+      "vercel_uid": "856d16577ccd763f46e9ae4865be21405b4e6c4b"
+    },
+    {
+      "path": "scripts/verify-field-footprints.cjs",
+      "bytes": 2329,
+      "vercel_uid": "f0bf9d0292b94df7ef8b1391e4a78e457cfa7ba6"
+    },
+    {
+      "path": "scripts/verify-field-review.cjs",
+      "bytes": 9783,
+      "vercel_uid": "8f66789f7495b84789f6d0a48d53677deac090f8"
+    },
+    {
+      "path": "scripts/verify-optical-feedback.cjs",
+      "bytes": 4731,
+      "vercel_uid": "31fdc377d2d3770c63f36ab8097bbb258ab5a6f9"
+    },
+    {
+      "path": "scripts/verify-pwa-cache.cjs",
+      "bytes": 3489,
+      "vercel_uid": "a3e93bd056cd26c1323b9e8e98386b8286ae2ff7"
+    },
+    {
+      "path": "scripts/verify-science.cjs",
+      "bytes": 16644,
+      "vercel_uid": "990e9032ef25ea24d25fa6e6815ce5e8742a167c"
+    },
+    {
+      "path": "scripts/verify-scouting-visits.cjs",
+      "bytes": 5077,
+      "vercel_uid": "85336b0cc948ca2d7b652df7af4eb6575d355abd"
+    },
+    {
+      "path": "scripts/verify-specialist-review.cjs",
+      "bytes": 11189,
+      "vercel_uid": "958dab71c8ebfcf8703426c9d96d80f912353897"
+    },
+    {
+      "path": "scripts/verify-spectral-scope.cjs",
+      "bytes": 5272,
+      "vercel_uid": "3b7d4f2bbface6e2f086dc61f01dcc2be8c22ce9"
+    },
+    {
+      "path": "src/app/_page.tsx",
+      "bytes": 189,
+      "vercel_uid": "35315fbf61e3f34286664b4155a02f81aeb6948a"
+    },
+    {
+      "path": "src/app/about/page.tsx",
+      "bytes": 3464,
+      "vercel_uid": "4724cd7cbf7ece596fe0c4bd78ac303897b25452"
+    },
+    {
+      "path": "src/app/api/agricultural-knowledge/route.ts",
+      "bytes": 5815,
+      "vercel_uid": "9ddc9e0c92c67601291996b2cfeeb11a95d40483"
+    },
+    {
+      "path": "src/app/api/ai-assistant/history/route.ts",
+      "bytes": 2344,
+      "vercel_uid": "0c439290cf1add81669f76cb73014716db6a7735"
+    },
+    {
+      "path": "src/app/api/ai-assistant/providers/route.ts",
+      "bytes": 971,
+      "vercel_uid": "a91d1e148c199a047222fb080886790fe6cd34cc"
+    },
+    {
+      "path": "src/app/api/ai-assistant/route.ts",
+      "bytes": 13218,
+      "vercel_uid": "2ee32c331556b684ba54638a46b72ee742298cc3"
+    },
+    {
+      "path": "src/app/api/ai/analyze-soil/route.ts",
+      "bytes": 287,
+      "vercel_uid": "a839bf75e7e92f93c9d6ebdb70a9828d0d21bdea"
+    },
+    {
+      "path": "src/app/api/ai/models/route.ts",
+      "bytes": 696,
+      "vercel_uid": "33a1b71800bf67cc19936e290e1a78628d25465c"
+    },
+    {
+      "path": "src/app/api/ai/predict-disease/route.ts",
+      "bytes": 155,
+      "vercel_uid": "a48940c1d332cd3d56e8d140ac627c450e1e4027"
+    },
+    {
+      "path": "src/app/api/ai/test/route.ts",
+      "bytes": 142,
+      "vercel_uid": "ba526ddf60856cec1001daae6cc4ad9eb2743cdb"
+    },
+    {
+      "path": "src/app/api/analytics/usage/route.ts",
+      "bytes": 2828,
+      "vercel_uid": "08567d74a79e2a094d5ad92b1dcadd622cd3cbdb"
+    },
+    {
+      "path": "src/app/api/auth/signup/route.ts",
+      "bytes": 1865,
+      "vercel_uid": "d8577aee94ff601b888b438e251af4e870404221"
+    },
+    {
+      "path": "src/app/api/cron/analytics/route.ts",
+      "bytes": 285,
+      "vercel_uid": "4c7e90644aab0190d03d06216dc1abb17c3c0dcd"
+    },
+    {
+      "path": "src/app/api/debug/database/route.ts",
+      "bytes": 3707,
+      "vercel_uid": "179651907d666e79de80773af0fc4cff77e787fd"
+    },
+    {
+      "path": "src/app/api/eosda/image/route.ts",
+      "bytes": 1753,
+      "vercel_uid": "7149db7195b433ea769565b0efffbfb28cb1f48c"
+    },
+    {
+      "path": "src/app/api/eosda/imagery/route.ts",
+      "bytes": 9350,
+      "vercel_uid": "63a41c68ad54e3ed8d27d4b77c74aef313b4efb3"
+    },
+    {
+      "path": "src/app/api/eosda/proxy/route.ts",
+      "bytes": 2674,
+      "vercel_uid": "2cd669a03ef2a2e59d413c2d5b0dac9460e695c3"
+    },
+    {
+      "path": "src/app/api/eosda/route.ts",
+      "bytes": 6489,
+      "vercel_uid": "6b596703d440d18a8a95cbc46705253a98a076ec"
+    },
+    {
+      "path": "src/app/api/farms/[farmId]/route.ts",
+      "bytes": 967,
+      "vercel_uid": "90afb7c400fa882cfd96c5663f8eeb49f0b26b29"
+    },
+    {
+      "path": "src/app/api/farms/route.ts",
+      "bytes": 2063,
+      "vercel_uid": "ffdc2cc67d73f23476906e4196ee0ae7682fe52a"
+    },
+    {
+      "path": "src/app/api/field-records/route.ts",
+      "bytes": 7125,
+      "vercel_uid": "7023b663bb685932c3967febed1a6efd137cb1ea"
+    },
+    {
+      "path": "src/app/api/field-reports/route.ts",
+      "bytes": 7696,
+      "vercel_uid": "8dd8ab64f826b1d624e0ea61d0019c8ae3952a5d"
+    },
+    {
+      "path": "src/app/api/fields/[fieldId]/automatic-review/route.ts",
+      "bytes": 2449,
+      "vercel_uid": "62eaf2240de33b9e99dad9baaa8b1f3082670639"
+    },
+    {
+      "path": "src/app/api/fields/[fieldId]/comparison/route.ts",
+      "bytes": 7229,
+      "vercel_uid": "365b200df2d9b122a6bf433f2aa0e6d450b100be"
+    },
+    {
+      "path": "src/app/api/fields/[fieldId]/condition/route.ts",
+      "bytes": 2722,
+      "vercel_uid": "bd08f2a53258789cd329cb6c7bc0273f8cb29a0b"
+    },
+    {
+      "path": "src/app/api/fields/[fieldId]/environment/route.ts",
+      "bytes": 1525,
+      "vercel_uid": "abdff712fa6df81b33ab11648f3e98845fda358b"
+    },
+    {
+      "path": "src/app/api/fields/[fieldId]/irrigation/schedule/route.ts",
+      "bytes": 221,
+      "vercel_uid": "cd00b0f31dc132e8e549e897892072298ed43348"
+    },
+    {
+      "path": "src/app/api/fields/[fieldId]/irrigation/start/route.ts",
+      "bytes": 221,
+      "vercel_uid": "cd00b0f31dc132e8e549e897892072298ed43348"
+    },
+    {
+      "path": "src/app/api/fields/[fieldId]/irrigation/stop/route.ts",
+      "bytes": 221,
+      "vercel_uid": "cd00b0f31dc132e8e549e897892072298ed43348"
+    },
+    {
+      "path": "src/app/api/fields/[fieldId]/metrics/route.ts",
+      "bytes": 1431,
+      "vercel_uid": "3ecd9e7968722f5c3f978bc19baa28cf6cb5764d"
+    },
+    {
+      "path": "src/app/api/fields/[fieldId]/ndvi/route.ts",
+      "bytes": 2392,
+      "vercel_uid": "f44893c1738e806754a74b36fddcbfd1154b22c8"
+    },
+    {
+      "path": "src/app/api/fields/[fieldId]/radar/route.ts",
+      "bytes": 1808,
+      "vercel_uid": "77bbbbefc716b391b3b8905c711629213f9dd990"
+    },
+    {
+      "path": "src/app/api/fields/[fieldId]/refresh-status/route.ts",
+      "bytes": 3934,
+      "vercel_uid": "7fc5271aa70c080ec48d5e6e61a0e2a590f18db4"
+    },
+    {
+      "path": "src/app/api/fields/[fieldId]/route.ts",
+      "bytes": 3415,
+      "vercel_uid": "eea7bae25b5cc4deebf525b5207ad552096d1a22"
+    },
+    {
+      "path": "src/app/api/fields/[fieldId]/soil/route.ts",
+      "bytes": 2937,
+      "vercel_uid": "45c5f9e6f1b82e2ecde2533933b2f93386e80485"
+    },
+    {
+      "path": "src/app/api/fields/[fieldId]/spectral/route.ts",
+      "bytes": 3202,
+      "vercel_uid": "ba17fc7884eebe57d013e8c69fe265de1d381e4e"
+    },
+    {
+      "path": "src/app/api/fields/[fieldId]/weather/route.ts",
+      "bytes": 4979,
+      "vercel_uid": "07a602aecec1cc37c20f691a65187407910b3e4d"
+    },
+    {
+      "path": "src/app/api/fields/insights/route.ts",
+      "bytes": 1459,
+      "vercel_uid": "dbec2df8aa4f99a783dad7c2e6e5f194012b5e8e"
+    },
+    {
+      "path": "src/app/api/fields/route.ts",
+      "bytes": 1241,
+      "vercel_uid": "44d1e7c223542c7bbd9d38bd7f3a93119796702f"
+    },
+    {
+      "path": "src/app/api/grok-assistant/route.ts",
+      "bytes": 271,
+      "vercel_uid": "999df15a6841ca162a78a3de3cf5b5b7e926f902"
+    },
+    {
+      "path": "src/app/api/jobs/daily-field-review/route.ts",
+      "bytes": 1348,
+      "vercel_uid": "d321bd48a175fe775759b8bc4a04eba7eb2f1e6d"
+    },
+    {
+      "path": "src/app/api/jobs/field-observation-interpretation/route.ts",
+      "bytes": 1320,
+      "vercel_uid": "b17561712933a9b353c247ba80169c0c582ca64f"
+    },
+    {
+      "path": "src/app/api/knowledge-hub/articles/[slug]/route.ts",
+      "bytes": 631,
+      "vercel_uid": "37c475ef9ed8e8e3c5fab1836a774626172e2890"
+    },
+    {
+      "path": "src/app/api/knowledge-hub/articles/route.ts",
+      "bytes": 588,
+      "vercel_uid": "bfb40115d791f63f5cb129d8ec7e765d5f95a4f8"
+    },
+    {
+      "path": "src/app/api/knowledge-hub/search/route.ts",
+      "bytes": 464,
+      "vercel_uid": "c3222bb53a852aa474bf5ffee52438f154849693"
+    },
+    {
+      "path": "src/app/api/mapbox/validate/route.ts",
+      "bytes": 1277,
+      "vercel_uid": "d477fe4e994b8acd0a9eb5c21ce0386306e98ca6"
+    },
+    {
+      "path": "src/app/api/migrations/esoda-integration/route.ts",
+      "bytes": 7357,
+      "vercel_uid": "5d9fd0aa778ab76930e96628a09f76df10c38779"
+    },
+    {
+      "path": "src/app/api/mvp-advisor/route.ts",
+      "bytes": 2104,
+      "vercel_uid": "579f9ab7251e2df123e17e9ad1e35de470766f37"
+    },
+    {
+      "path": "src/app/api/ndvi/update/route.ts",
+      "bytes": 153,
+      "vercel_uid": "4d4e7620cf9856f666e9b5d1a3c24a922b4de0ed"
+    },
+    {
+      "path": "src/app/api/notifications/[notificationId]/read/route.ts",
+      "bytes": 437,
+      "vercel_uid": "579674da909ad00b0f290ad8fc7facc3b0442e83"
+    },
+    {
+      "path": "src/app/api/notifications/route.ts",
+      "bytes": 900,
+      "vercel_uid": "db1d33da819ed38b71238c9c03f7578433538947"
+    },
+    {
+      "path": "src/app/api/observations/[id]/route.ts",
+      "bytes": 905,
+      "vercel_uid": "076605367fbd293d3c114b87d284c7c357454e22"
+    },
+    {
+      "path": "src/app/api/observations/route.ts",
+      "bytes": 843,
+      "vercel_uid": "0973919fed156aef77303306e2cb2e04a5fbafd1"
+    },
+    {
+      "path": "src/app/api/platform-test/route.ts",
+      "bytes": 7002,
+      "vercel_uid": "c49a862d9249d13ef1dbb693a1c6198d17016248"
+    },
+    {
+      "path": "src/app/api/sensors/ingest/route.ts",
+      "bytes": 480,
+      "vercel_uid": "46da6b1980feaed96628dd4f29ac7b3cc74a6592"
+    },
+    {
+      "path": "src/app/api/sentinel/imagery/route.ts",
+      "bytes": 1866,
+      "vercel_uid": "c99f0c03739a2a48fbcd854193240fb2c6543b25"
+    },
+    {
+      "path": "src/app/api/sentinel/ndvi/route.ts",
+      "bytes": 1771,
+      "vercel_uid": "316911cbdf463715596589a03f5304265fa63a2d"
+    },
+    {
+      "path": "src/app/api/sentinel/tiles/[z]/[x]/[y]/route.ts",
+      "bytes": 1554,
+      "vercel_uid": "e5426af5af1f91eebc7921ab22b3097ec4fc4459"
+    },
+    {
+      "path": "src/app/api/services/health/route.ts",
+      "bytes": 3909,
+      "vercel_uid": "e3b60af2e714eb619f84c4df8ab4dba8f670037c"
+    },
+    {
+      "path": "src/app/api/soil-analysis/analyze-from-satellite/route.ts",
+      "bytes": 1729,
+      "vercel_uid": "ad196dfffe28b9b27daf4610a43cff10c3230033"
+    },
+    {
+      "path": "src/app/api/soil-analysis/dynamic/route.ts",
+      "bytes": 76,
+      "vercel_uid": "332a3a7a0e99503ff76e173d9713b150ad7c6f69"
+    },
+    {
+      "path": "src/app/api/soil-analysis/recommendations/route.ts",
+      "bytes": 258,
+      "vercel_uid": "22ff379da0fc5b37bb515f2b0d035aca0499ab98"
+    },
+    {
+      "path": "src/app/api/spectral/fields/route.ts",
+      "bytes": 884,
+      "vercel_uid": "08552a585e6b44dfa73523f7795fd82c7d001a69"
+    },
+    {
+      "path": "src/app/api/system/health/route.ts",
+      "bytes": 1083,
+      "vercel_uid": "1d73b6c3a147b24ec0d9784ea23ad5018921877c"
+    },
+    {
+      "path": "src/app/api/tasks/[taskId]/route.ts",
+      "bytes": 4607,
+      "vercel_uid": "66f873cc263210c21495d86d2c66a00e64005777"
+    },
+    {
+      "path": "src/app/api/tasks/route.ts",
+      "bytes": 3545,
+      "vercel_uid": "297e2b83c9684a4015aeabb8196318d7fcd470ea"
+    },
+    {
+      "path": "src/app/api/tasks/utils.ts",
+      "bytes": 871,
+      "vercel_uid": "42e43c1f1b0a78a86738aba96f9242ab4613eeaf"
+    },
+    {
+      "path": "src/app/api/test-direct/route.ts",
+      "bytes": 1175,
+      "vercel_uid": "8eab78cd6e1f8ad405694ba64ea1872a6d96eafe"
+    },
+    {
+      "path": "src/app/api/test-env/route.ts",
+      "bytes": 71,
+      "vercel_uid": "ad10729a610eb5cb8e951758c3c4123e4f13bad0"
+    },
+    {
+      "path": "src/app/api/test-eosda/route.ts",
+      "bytes": 5310,
+      "vercel_uid": "dde32e1e0ef2576735dea692748b987114267595"
+    },
+    {
+      "path": "src/app/api/test-field-map/route.ts",
+      "bytes": 5721,
+      "vercel_uid": "3dac180fcffe7f3f0348510dbb8caed0e01b182e"
+    },
+    {
+      "path": "src/app/api/test-satellite-analytics/route.ts",
+      "bytes": 4702,
+      "vercel_uid": "ea8ce5e366cde539f5a6bdee0a71ca7d11982b36"
+    },
+    {
+      "path": "src/app/api/test-service-client/route.ts",
+      "bytes": 1069,
+      "vercel_uid": "3c9d32241cd2fd76b773d336640b2ed8d6afd8df"
+    },
+    {
+      "path": "src/app/api/test-simple/route.ts",
+      "bytes": 1577,
+      "vercel_uid": "e5cc3dcfdf27dfd0efb846a84940ba09deda60c5"
+    },
+    {
+      "path": "src/app/api/test-supabase/route.ts",
+      "bytes": 1764,
+      "vercel_uid": "d349df025f1403a9ba8de9966bdff2e3aa04f564"
+    },
+    {
+      "path": "src/app/api/weather/route.ts",
+      "bytes": 2818,
+      "vercel_uid": "cc1785aa7aae600ec5bf32a0de2e65d776cf7245"
+    },
+    {
+      "path": "src/app/auth/account-copy.ts",
+      "bytes": 7272,
+      "vercel_uid": "a0841a0fb3cba702cdb559662ded0d80b190d63b"
+    },
+    {
+      "path": "src/app/auth/account-panel.tsx",
+      "bytes": 3020,
+      "vercel_uid": "61cee90c5a6d62a5cfeff347abae43805a60a302"
+    },
+    {
+      "path": "src/app/auth/callback/route.ts",
+      "bytes": 684,
+      "vercel_uid": "6791ffc956973178a92ddbb3f1d7e8e925cfcfef"
+    },
+    {
+      "path": "src/app/auth/completion-redirect.ts",
+      "bytes": 322,
+      "vercel_uid": "c007b9fe27ff0f3c1dd4546fd4f052f99bde0bf0"
+    },
+    {
+      "path": "src/app/auth/confirm/route.ts",
+      "bytes": 800,
+      "vercel_uid": "154c857055bcf6e06bd364abdacf5a3361024407"
+    },
+    {
+      "path": "src/app/auth/error/page.tsx",
+      "bytes": 597,
+      "vercel_uid": "95fb825f33f04b842e4b37d19949731c938c5d66"
+    },
+    {
+      "path": "src/app/auth/forgot-password/page.tsx",
+      "bytes": 1803,
+      "vercel_uid": "43d332a8a3b7b34a4d34c43f1d03c7910ddf5979"
+    },
+    {
+      "path": "src/app/auth/login/page.tsx",
+      "bytes": 2310,
+      "vercel_uid": "bcbeb9216e3472276eb1779d4044be5199a41728"
+    },
+    {
+      "path": "src/app/auth/logout/page.tsx",
+      "bytes": 1657,
+      "vercel_uid": "11d169e90da72657b17218cf2342cdbb8bc9eace"
+    },
+    {
+      "path": "src/app/auth/reset-password/page.tsx",
+      "bytes": 3240,
+      "vercel_uid": "eab15796bc21721376e349f52d1c2ababec9f930"
+    },
+    {
+      "path": "src/app/auth/signup-success/page.tsx",
+      "bytes": 684,
+      "vercel_uid": "965fac9a440136a8bd0d24c267d9b52c903b9504"
+    },
+    {
+      "path": "src/app/auth/signup/page.tsx",
+      "bytes": 3827,
+      "vercel_uid": "a24dfb2cbb7f5aaa97d6671845841ef56355c3c4"
+    },
+    {
+      "path": "src/app/business-model/page.tsx",
+      "bytes": 1682,
+      "vercel_uid": "19fe47cdfd72f8014d110743ed196d9265bdedd1"
+    },
+    {
+      "path": "src/app/dashboard/agronomy-insights/page.tsx",
+      "bytes": 6067,
+      "vercel_uid": "493f868b5389b3c95ba79f65e200956473d03f01"
+    },
+    {
+      "path": "src/app/dashboard/ai-assistant/history/[id]/page.tsx",
+      "bytes": 1956,
+      "vercel_uid": "4253644400bacb75f87eaddd1e5b9cd530660cd7"
+    },
+    {
+      "path": "src/app/dashboard/ai-assistant/page.tsx",
+      "bytes": 29308,
+      "vercel_uid": "1805a916c7661f0c319db6a5bb5d6c02d2ac3464"
+    },
+    {
+      "path": "src/app/dashboard/ai-diagnostics/page.tsx",
+      "bytes": 5226,
+      "vercel_uid": "976478c1b9c28f836551e4823442e8640bb95687"
+    },
+    {
+      "path": "src/app/dashboard/crop-monitoring/[id]/page.tsx",
+      "bytes": 253,
+      "vercel_uid": "cd50b418c59cb09c4a870522a53237a83d6a7f3a"
+    },
+    {
+      "path": "src/app/dashboard/crop-monitoring/new/page.tsx",
+      "bytes": 174,
+      "vercel_uid": "6147aa47913c9325c58fe6c5dc3b8b3ad20c60d5"
+    },
+    {
+      "path": "src/app/dashboard/crop-monitoring/page-new.tsx",
+      "bytes": 19888,
+      "vercel_uid": "1e82955c67cca47a4dac4014297b8f44be80d6ba"
+    },
+    {
+      "path": "src/app/dashboard/crop-monitoring/page.tsx",
+      "bytes": 175,
+      "vercel_uid": "525799fabb45fbffc832d5a0124cd67546eefa15"
+    },
+    {
+      "path": "src/app/dashboard/crop-monitoring/professional-page.tsx",
+      "bytes": 28474,
+      "vercel_uid": "722fab3882987221d858d86638bac13b24f76024"
+    },
+    {
+      "path": "src/app/dashboard/farms/[id]/page.tsx",
+      "bytes": 3960,
+      "vercel_uid": "fa18cbd1ac847d75468876a69ed5b72533c8c19e"
+    },
+    {
+      "path": "src/app/dashboard/farms/new/page.tsx",
+      "bytes": 14288,
+      "vercel_uid": "9a72026a57d52451a54728f21d54436376eab18b"
+    },
+    {
+      "path": "src/app/dashboard/farms/page.tsx",
+      "bytes": 5220,
+      "vercel_uid": "d581cdb77e13bc8efcb7ad61cd585a67117b2f87"
+    },
+    {
+      "path": "src/app/dashboard/features/page.tsx",
+      "bytes": 238,
+      "vercel_uid": "32113a752823686b11d8b18b1a703a737b5989b6"
+    },
+    {
+      "path": "src/app/dashboard/fields/[id]/boundary/edit-boundary.tsx",
+      "bytes": 5109,
+      "vercel_uid": "625339914f43868c50029a71e5110a8f1c3f7c0b"
+    },
+    {
+      "path": "src/app/dashboard/fields/[id]/boundary/page.tsx",
+      "bytes": 990,
+      "vercel_uid": "adb08a40d6118bee3db3a6d4c67e8d6ab39ae2a4"
+    },
+    {
+      "path": "src/app/dashboard/fields/[id]/field-details.tsx",
+      "bytes": 8604,
+      "vercel_uid": "7207bb0eebb24a633d1c430bb0a688efe5ea2726"
+    },
+    {
+      "path": "src/app/dashboard/fields/[id]/field-review-data.ts",
+      "bytes": 4646,
+      "vercel_uid": "d3603c7740c63126c95794c831e24f769fd5a630"
+    },
+    {
+      "path": "src/app/dashboard/fields/[id]/field-review.tsx",
+      "bytes": 6884,
+      "vercel_uid": "4244da8b5662e040a8e6af5caf51ff9456b9b0dd"
+    },
+    {
+      "path": "src/app/dashboard/fields/[id]/page.tsx",
+      "bytes": 1222,
+      "vercel_uid": "d63e8fc2d53db71d0140e63590fd77e084c8d33f"
+    },
+    {
+      "path": "src/app/dashboard/fields/map/page.tsx",
+      "bytes": 9715,
+      "vercel_uid": "0cba9cf212f02dae24bec383d4831e958e023a85"
+    },
+    {
+      "path": "src/app/dashboard/fields/new/loading.tsx",
+      "bytes": 52,
+      "vercel_uid": "fe89778b6792e22f8e1c618947fc78c50d5bca8d"
+    },
+    {
+      "path": "src/app/dashboard/fields/new/page.tsx",
+      "bytes": 18139,
+      "vercel_uid": "c1952d4122695b0a1f9b336c4d4095f64ad30f51"
+    },
+    {
+      "path": "src/app/dashboard/fields/observations/page.tsx",
+      "bytes": 1384,
+      "vercel_uid": "d34b1ce6666c1b946e376975f40cea071b4854d0"
+    },
+    {
+      "path": "src/app/dashboard/fields/page.tsx",
+      "bytes": 3877,
+      "vercel_uid": "e2119f5bcae3e9a18bf9edcd1bcdd1a11648c02d"
+    },
+    {
+      "path": "src/app/dashboard/forum/layout.tsx",
+      "bytes": 287,
+      "vercel_uid": "02727ab093bf7f78980cf18736efce4512fc2c64"
+    },
+    {
+      "path": "src/app/dashboard/forum/loading.tsx",
+      "bytes": 52,
+      "vercel_uid": "fe89778b6792e22f8e1c618947fc78c50d5bca8d"
+    },
+    {
+      "path": "src/app/dashboard/forum/new/page.tsx",
+      "bytes": 5254,
+      "vercel_uid": "3586f731687f3715c2469cca717874b471da91af"
+    },
+    {
+      "path": "src/app/dashboard/forum/page.tsx",
+      "bytes": 6715,
+      "vercel_uid": "eba5d67f9f26e7f159771dfb1b570c77edca0f3e"
+    },
+    {
+      "path": "src/app/dashboard/irrigation/[id]/page.tsx",
+      "bytes": 259,
+      "vercel_uid": "27aaa2728d44efb210569fa55afd1699a544d90c"
+    },
+    {
+      "path": "src/app/dashboard/irrigation/new/page.tsx",
+      "bytes": 180,
+      "vercel_uid": "6b912be2b7f6e6b46ae304dee53694f1bca9e0a1"
+    },
+    {
+      "path": "src/app/dashboard/irrigation/page.tsx",
+      "bytes": 579,
+      "vercel_uid": "3a6d96bb0d7c0e3213d1f3de6b2aba68caf11cfa"
+    },
+    {
+      "path": "src/app/dashboard/irrigation/planner/page.tsx",
+      "bytes": 8468,
+      "vercel_uid": "0f425f6edc85cfed1b3d7a2e11af67329c0b83b1"
+    },
+    {
+      "path": "src/app/dashboard/irrigation/professional-page.tsx",
+      "bytes": 29936,
+      "vercel_uid": "dfbe8f349a9439abde37effdde14079f24675c7f"
+    },
+    {
+      "path": "src/app/dashboard/layout.tsx",
+      "bytes": 1135,
+      "vercel_uid": "91c9b191a7429da5bdd783414e3de1f07c07a870"
+    },
+    {
+      "path": "src/app/dashboard/marketplace/layout.tsx",
+      "bytes": 296,
+      "vercel_uid": "f0dcee4d03b7c815073b776afa4a52e32d18735d"
+    },
+    {
+      "path": "src/app/dashboard/marketplace/loading.tsx",
+      "bytes": 52,
+      "vercel_uid": "fe89778b6792e22f8e1c618947fc78c50d5bca8d"
+    },
+    {
+      "path": "src/app/dashboard/marketplace/new/new-product-form.tsx",
+      "bytes": 8068,
+      "vercel_uid": "eba6cbfb02641ccfdd295f8c023fcba3051d1a5a"
+    },
+    {
+      "path": "src/app/dashboard/marketplace/new/page.tsx",
+      "bytes": 174,
+      "vercel_uid": "82676c289ded61a1894bf76c28d5fec952e21164"
+    },
+    {
+      "path": "src/app/dashboard/marketplace/page.tsx",
+      "bytes": 6302,
+      "vercel_uid": "a10c2987cb9b4f53d5646253a9ceaf021440e134"
+    },
+    {
+      "path": "src/app/dashboard/notifications/page.tsx",
+      "bytes": 3140,
+      "vercel_uid": "b17c0b7087587eccaa3a6f6c0afc2b20ae85c326"
+    },
+    {
+      "path": "src/app/dashboard/page.tsx",
+      "bytes": 16091,
+      "vercel_uid": "c83a2a37b56824d6a31413d4c024952b7c0f5af5"
+    },
+    {
+      "path": "src/app/dashboard/reports/[id]/page.tsx",
+      "bytes": 206,
+      "vercel_uid": "dfabd54a32467dd77ac695ec4c7ca3a2e1ed4264"
+    },
+    {
+      "path": "src/app/dashboard/reports/new/page.tsx",
+      "bytes": 137,
+      "vercel_uid": "1cae6dfb74e3c6fe95ed2be9eec47ff46ec70619"
+    },
+    {
+      "path": "src/app/dashboard/reports/page.tsx",
+      "bytes": 130,
+      "vercel_uid": "c944f2fc6b5a75f1805630f27c25e9f35593e5b4"
+    },
+    {
+      "path": "src/app/dashboard/reports/revenue/page.tsx",
+      "bytes": 739,
+      "vercel_uid": "ec12cf6c7c7d5eadd2b00799c6b4d7369cfe8863"
+    },
+    {
+      "path": "src/app/dashboard/reports/revenue/workspace-invoices.tsx",
+      "bytes": 3552,
+      "vercel_uid": "c1afb0325d37e17973028ed0944c0c41a3eb70cf"
+    },
+    {
+      "path": "src/app/dashboard/revolutionary-analytics/page.tsx",
+      "bytes": 311,
+      "vercel_uid": "0bd1075a720d1c2d6b8bcfd9fb6a2ea891dfcbbc"
+    },
+    {
+      "path": "src/app/dashboard/sections/page.tsx",
+      "bytes": 443,
+      "vercel_uid": "237aab25f5dbfb544c73124e7aaace3d26b08430"
+    },
+    {
+      "path": "src/app/dashboard/services/page.tsx",
+      "bytes": 4805,
+      "vercel_uid": "3e3588d9244cabe2a14ca499b3bc0baed457c1d4"
+    },
+    {
+      "path": "src/app/dashboard/settings/page.tsx",
+      "bytes": 9445,
+      "vercel_uid": "e6366cb1d209fb5e4d0b86a9d616a1488d42135a"
+    },
+    {
+      "path": "src/app/dashboard/soil-analysis/[id]/page.tsx",
+      "bytes": 253,
+      "vercel_uid": "781865b657b317ba2abca864aefb5566e5c5e24d"
+    },
+    {
+      "path": "src/app/dashboard/soil-analysis/new/page.tsx",
+      "bytes": 174,
+      "vercel_uid": "a4d79a6ee62359600ce33fb6f4b74c93c8c14ea2"
+    },
+    {
+      "path": "src/app/dashboard/soil-analysis/page.tsx",
+      "bytes": 175,
+      "vercel_uid": "74358bd0c7d38b321e06b5fdd74ae97466f38bc6"
+    },
+    {
+      "path": "src/app/dashboard/soil-analysis/professional-page.tsx",
+      "bytes": 21732,
+      "vercel_uid": "3d0c0cba78cda650ed47de3d304f00c812d7ba9f"
+    },
+    {
+      "path": "src/app/dashboard/vegetation-summary.ts",
+      "bytes": 3135,
+      "vercel_uid": "1eb10062fd59802691f774904126b214d4dde147"
+    },
+    {
+      "path": "src/app/dashboard/weather/page.tsx",
+      "bytes": 8663,
+      "vercel_uid": "362ded31029874ca7181cd62a312653fb4fd8791"
+    },
+    {
+      "path": "src/app/data-credits/page.tsx",
+      "bytes": 3944,
+      "vercel_uid": "014e32ab655bfd351fe470ecb6bd10d09844b836"
+    },
+    {
+      "path": "src/app/knowledge-hub/[slug]/article-detail.tsx",
+      "bytes": 2362,
+      "vercel_uid": "474667ac695ec84e86f1c98baeccf7f8f6e68de2"
+    },
+    {
+      "path": "src/app/knowledge-hub/[slug]/article.module.css",
+      "bytes": 1181,
+      "vercel_uid": "f651bd3ed8fa60b5949fcb8474ed7202b656e6be"
+    },
+    {
+      "path": "src/app/knowledge-hub/[slug]/page.tsx",
+      "bytes": 884,
+      "vercel_uid": "9f4b5bcc1040637076fd8e55f431269e9d3c2553"
+    },
+    {
+      "path": "src/app/knowledge-hub/page.tsx",
+      "bytes": 406,
+      "vercel_uid": "c07dc7c2bab1c27c64e93b83d9a3aa54639259ae"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "bytes": 1749,
+      "vercel_uid": "ced05cb8aa6a9e8906e6feec18088e62805d1883"
+    },
+    {
+      "path": "src/app/learn/page.tsx",
+      "bytes": 3258,
+      "vercel_uid": "e0ddf18ccf7c63005cc64bfc7a857f826b815355"
+    },
+    {
+      "path": "src/app/manifest.ts",
+      "bytes": 630,
+      "vercel_uid": "8bac01de1248b7ab4b6f76d61ddb600afed7654b"
+    },
+    {
+      "path": "src/app/methodology/page.tsx",
+      "bytes": 3177,
+      "vercel_uid": "77708218360409108523b4e8a7e3f2df3272b68d"
+    },
+    {
+      "path": "src/app/new-page.tsx",
+      "bytes": 189,
+      "vercel_uid": "35315fbf61e3f34286664b4155a02f81aeb6948a"
+    },
+    {
+      "path": "src/app/not-found.tsx",
+      "bytes": 961,
+      "vercel_uid": "a06e39f4a3474c26822fec446ce0c4ee3f487cf5"
+    },
+    {
+      "path": "src/app/page.tsx",
+      "bytes": 20296,
+      "vercel_uid": "13530d3b3e72629c034d4d6c72a7524f22d993a5"
+    },
+    {
+      "path": "src/app/page.tsx.new",
+      "bytes": 250,
+      "vercel_uid": "0e4d81493bd3988b26981ad26cb7a7af7b7e5350"
+    },
+    {
+      "path": "src/app/partners/page.tsx",
+      "bytes": 3381,
+      "vercel_uid": "1128fcc0ba9d879474ef0c7013814ed59b090eb7"
+    },
+    {
+      "path": "src/app/solutions/page.tsx",
+      "bytes": 825,
+      "vercel_uid": "793cc591cef8aecad6fb0190921ff59a92c6d255"
+    },
+    {
+      "path": "src/app/vision/page.tsx",
+      "bytes": 160,
+      "vercel_uid": "adce96eabd35a804ba062dd106add2a470f836e4"
+    },
+    {
+      "path": "src/components/AgricultureResultCard.tsx",
+      "bytes": 2334,
+      "vercel_uid": "2a391228eee94a5987de48b499e93597a0716d2f"
+    },
+    {
+      "path": "src/components/AgricultureSearch.tsx",
+      "bytes": 3287,
+      "vercel_uid": "2eee74cfe6c76255bcdf94ae0d2bcf85abf6bf84"
+    },
+    {
+      "path": "src/components/analytics/soil-health-matrix.tsx",
+      "bytes": 13877,
+      "vercel_uid": "99ee3d494d8b51960b969602e75b1022d988de1d"
+    },
+    {
+      "path": "src/components/analytics/vra-maps.tsx",
+      "bytes": 15547,
+      "vercel_uid": "c3e18bacfbb1ab20f209fb4276d18fb4487c7d1b"
+    },
+    {
+      "path": "src/components/assistants/assistant-reply.module.css",
+      "bytes": 1180,
+      "vercel_uid": "6d4c8e6abce91b5cf99ce154ef08583534dbc10b"
+    },
+    {
+      "path": "src/components/assistants/assistant-reply.tsx",
+      "bytes": 1187,
+      "vercel_uid": "fb5b1b485841e71bf9c6d8116a4c4688b1b0d088"
+    },
+    {
+      "path": "src/components/assistants/companion-panel.tsx",
+      "bytes": 20023,
+      "vercel_uid": "bf0c3ef56610ae10d9d03a82d804373ccddf2af3"
+    },
+    {
+      "path": "src/components/assistants/global-companion.tsx",
+      "bytes": 2223,
+      "vercel_uid": "81c3b84e4a01fddc963235c4723768ecbd9d8baf"
+    },
+    {
+      "path": "src/components/charts/trend-graph.tsx",
+      "bytes": 1984,
+      "vercel_uid": "eb0accce61fb5ebf9c6012e576a08d72c6356252"
+    },
+    {
+      "path": "src/components/dashboard/AdhamSatelliteMap.jsx",
+      "bytes": 4718,
+      "vercel_uid": "249b416bc69bf84c11a6b32a5864ba7d48152e8e"
+    },
+    {
+      "path": "src/components/dashboard/DashboardClientWrapper.jsx",
+      "bytes": 3033,
+      "vercel_uid": "fc329b8d7113af905442717f05a1007b97e2f4a7"
+    },
+    {
+      "path": "src/components/dashboard/DiagnosisDrawer.tsx",
+      "bytes": 2016,
+      "vercel_uid": "72f75ec4755833a05aeb11b09c587f8ed9ea948c"
+    },
+    {
+      "path": "src/components/dashboard/ImageDiagnosis.tsx",
+      "bytes": 6837,
+      "vercel_uid": "9f4db82cd5b66a32ab86b61a99aa54f9c7808816"
+    },
+    {
+      "path": "src/components/dashboard/agricultural-records.tsx",
+      "bytes": 23652,
+      "vercel_uid": "04fa67a3543ad25177f88952fea5bc45838f740f"
+    },
+    {
+      "path": "src/components/dashboard/community-availability.tsx",
+      "bytes": 657,
+      "vercel_uid": "23d07b2166a0fb099635cdd98cae3dbeebb3a17e"
+    },
+    {
+      "path": "src/components/dashboard/community-status.tsx",
+      "bytes": 1947,
+      "vercel_uid": "4f3dc456d07832d134f8b710ea0debe50cd90b52"
+    },
+    {
+      "path": "src/components/dashboard/critical-alerts.tsx",
+      "bytes": 3528,
+      "vercel_uid": "dc76124a0954435c8653ed9a55f1292586fe5a49"
+    },
+    {
+      "path": "src/components/dashboard/dashboard-client.tsx",
+      "bytes": 17993,
+      "vercel_uid": "f6e9bdd6ca833f71b4ad144fd6475c9baffc0bc6"
+    },
+    {
+      "path": "src/components/dashboard/dashboard-navigation.tsx",
+      "bytes": 5004,
+      "vercel_uid": "c7b57e96faea79385eaa95ced86a314f7d573d55"
+    },
+    {
+      "path": "src/components/dashboard/ec-salinity-display.tsx",
+      "bytes": 5168,
+      "vercel_uid": "d9d5c358b176a36cc7d5d644560470d9fc1adf16"
+    },
+    {
+      "path": "src/components/dashboard/enhanced-chlorophyll-index.tsx",
+      "bytes": 4276,
+      "vercel_uid": "a9de9a460f799e75ef3b3466152bbc09c55742a5"
+    },
+    {
+      "path": "src/components/dashboard/feature-access-boundary.tsx",
+      "bytes": 225,
+      "vercel_uid": "6f62d0cc9fe1950e387fc9fa1f56e3a7d83042ea"
+    },
+    {
+      "path": "src/components/dashboard/feature-catalogue.ts",
+      "bytes": 4355,
+      "vercel_uid": "52bafc52f6844d51d4e7befe06c4999c6269fc4e"
+    },
+    {
+      "path": "src/components/dashboard/feature-status-panel.tsx",
+      "bytes": 4311,
+      "vercel_uid": "2b816c3ce840d7671198253e015c855581458e2f"
+    },
+    {
+      "path": "src/components/dashboard/field-navigation.tsx",
+      "bytes": 1563,
+      "vercel_uid": "6f9ddea5094ce120685d2906b70beacafe449f3c"
+    },
+    {
+      "path": "src/components/dashboard/field-reports.tsx",
+      "bytes": 13140,
+      "vercel_uid": "6868dfa59d7247ec654556f5f4b25f6b30c8f1ba"
+    },
+    {
+      "path": "src/components/dashboard/field-review-document.module.css",
+      "bytes": 902,
+      "vercel_uid": "577b98f0fe176a614cfc3c6a769ee940a077adfc"
+    },
+    {
+      "path": "src/components/dashboard/field-review-document.tsx",
+      "bytes": 7479,
+      "vercel_uid": "565f24fba97cb25ddc9b6ea43cea266727bef126"
+    },
+    {
+      "path": "src/components/dashboard/field-service-directory.tsx",
+      "bytes": 2097,
+      "vercel_uid": "6c1c3926a77bef9deae07cba59f5aebca8af36d6"
+    },
+    {
+      "path": "src/components/dashboard/header.tsx",
+      "bytes": 2493,
+      "vercel_uid": "9d488d2114cca3056cc769b399b4eb96b8553c16"
+    },
+    {
+      "path": "src/components/dashboard/irrigation-automation-agent.tsx",
+      "bytes": 5498,
+      "vercel_uid": "4be00b9e4e031441fab56e2eb0fdebbd7cd0f192"
+    },
+    {
+      "path": "src/components/dashboard/lazy-satellite-imagery-card.tsx",
+      "bytes": 447,
+      "vercel_uid": "cf7166902b24c5da9b9a35896e3ee49c2809be41"
+    },
+    {
+      "path": "src/components/dashboard/npk-nutrients.tsx",
+      "bytes": 2421,
+      "vercel_uid": "191dee2002b02d8422e3520f9e4c06dc2cc00b14"
+    },
+    {
+      "path": "src/components/dashboard/paywall-notice.tsx",
+      "bytes": 786,
+      "vercel_uid": "7d5ab95c8ee0f37ff61a36c90c9a0156ccb273e0"
+    },
+    {
+      "path": "src/components/dashboard/satellite-imagery-card.tsx",
+      "bytes": 3288,
+      "vercel_uid": "375e1e585565f4d3eedc0df096c630cf9b426c54"
+    },
+    {
+      "path": "src/components/dashboard/scouting-visit-details.tsx",
+      "bytes": 3009,
+      "vercel_uid": "6bb4100a8db038903560e10f541a38eba38a2ed1"
+    },
+    {
+      "path": "src/components/dashboard/sidebar.tsx",
+      "bytes": 980,
+      "vercel_uid": "42609f2d864624fa9ff34c9dbe945b6d84618feb"
+    },
+    {
+      "path": "src/components/dashboard/soil-crop-analytics.tsx",
+      "bytes": 17998,
+      "vercel_uid": "db60a4eeffe98cfa1ba3d5c7e41ab0293981ee64"
+    },
+    {
+      "path": "src/components/dashboard/subscription-provider.tsx",
+      "bytes": 812,
+      "vercel_uid": "9cae4c70f91841c2f6bd914f765bbe154e6c9503"
+    },
+    {
+      "path": "src/components/dashboard/task-planner-card.tsx",
+      "bytes": 9429,
+      "vercel_uid": "2036fd91d8aeee916863c14bd651a4a3e6e06287"
+    },
+    {
+      "path": "src/components/dashboard/weather-widget.tsx",
+      "bytes": 3439,
+      "vercel_uid": "76e5b529872a652fe55bb69eb5ce2caead5e2bbf"
+    },
+    {
+      "path": "src/components/dashboard/workgroup-channel-card.tsx",
+      "bytes": 4773,
+      "vercel_uid": "1859f6ebcbaca5b36ff4c9d6c30dd35b42012ab0"
+    },
+    {
+      "path": "src/components/dashboard/yield-prediction.tsx",
+      "bytes": 4947,
+      "vercel_uid": "b374f976615d101f6b041ff9d21542599b1c9560"
+    },
+    {
+      "path": "src/components/error-boundaries/map-error-boundary.tsx",
+      "bytes": 6846,
+      "vercel_uid": "c7c83baf4bd2e66ebc48d383f989856760e2b214"
+    },
+    {
+      "path": "src/components/field-observations/automatic-review.tsx",
+      "bytes": 3369,
+      "vercel_uid": "2927fa11c6dec86c3f3a86e4c71ecd6a8c317312"
+    },
+    {
+      "path": "src/components/field-observations/comparison-result.tsx",
+      "bytes": 12026,
+      "vercel_uid": "57ed88ba0ac1b8817f2b5bea458041091b646f84"
+    },
+    {
+      "path": "src/components/field-observations/environment-workbench.tsx",
+      "bytes": 19646,
+      "vercel_uid": "5ffc1f9501d94825b49ce10062746ab9e2642528"
+    },
+    {
+      "path": "src/components/field-observations/evidence-review.tsx",
+      "bytes": 15086,
+      "vercel_uid": "04e1671917301cb953c4033f070e35401571c388"
+    },
+    {
+      "path": "src/components/field-observations/field-imagery-refresh.tsx",
+      "bytes": 6174,
+      "vercel_uid": "a42db410d9b0594387340440148a9c1e5e24469a"
+    },
+    {
+      "path": "src/components/field-observations/historical-et0-picker.tsx",
+      "bytes": 3585,
+      "vercel_uid": "a8a6b41fd3cb1ba7a709bf423a2907e013719589"
+    },
+    {
+      "path": "src/components/field-observations/history.tsx",
+      "bytes": 9272,
+      "vercel_uid": "4aaef86d898b31c0b3bd183ab081a2564f60d1f7"
+    },
+    {
+      "path": "src/components/field-observations/index-legend.tsx",
+      "bytes": 2263,
+      "vercel_uid": "1f360bb320c0aa83ecf0be1c2b60ba0f6f3821af"
+    },
+    {
+      "path": "src/components/field-observations/observation-raster-maps.tsx",
+      "bytes": 3832,
+      "vercel_uid": "295476190cf176da0ad7d063b5b5d6a8ea9bae5e"
+    },
+    {
+      "path": "src/components/field-observations/optical-feedback.ts",
+      "bytes": 3632,
+      "vercel_uid": "908bcf49f38f39133da5b90638fbfb7b2e4b7f8d"
+    },
+    {
+      "path": "src/components/field-observations/optical-workbench.tsx",
+      "bytes": 16214,
+      "vercel_uid": "8bdcadc25cf4b9dc3fefca70c8f7d183ed386b1c"
+    },
+    {
+      "path": "src/components/field-observations/saved-index-map.tsx",
+      "bytes": 1737,
+      "vercel_uid": "4eb76c0dd7d3d636f99198d6f5a15ab44fd3246f"
+    },
+    {
+      "path": "src/components/field-observations/seasonal-comparison.tsx",
+      "bytes": 14046,
+      "vercel_uid": "d42f570e40910b69d73491e972436631112eaeb2"
+    },
+    {
+      "path": "src/components/field-observations/shared.tsx",
+      "bytes": 3934,
+      "vercel_uid": "894e9b4f219c3dba8a384496cdb53737d0fcb433"
+    },
+    {
+      "path": "src/components/field-observations/specialist-report-view.tsx",
+      "bytes": 3547,
+      "vercel_uid": "97d2e3d44bc6964b60c88a2fa043d90d4085f27a"
+    },
+    {
+      "path": "src/components/field-observations/thermal-time-panel.tsx",
+      "bytes": 3776,
+      "vercel_uid": "f29ca68d818e1460933fb3cedb9a40cf5b70cec6"
+    },
+    {
+      "path": "src/components/knowledge-hub/knowledge-hub-client.tsx",
+      "bytes": 6651,
+      "vercel_uid": "ac4df9b998282bc05ea758b58efb6a135d3c8ad3"
+    },
+    {
+      "path": "src/components/language-toggle.tsx",
+      "bytes": 688,
+      "vercel_uid": "5345442b29e9b6b806331603cc9727b8731a67c4"
+    },
+    {
+      "path": "src/components/layout/skip-to-content.tsx",
+      "bytes": 298,
+      "vercel_uid": "07433be56a81fbb6e2db5425cab0dc2e72a00a7f"
+    },
+    {
+      "path": "src/components/layout/top-nav.tsx",
+      "bytes": 4086,
+      "vercel_uid": "f3cdc771ec8a3b86c03f749f509eb456ed118202"
+    },
+    {
+      "path": "src/components/layout/use-navigation-session.ts",
+      "bytes": 2143,
+      "vercel_uid": "d151dc4cb16dc98e38bd710718d3d4ea56b9e7a1"
+    },
+    {
+      "path": "src/components/layouts/ProDashboard.tsx",
+      "bytes": 7125,
+      "vercel_uid": "8ee1db720dd636797ec79d0acd2efa013e7584b8"
+    },
+    {
+      "path": "src/components/mapbox-token-status.tsx",
+      "bytes": 1504,
+      "vercel_uid": "41fdb28c48865ed960fffa5913b25fef8173693d"
+    },
+    {
+      "path": "src/components/maps/arcgis-detail-layer.tsx",
+      "bytes": 1436,
+      "vercel_uid": "6e1f4417c4ff48f3dfbdda5a65de83a66a62cb77"
+    },
+    {
+      "path": "src/components/maps/boundary-import.tsx",
+      "bytes": 5590,
+      "vercel_uid": "f9748d4e14de6243a7326af270145e9262a86b87"
+    },
+    {
+      "path": "src/components/maps/deferred-farm-map.tsx",
+      "bytes": 1434,
+      "vercel_uid": "064b25e7f4e8ed98ee9087fcd80d58be34ff140a"
+    },
+    {
+      "path": "src/components/maps/farm-analytics-map.tsx",
+      "bytes": 9651,
+      "vercel_uid": "f004b8951ee69a33c8e09e53b9bc786dcd2a6d1c"
+    },
+    {
+      "path": "src/components/maps/field-basemap-control.tsx",
+      "bytes": 3652,
+      "vercel_uid": "a4e6d242f03b1690349b197788042ae4f16e414b"
+    },
+    {
+      "path": "src/components/maps/field-boundary-editor.tsx",
+      "bytes": 7580,
+      "vercel_uid": "e14e1e6777c5cce426ca923ab352b28969249329"
+    },
+    {
+      "path": "src/components/maps/field-map-links.tsx",
+      "bytes": 1000,
+      "vercel_uid": "c4ebd6f15bf6e3f8487797cf7008beda8080de0d"
+    },
+    {
+      "path": "src/components/maps/field-measurement-layer.tsx",
+      "bytes": 4868,
+      "vercel_uid": "2f3655862e5a08925babf4f998a4d0f566d92538"
+    },
+    {
+      "path": "src/components/maps/map-controls.module.css",
+      "bytes": 149,
+      "vercel_uid": "5956655397d83eb3842edf7cec46ccc5396626fd"
+    },
+    {
+      "path": "src/components/maps/map-credits.tsx",
+      "bytes": 1977,
+      "vercel_uid": "868875e307079bdc6230522e0727d1190f17ac95"
+    },
+    {
+      "path": "src/components/maps/photographic-tiles.tsx",
+      "bytes": 1509,
+      "vercel_uid": "e2e2b8780ff91b21ad85079846e3cccec106aa1d"
+    },
+    {
+      "path": "src/components/maps/projected-raster.tsx",
+      "bytes": 3703,
+      "vercel_uid": "7317601d534b8054cb788cd3b1e765b8576ccf5a"
+    },
+    {
+      "path": "src/components/maps/workspace-field-map.tsx",
+      "bytes": 5063,
+      "vercel_uid": "beedd1da2f746682def9869026a8f0f1b8ae3b23"
+    },
+    {
+      "path": "src/components/precision/advanced-vra-maps-fixed.tsx",
+      "bytes": 20654,
+      "vercel_uid": "6057c4a9037aa79376704a3725cba34a44ceee24"
+    },
+    {
+      "path": "src/components/pwa-install-banner.tsx",
+      "bytes": 2721,
+      "vercel_uid": "f2fa46224733201735d307be4ad3eed2e50250e4"
+    },
+    {
+      "path": "src/components/pwa-registrar.tsx",
+      "bytes": 646,
+      "vercel_uid": "fbb7f250de38edb905339ac9da2120de7611e453"
+    },
+    {
+      "path": "src/components/revolutionary/ai-anomaly-detection.tsx",
+      "bytes": 20935,
+      "vercel_uid": "3bb0391a071e58f020dd467b8a643e13ef2c7853"
+    },
+    {
+      "path": "src/components/revolutionary/ai-insights-panel.tsx",
+      "bytes": 16661,
+      "vercel_uid": "ace8db493ad8414aa95f9174bb1f73a6cadf0997"
+    },
+    {
+      "path": "src/components/revolutionary/field-health-indicator.tsx",
+      "bytes": 11146,
+      "vercel_uid": "96de2adebdade74cf5d729ecacfe958e2c874ad4"
+    },
+    {
+      "path": "src/components/revolutionary/revolutionary-field-indicators.tsx",
+      "bytes": 21293,
+      "vercel_uid": "a752ffe4bba122922e50df2a49cbb55aef2b5497"
+    },
+    {
+      "path": "src/components/revolutionary/revolutionary-satellite-visualization.tsx",
+      "bytes": 20333,
+      "vercel_uid": "7b57678add0a07c0542b03b42e7ab0b1c3886f03"
+    },
+    {
+      "path": "src/components/revolutionary/satellite-visualization.tsx",
+      "bytes": 14734,
+      "vercel_uid": "573b96cd1d9b936d8bdcb69132e52ec6c7c492f4"
+    },
+    {
+      "path": "src/components/revolutionary/smart-alerts-system.tsx",
+      "bytes": 18055,
+      "vercel_uid": "c6868083441e826d1b1b0bca15fd12d7782fafc8"
+    },
+    {
+      "path": "src/components/satellite-map.tsx",
+      "bytes": 13090,
+      "vercel_uid": "340e432890d8256896ec176c2396f2496b62b578"
+    },
+    {
+      "path": "src/components/soil/dynamic-soil-analysis.tsx",
+      "bytes": 13681,
+      "vercel_uid": "ce034dc1d71fd08192e54e1ca25fc90ca81c3b49"
+    },
+    {
+      "path": "src/components/theme-provider.tsx",
+      "bytes": 292,
+      "vercel_uid": "c819ed840aee452099ca8be17002f283eea02384"
+    },
+    {
+      "path": "src/components/ui/advanced-index-map.tsx",
+      "bytes": 1533,
+      "vercel_uid": "b9edce41ef8a986844fa6266bf14c2b8efed7249"
+    },
+    {
+      "path": "src/components/ui/alert.tsx",
+      "bytes": 1584,
+      "vercel_uid": "f9e87ec8d6f05cc711959a0272788f294ac512be"
+    },
+    {
+      "path": "src/components/ui/avatar.tsx",
+      "bytes": 1099,
+      "vercel_uid": "ab569b2cc40948c7e752b8db305a106a28acf654"
+    },
+    {
+      "path": "src/components/ui/badge.tsx",
+      "bytes": 1632,
+      "vercel_uid": "80aea2d96f5294c357e7b3f0d0ceea043091e3bd"
+    },
+    {
+      "path": "src/components/ui/button.tsx",
+      "bytes": 2431,
+      "vercel_uid": "54f2f6a60b7e5e55e0a38c5d17e311ced2aa8ddb"
+    },
+    {
+      "path": "src/components/ui/card.tsx",
+      "bytes": 1998,
+      "vercel_uid": "13acc813655a6170c5394c895f463e4587bd11f0"
+    },
+    {
+      "path": "src/components/ui/comparative-analytics.tsx",
+      "bytes": 7951,
+      "vercel_uid": "fe1fe7034082ea057eaa7cc5e013fe0eb6b52104"
+    },
+    {
+      "path": "src/components/ui/dropdown-menu.tsx",
+      "bytes": 8432,
+      "vercel_uid": "36fcea8537e80f7fba5a425a20d55e1a4b1e5e39"
+    },
+    {
+      "path": "src/components/ui/feature-badge.tsx",
+      "bytes": 6983,
+      "vercel_uid": "fbffa3430393f53f111415c08f22b5ee0b6f2726"
+    },
+    {
+      "path": "src/components/ui/field-analytics-dashboard.tsx",
+      "bytes": 2700,
+      "vercel_uid": "6064fbdd7689585ac5181c5077e95e1c615c8624"
+    },
+    {
+      "path": "src/components/ui/field-trend-charts.tsx",
+      "bytes": 2906,
+      "vercel_uid": "a13cdaf88e5bf1a221124e24427fca2858fab6a4"
+    },
+    {
+      "path": "src/components/ui/input.tsx",
+      "bytes": 987,
+      "vercel_uid": "12f0cc00f314caaec260a68c0617815949881e30"
+    },
+    {
+      "path": "src/components/ui/label.tsx",
+      "bytes": 612,
+      "vercel_uid": "b3e15e9b6496ace6492dcd2578c9fa9b180d510f"
+    },
+    {
+      "path": "src/components/ui/modern-field-card.tsx",
+      "bytes": 10903,
+      "vercel_uid": "9e69efa8ca86c0a1f556e1df97a4e0b6819f399d"
+    },
+    {
+      "path": "src/components/ui/professional-field-card.tsx",
+      "bytes": 3315,
+      "vercel_uid": "8f9ab8fc81aec4acc66f84fa63a79b751668898e"
+    },
+    {
+      "path": "src/components/ui/progress.tsx",
+      "bytes": 870,
+      "vercel_uid": "4ac92f73427479f961e376926ae881ffa0236e2a"
+    },
+    {
+      "path": "src/components/ui/satellite-imagery-card.tsx",
+      "bytes": 5774,
+      "vercel_uid": "7dae9903d5caf8ceea33485c4bbea3ba553172d8"
+    },
+    {
+      "path": "src/components/ui/select.tsx",
+      "bytes": 6259,
+      "vercel_uid": "0a70a38796c654c019b1d114fd0196aeb510c5fd"
+    },
+    {
+      "path": "src/components/ui/tabs.tsx",
+      "bytes": 1372,
+      "vercel_uid": "abf4080ab76360a7f880b1eb081b9cf79c034109"
+    },
+    {
+      "path": "src/components/ui/textarea.tsx",
+      "bytes": 760,
+      "vercel_uid": "28836fd88cf930f4db8ff571cbc040c2d57f974b"
+    },
+    {
+      "path": "src/index.css",
+      "bytes": 12242,
+      "vercel_uid": "dc38f51032458beff62a5dfd8acae51d9069562f"
+    },
+    {
+      "path": "src/lib/ai/field-evidence.ts",
+      "bytes": 1662,
+      "vercel_uid": "e40cab70452d69a44bef197825a452a71ec6e0e7"
+    },
+    {
+      "path": "src/lib/ai/mvp-advisor.ts",
+      "bytes": 5293,
+      "vercel_uid": "6f385661fcebb38b598aff19c2f3914fcda72fb4"
+    },
+    {
+      "path": "src/lib/ai/observation-evidence.ts",
+      "bytes": 2781,
+      "vercel_uid": "309fa61b4d05a84a9c11532554101f5409a9b79c"
+    },
+    {
+      "path": "src/lib/ai/provider-registry.ts",
+      "bytes": 8178,
+      "vercel_uid": "944941c77722e30553127d4a3430f58776eedf24"
+    },
+    {
+      "path": "src/lib/ai/specialist-inputs.ts",
+      "bytes": 2073,
+      "vercel_uid": "1ed62749c2768d876c923c2722afa50d3667557f"
+    },
+    {
+      "path": "src/lib/ai/specialist-report.ts",
+      "bytes": 18336,
+      "vercel_uid": "2dc52bdcea94f22eeb73eeff48c90faf0ad2ef00"
+    },
+    {
+      "path": "src/lib/ai/visit-plan.ts",
+      "bytes": 1694,
+      "vercel_uid": "a203bc9a88edfd7ce6000ea9ffcf269c32a35326"
+    },
+    {
+      "path": "src/lib/analytics/index.ts",
+      "bytes": 4936,
+      "vercel_uid": "1d5020e6750fb64c9d338aacc10724b17a9aae00"
+    },
+    {
+      "path": "src/lib/api/agriKnowledge.ts",
+      "bytes": 565,
+      "vercel_uid": "87c62816155c91a7f19c1300d5fa8cd2c9e1f345"
+    },
+    {
+      "path": "src/lib/client/satellite-insights.ts",
+      "bytes": 1372,
+      "vercel_uid": "108db9f703a4a68cab5bdb598d8d4e4d7c3881d1"
+    },
+    {
+      "path": "src/lib/config/eosda.ts",
+      "bytes": 2955,
+      "vercel_uid": "f809a27222a8d106200a7188b676134850715dd5"
+    },
+    {
+      "path": "src/lib/config/feature-flags.ts",
+      "bytes": 1420,
+      "vercel_uid": "1f6f30363433bd26245bb570bde468e1ad05cf7f"
+    },
+    {
+      "path": "src/lib/config/feature-flags.tsx",
+      "bytes": 1426,
+      "vercel_uid": "bb3b43dec6766831e82077c7f210f587723b76b4"
+    },
+    {
+      "path": "src/lib/config/sensors.ts",
+      "bytes": 854,
+      "vercel_uid": "cad14685648baa0eca6a7934b60a1c0c903ee05e"
+    },
+    {
+      "path": "src/lib/content/articles/index.ts",
+      "bytes": 2442,
+      "vercel_uid": "0ef9a2f114c7be6c86333fbf2b3b11a6644b7936"
+    },
+    {
+      "path": "src/lib/content/articles/mdx/ai-field-copilot.mdx",
+      "bytes": 1590,
+      "vercel_uid": "8ed922f687341736c9470d52981b67770082c5b8"
+    },
+    {
+      "path": "src/lib/content/articles/mdx/digital-irrigation-roadmap.mdx",
+      "bytes": 1501,
+      "vercel_uid": "0066d1ffa544b22776a23bfcbb6364806ccd91bd"
+    },
+    {
+      "path": "src/lib/content/articles/mdx/en/ai-field-copilot.mdx",
+      "bytes": 770,
+      "vercel_uid": "3e25e47e589cf33ca1e9c2bdfcc4326817bd06d2"
+    },
+    {
+      "path": "src/lib/content/articles/mdx/en/digital-irrigation-roadmap.mdx",
+      "bytes": 688,
+      "vercel_uid": "2d72d043b43e51e9a08f16d9f7ccd18b21367429"
+    },
+    {
+      "path": "src/lib/content/articles/mdx/en/maize-season-evidence.mdx",
+      "bytes": 717,
+      "vercel_uid": "9cc0b5680779bc95e7a8d11f3b94f29ca7fd0ee3"
+    },
+    {
+      "path": "src/lib/content/articles/mdx/en/ndvi-foundations.mdx",
+      "bytes": 829,
+      "vercel_uid": "8443e04910419ef13332034bda3590dd0904b172"
+    },
+    {
+      "path": "src/lib/content/articles/mdx/en/pest-intelligence.mdx",
+      "bytes": 678,
+      "vercel_uid": "bebdcff8da6e0131659bbba5fcc5196fec4ea3b8"
+    },
+    {
+      "path": "src/lib/content/articles/mdx/en/precision-irrigation.mdx",
+      "bytes": 775,
+      "vercel_uid": "045a323b6e936d8746c209a0f5dbb019b0c3483e"
+    },
+    {
+      "path": "src/lib/content/articles/mdx/en/soil-weather-playbook.mdx",
+      "bytes": 715,
+      "vercel_uid": "bccdfec34732d4f17d01b9c9d1281205d62c1b13"
+    },
+    {
+      "path": "src/lib/content/articles/mdx/en/tomato-irrigation-evidence.mdx",
+      "bytes": 663,
+      "vercel_uid": "0822d40bce25fe693b7bb406abebedab850ff4cb"
+    },
+    {
+      "path": "src/lib/content/articles/mdx/maize-season-evidence.mdx",
+      "bytes": 1628,
+      "vercel_uid": "a36fcfe9800738db72a6ce9a848c34dba1a4bcd1"
+    },
+    {
+      "path": "src/lib/content/articles/mdx/ndvi-foundations.mdx",
+      "bytes": 1778,
+      "vercel_uid": "b6d6efd990840bd022350fdd3d6be58155eb4101"
+    },
+    {
+      "path": "src/lib/content/articles/mdx/pest-intelligence.mdx",
+      "bytes": 1716,
+      "vercel_uid": "6e74c44f7cb3eec324162eed7ae9de368bfa8fd7"
+    },
+    {
+      "path": "src/lib/content/articles/mdx/precision-irrigation.mdx",
+      "bytes": 1655,
+      "vercel_uid": "4e4ef270bbc92cddacad97c4021b3a046943a9aa"
+    },
+    {
+      "path": "src/lib/content/articles/mdx/soil-weather-playbook.mdx",
+      "bytes": 1571,
+      "vercel_uid": "2f2026e501b2799be9a1b3d5d5dab205350669a7"
+    },
+    {
+      "path": "src/lib/content/articles/mdx/tomato-irrigation-evidence.mdx",
+      "bytes": 1497,
+      "vercel_uid": "94e2efde146d531add26a5b9e935a9597cb9148c"
+    },
+    {
+      "path": "src/lib/domain/crops.ts",
+      "bytes": 7859,
+      "vercel_uid": "481c6e12ffc87c423dd18f9340442f95370f8c22"
+    },
+    {
+      "path": "src/lib/domain/disease-risk.ts",
+      "bytes": 7219,
+      "vercel_uid": "a1f25073359ea3f9d3057538712b584017de4882"
+    },
+    {
+      "path": "src/lib/domain/field-service-status.ts",
+      "bytes": 835,
+      "vercel_uid": "d8b924adeeb2ff47cc6582b3b88a70d95fc2f77a"
+    },
+    {
+      "path": "src/lib/domain/field-tools.ts",
+      "bytes": 1556,
+      "vercel_uid": "7ce88d26a3743d4ec33bea041df4c7c5bb7e49df"
+    },
+    {
+      "path": "src/lib/domain/hooks/useFeatureAccess.ts",
+      "bytes": 656,
+      "vercel_uid": "6845a8089a32cdd9444073547743352eb4777b4c"
+    },
+    {
+      "path": "src/lib/domain/hooks/useSatellite.ts",
+      "bytes": 3413,
+      "vercel_uid": "0fd350189ac65dacbf67c41bfec76b2d3f57f23d"
+    },
+    {
+      "path": "src/lib/domain/hooks/useWeather.ts",
+      "bytes": 3303,
+      "vercel_uid": "9819c0a0c7472ae5c61d0c6f620246c479949ec8"
+    },
+    {
+      "path": "src/lib/domain/services/AIStrategyService.ts",
+      "bytes": 10872,
+      "vercel_uid": "5ec8644fa141ec05ecc64db34bdcfad93e1d99c9"
+    },
+    {
+      "path": "src/lib/domain/services/SatelliteService.ts",
+      "bytes": 10602,
+      "vercel_uid": "354f6d4bbdf218e22ba28f514a9cb1e807aba92b"
+    },
+    {
+      "path": "src/lib/domain/services/WaterCalculationService.ts",
+      "bytes": 6773,
+      "vercel_uid": "40482d9573c6af888fcd8ad2a70bdf391a810661"
+    },
+    {
+      "path": "src/lib/domain/services/WeatherAnalysisService.ts",
+      "bytes": 9210,
+      "vercel_uid": "65b43ea642e589fd6c7702bfcaa4f18334684f0f"
+    },
+    {
+      "path": "src/lib/domain/services/WeatherService.ts",
+      "bytes": 6338,
+      "vercel_uid": "6b55c39ee25fa55a72383f4335d0236c15853c0e"
+    },
+    {
+      "path": "src/lib/domain/types/billing.ts",
+      "bytes": 2449,
+      "vercel_uid": "da01f67d35bd64df36e97cba665dd3c89ff5cf50"
+    },
+    {
+      "path": "src/lib/domain/types/feature-status.ts",
+      "bytes": 7505,
+      "vercel_uid": "913caac8e6c8ea5d85a80ae34412881fcca8665f"
+    },
+    {
+      "path": "src/lib/domain/types/index.ts",
+      "bytes": 7929,
+      "vercel_uid": "3a4063e48113c37ba26ba281c47ba4e80ad0f104"
+    },
+    {
+      "path": "src/lib/domain/workgroups.ts",
+      "bytes": 1753,
+      "vercel_uid": "e2d946fbf49aa97c65f66ac770469cf450b553a7"
+    },
+    {
+      "path": "src/lib/encryption/keys.ts",
+      "bytes": 1549,
+      "vercel_uid": "5b43e93f1dfd5f5fab8b9e9e8c776d46ef2bb645"
+    },
+    {
+      "path": "src/lib/field-readings.ts",
+      "bytes": 1701,
+      "vercel_uid": "765931a4d184e2b4e91a2460185ed3c79a6cda20"
+    },
+    {
+      "path": "src/lib/firebase/admin.ts",
+      "bytes": 1255,
+      "vercel_uid": "39e6d5f301fabd512a92dd72f167dc5d8505defd"
+    },
+    {
+      "path": "src/lib/geospatial/cdse-catalog.ts",
+      "bytes": 6561,
+      "vercel_uid": "504584d742e69a72066f4e4c605c9735af1104ee"
+    },
+    {
+      "path": "src/lib/geospatial/crop-water-budget.ts",
+      "bytes": 838,
+      "vercel_uid": "a7a89ae27c4eb155055271841f4dddba4c5a470d"
+    },
+    {
+      "path": "src/lib/geospatial/earth-search.ts",
+      "bytes": 12950,
+      "vercel_uid": "a38de3f01875c093b99cd0b8f4e1392271ee755b"
+    },
+    {
+      "path": "src/lib/geospatial/environment.ts",
+      "bytes": 8257,
+      "vercel_uid": "2060447ee8d731bfbba01832b2c10d88ad4275df"
+    },
+    {
+      "path": "src/lib/geospatial/field-comparison.ts",
+      "bytes": 2016,
+      "vercel_uid": "82a3ce7008571a0849160e95a9471d9d864fcb90"
+    },
+    {
+      "path": "src/lib/geospatial/field-polygon.ts",
+      "bytes": 3615,
+      "vercel_uid": "ab84c643617bd9a254ec4746ec7819ea60dd76d1"
+    },
+    {
+      "path": "src/lib/geospatial/import-boundary.ts",
+      "bytes": 1481,
+      "vercel_uid": "d172b02796bff47d6026a5c9024608cff6ae8114"
+    },
+    {
+      "path": "src/lib/geospatial/index-catalog.ts",
+      "bytes": 2801,
+      "vercel_uid": "170ac70e21258099fc162dd2f0ab461da2228c8a"
+    },
+    {
+      "path": "src/lib/geospatial/png.ts",
+      "bytes": 1215,
+      "vercel_uid": "9012bfa708d78da4ad5e74f9ae7855a455189300"
+    },
+    {
+      "path": "src/lib/geospatial/radar.ts",
+      "bytes": 5472,
+      "vercel_uid": "067b55938a7979cb5879f9ac75f4d3782b9012b0"
+    },
+    {
+      "path": "src/lib/geospatial/spectral-math.ts",
+      "bytes": 3491,
+      "vercel_uid": "557314c38ed9b3e95a2d1c2077fe3d032af372d4"
+    },
+    {
+      "path": "src/lib/geospatial/thermal-time.ts",
+      "bytes": 879,
+      "vercel_uid": "3fb8d2ee92a06c0514e408e83845b5b7febffe1d"
+    },
+    {
+      "path": "src/lib/geospatial/weather-data.ts",
+      "bytes": 2808,
+      "vercel_uid": "e94dde33407ff6f7a53fa21ec6d954af7ff477d1"
+    },
+    {
+      "path": "src/lib/http/request-policy.ts",
+      "bytes": 2598,
+      "vercel_uid": "9b7eb80bc08d342e231e19abe140a31e08eb3f4d"
+    },
+    {
+      "path": "src/lib/i18n/language-context.tsx",
+      "bytes": 4670,
+      "vercel_uid": "cec786e717b061b83be3f2fc412aacc2c8e76aa4"
+    },
+    {
+      "path": "src/lib/i18n/locales/ar.json",
+      "bytes": 26632,
+      "vercel_uid": "bd8a4f416f96fee695b65d3dcc4ada80ce7c4378"
+    },
+    {
+      "path": "src/lib/i18n/locales/en.json",
+      "bytes": 20969,
+      "vercel_uid": "ba79a9b0cd40f0cd1e137946ea11bfe041097dd5"
+    },
+    {
+      "path": "src/lib/i18n/translations.ts",
+      "bytes": 4982,
+      "vercel_uid": "ea68a9e2f1220d6ff93b72ad21f40766c1769fe7"
+    },
+    {
+      "path": "src/lib/i18n/use-language.ts",
+      "bytes": 340,
+      "vercel_uid": "b8b97f02294fd00263c430c06006e354ac89b8fa"
+    },
+    {
+      "path": "src/lib/insforge/client.ts",
+      "bytes": 6632,
+      "vercel_uid": "d61bfdcea0c5781c419655252e29fa91da4b883c"
+    },
+    {
+      "path": "src/lib/insforge/server.ts",
+      "bytes": 4056,
+      "vercel_uid": "0af22b1c416db6e843e388fed5806077626370d4"
+    },
+    {
+      "path": "src/lib/jobs/field-interpretation.ts",
+      "bytes": 7998,
+      "vercel_uid": "7bbf050664326c6115061c7245ec52957470e850"
+    },
+    {
+      "path": "src/lib/jobs/field-refresh.ts",
+      "bytes": 6115,
+      "vercel_uid": "930dc276d60ca96aa69d192a0f9849e772cc4824"
+    },
+    {
+      "path": "src/lib/mapbox-config.ts",
+      "bytes": 456,
+      "vercel_uid": "3bbbe3dc0fbe0025893580b23adeb96796b76c06"
+    },
+    {
+      "path": "src/lib/maps/field-basemaps.ts",
+      "bytes": 4242,
+      "vercel_uid": "48db7d44c0ac0879852915e06fb78b5ddae79189"
+    },
+    {
+      "path": "src/lib/maps/field-imagery-cache.ts",
+      "bytes": 4843,
+      "vercel_uid": "2f1216457d8a20923a412eddc40867c7d3e62144"
+    },
+    {
+      "path": "src/lib/maps/field-viewport.ts",
+      "bytes": 446,
+      "vercel_uid": "706f27ed7b2f5bc2415ae05b514f8859cc90061f"
+    },
+    {
+      "path": "src/lib/maps/geoapify-atlas.ts",
+      "bytes": 474,
+      "vercel_uid": "59d229a6a5584fe4ec5ce266296d60f013ad8efe"
+    },
+    {
+      "path": "src/lib/maps/licensed-imagery.ts",
+      "bytes": 4419,
+      "vercel_uid": "ab88f3b107e12516dd4c6acc158932e6a8c6193c"
+    },
+    {
+      "path": "src/lib/maps/saved-field-boundary.ts",
+      "bytes": 995,
+      "vercel_uid": "c8135b8bdde8ff5aa5097a72f9f9449f98b770f8"
+    },
+    {
+      "path": "src/lib/ndvi/pipeline.ts",
+      "bytes": 6133,
+      "vercel_uid": "cb264e876c0e75ff2fb0542738fea30cc305178f"
+    },
+    {
+      "path": "src/lib/reports/field-review.ts",
+      "bytes": 10675,
+      "vercel_uid": "e2eac4a1e7525cbd2a65ed7d6238fc04827f4b98"
+    },
+    {
+      "path": "src/lib/satellite/copernicus.ts",
+      "bytes": 4595,
+      "vercel_uid": "617d1801fd73dc2cae3845b3c83af90b71a0db89"
+    },
+    {
+      "path": "src/lib/satellite/earth-engine.ts",
+      "bytes": 3929,
+      "vercel_uid": "36540a0dbe5c36c5eb4973c743f8744fe43800ab"
+    },
+    {
+      "path": "src/lib/scouting/visit.ts",
+      "bytes": 817,
+      "vercel_uid": "cb2594b187dda651fc9bfd0d12c477490e652c8a"
+    },
+    {
+      "path": "src/lib/sensors/schema.ts",
+      "bytes": 1366,
+      "vercel_uid": "257aaab276803d69b1c119c1c5e64c42da2b20cb"
+    },
+    {
+      "path": "src/lib/services/ai-analytics.ts",
+      "bytes": 20801,
+      "vercel_uid": "7ff00c0962d731e0efa0707a800030687f0f7c4c"
+    },
+    {
+      "path": "src/lib/services/basemap.ts",
+      "bytes": 1062,
+      "vercel_uid": "ef9b24075a3928cae9f5ccf6f2a5e6fb0ae2b09d"
+    },
+    {
+      "path": "src/lib/services/billing.ts",
+      "bytes": 1367,
+      "vercel_uid": "16bd049de84852b82f5151f1e87ab863744acb3d"
+    },
+    {
+      "path": "src/lib/services/blockchain.ts",
+      "bytes": 1161,
+      "vercel_uid": "75d045fc5ed519c6500310d90aefcb2bee57cc0f"
+    },
+    {
+      "path": "src/lib/services/eosda.ts",
+      "bytes": 25743,
+      "vercel_uid": "c55585893a8c6d544d73a9fb135de3ac59025e0b"
+    },
+    {
+      "path": "src/lib/services/esd.ts",
+      "bytes": 6952,
+      "vercel_uid": "9a846d74f9e531a2a738eda0e8739cccb3419711"
+    },
+    {
+      "path": "src/lib/services/health-check.ts",
+      "bytes": 16240,
+      "vercel_uid": "5aa85c96b6101c2e255fa0de36b4123bf9ce544f"
+    },
+    {
+      "path": "src/lib/services/plant-id.ts",
+      "bytes": 6724,
+      "vercel_uid": "e35f853476e65c4900b8ab4136d8f9c95b58b55a"
+    },
+    {
+      "path": "src/lib/services/sensors.ts",
+      "bytes": 2219,
+      "vercel_uid": "c58a80707bcd31e5674bd9bd07fa8d7caa3f2946"
+    },
+    {
+      "path": "src/lib/services/sentinel-hub.ts",
+      "bytes": 7742,
+      "vercel_uid": "3a3919e350d0d3ee7932d01ef9d1163b1cbaeb7a"
+    },
+    {
+      "path": "src/lib/services/weather.ts",
+      "bytes": 1125,
+      "vercel_uid": "2ef297c1845530fa5973e1f1413e0fbe56130361"
+    },
+    {
+      "path": "src/lib/state/app-state.tsx",
+      "bytes": 13033,
+      "vercel_uid": "255c792a4c86b719d50bd405a9569bf8a8cca94c"
+    },
+    {
+      "path": "src/lib/supabase/client.ts",
+      "bytes": 200,
+      "vercel_uid": "b819d23ac726437abfe9dbed8f7924c42e036e2b"
+    },
+    {
+      "path": "src/lib/supabase/demo-session.ts",
+      "bytes": 930,
+      "vercel_uid": "e0a95298b43723ae499fa786014b79b988bc7081"
+    },
+    {
+      "path": "src/lib/supabase/farm-presentations.ts",
+      "bytes": 1189,
+      "vercel_uid": "636b992f2feba5c522e6f406c0c6158189040ce4"
+    },
+    {
+      "path": "src/lib/supabase/middleware.ts",
+      "bytes": 2520,
+      "vercel_uid": "4ed5f82de6c2258c0f5c571b2979b4aab5e4304a"
+    },
+    {
+      "path": "src/lib/supabase/mvp-data.ts",
+      "bytes": 4694,
+      "vercel_uid": "456a0301e31e86d0d16e0d701e1420bfa2feea95"
+    },
+    {
+      "path": "src/lib/supabase/observation-access.ts",
+      "bytes": 1161,
+      "vercel_uid": "7a2a3e3e1c098153389c7a0e6a139fcfbbebd54d"
+    },
+    {
+      "path": "src/lib/supabase/observations.ts",
+      "bytes": 2522,
+      "vercel_uid": "ada591dd4375654ae559a96fe3f64f5cfc7f8d98"
+    },
+    {
+      "path": "src/lib/supabase/server.ts",
+      "bytes": 982,
+      "vercel_uid": "b0645e791d006914c9ac5f32a07aa6d74e1528a4"
+    },
+    {
+      "path": "src/lib/supabase/service-client.ts",
+      "bytes": 1065,
+      "vercel_uid": "15f374ee165c18fa9a52f5d2cc5d13c49f008d30"
+    },
+    {
+      "path": "src/lib/supabase/tenant-scope.ts",
+      "bytes": 1032,
+      "vercel_uid": "7697a3f504aa9e2da720e068a4d003d56e48a0fd"
+    },
+    {
+      "path": "src/lib/supabase/workspace-alerts.ts",
+      "bytes": 812,
+      "vercel_uid": "01f749feab51be960d48ecd7694c6ec841de3778"
+    },
+    {
+      "path": "src/lib/types/satellite.ts",
+      "bytes": 1708,
+      "vercel_uid": "1c99ac7be9bc3894de1845b820b7e8dac7b2c7f7"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "bytes": 166,
+      "vercel_uid": "6ed53d5424edcf4412ed2f5a33953fb00d1b34f6"
+    },
+    {
+      "path": "src/lib/utils/date-safe.ts",
+      "bytes": 1457,
+      "vercel_uid": "4b710e28b99dba05caed4610dc1112a244c10b88"
+    },
+    {
+      "path": "src/lib/utils/date.ts",
+      "bytes": 214,
+      "vercel_uid": "86f6c21b63f5d8a585317cea31a16f57fb13519b"
+    },
+    {
+      "path": "src/middleware.ts",
+      "bytes": 1740,
+      "vercel_uid": "2db4b559459bb9dde2b3376e312d83f5ef5795f7"
+    },
+    {
+      "path": "src/pages/api/billing/index.ts",
+      "bytes": 252,
+      "vercel_uid": "a5d469371da41ddefd07d624fb32ccd984739214"
+    },
+    {
+      "path": "src/services/analytics/index.ts",
+      "bytes": 7011,
+      "vercel_uid": "8915fbaa437a18e38d11df71b6ab69d285c51d97"
+    },
+    {
+      "path": "src/styles/globals.css",
+      "bytes": 3821,
+      "vercel_uid": "94a31ec200a36da391b4a99cc4b92d7497e5749f"
+    },
+    {
+      "path": "tailwind.config.js",
+      "bytes": 404,
+      "vercel_uid": "5cba165f01f59aa1eb9db80246774f92b1594110"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 712,
+      "vercel_uid": "56982819c32c725b8d99c1a453aba3aa62a298e1"
+    },
+    {
+      "path": "vercel.json",
+      "bytes": 731,
+      "vercel_uid": "b3f1c41cfe27aacdaf9c760a65ddc73c8b8d9a0a"
+    }
+  ]
+}

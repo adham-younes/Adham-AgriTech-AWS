@@ -1,0 +1,29 @@
+.message {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+
+.message > * + * { margin-block-start: .75rem; }
+.message :is(h1, h2, h3, h4, h5, h6) { font-weight: 650; }
+.message :is(h1, h2) { font-size: 1.12em; }
+.message :is(ul, ol) { padding-inline-start: 1.4rem; }
+.message ul { list-style: disc; }
+.message ol { list-style: decimal; }
+.message li + li { margin-block-start: .25rem; }
+.message a { color: var(--primary); text-decoration: underline; text-underline-offset: .16em; }
+.message blockquote { padding-inline-start: .75rem; border-inline-start: 2px solid var(--border); }
+.message pre, .tableScroll { max-width: 100%; overflow-x: auto; }
+.message code { font-size: .9em; }
+.message pre { padding: .65rem; background: var(--background); border-radius: .4rem; }
+.tableScroll:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+.tableScroll table { width: 100%; border-collapse: collapse; }
+.tableScroll :is(th, td) {
+  min-width: 6.25rem;
+  padding: .4rem .55rem;
+  border: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+}
+.tableScroll th { font-weight: 650; background: var(--background); }
