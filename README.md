@@ -29,12 +29,16 @@ AI. See .env.example for variable names and database/environment/ for credential
 recovery status.
 
 Credentials are intentionally not included in this repository. The Vercel CLI
-could retrieve the project settings but replaced 42 secret values with
-[SENSITIVE]. Only the ArcGIS and Geoapify map keys were returned in decryptable
-form and were merged into a local-only environment file outside this repository.
+initially replaced 42 secret values with [SENSITIVE]. The ArcGIS and Geoapify map
+keys were recovered from Vercel, and the public Supabase URL and anon key were
+recovered through the connected Supabase project. These values are stored only
+in a local environment file outside this repository. After those recoveries,
+39 sensitive placeholders remain in that local Vercel-pulled file; the exact
+variable names are listed in database/environment/recovery-status.json.
 The Mapbox browser/server tokens, Supabase service-role key, Groq, Copernicus,
-Google AI/Vertex, EOSDA and internal job secrets still need secure retrieval or
-rotation before every feature can be expected to work.
+Google AI/Vertex, EOSDA and internal job secrets still require secure retrieval
+or rotation. Mapbox-backed views and server integrations cannot be considered
+fully restored until their missing credentials are supplied.
 
 ## Database materials
 
