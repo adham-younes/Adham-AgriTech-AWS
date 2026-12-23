@@ -2,7 +2,7 @@
 // Adham AgriTech - Usage Analytics Utilities
 // ===========================================
 
-import type { SupabaseClient } from "@supabase/supabase-js"
+import type { SupabaseClient } from "@/lib/db/compat"
 import type { BillingPlanId } from "@/lib/domain/types/billing"
 
 export interface UsageEvent {

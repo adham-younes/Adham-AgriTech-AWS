@@ -42,8 +42,7 @@ export type PlantInspectionReport = {
 }
 
 export function isPlantIdConfigured() {
-  // Always return true to enable the feature (falls back to mock if no key)
-  return true
+  return PLANT_ID_API_KEY.length > 0
 }
 
 function stripBase64Prefix(dataUrl: string | undefined | null) {
@@ -121,34 +120,7 @@ function extractNotes(payload: any, language: string) {
 }
 
 export async function analysePlantImagesFromDataUrls(images: string[], language: string): Promise<PlantInspectionReport | null> {
-  // If no API key, return realistic mock data
-  if (!PLANT_ID_API_KEY) {
-    console.warn("[Plant.id] No API key found, returning mock analysis.")
-    await new Promise(resolve => setTimeout(resolve, 1500)) // Simulate delay
-
-    const isAr = language === "ar"
-    return {
-      provider: "plant.id",
-      generatedAt: new Date().toISOString(),
-      summary: isAr
-        ? "تم الكشف عن إصابة محتملة بلفحة مبكرة (Early Blight) بنسبة ثقة 85%."
-        : "Potential Early Blight detected with 85% confidence.",
-      notes: [isAr ? "إحتمالية أن العينة نبات: 98%" : "Probability that the sample is a plant: 98%"],
-      matches: [
-        {
-          preferredName: isAr ? "طماطم (Tomato)" : "Tomato",
-          scientificName: "Solanum lycopersicum",
-          commonNames: isAr ? ["طماطم", "بندورة"] : ["Tomato", "Garden Tomato"],
-          probability: 85.5,
-          description: isAr
-            ? "نبات الطماطم مصاب بلفحة مبكرة تظهر كبقع بنية."
-            : "Tomato plant showing signs of Early Blight with characteristic brown spots.",
-          warnings: [isAr ? "قد يتطلب تدخل فطري سريع" : "May require immediate fungicidal intervention"]
-        }
-      ],
-      raw: { mock: true }
-    }
-  }
+  if (!PLANT_ID_API_KEY) return null
 
   const payloadImages = images
     .map(stripBase64Prefix)

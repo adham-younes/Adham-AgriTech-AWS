@@ -70,9 +70,17 @@ function runtime({ archive = false, writer = true, geometry = hash, data = {}, s
     };
   }
   const scope = {userId:'person', tenantIds:[tenant], supabase:{from}};
-  const storage = {getBucket: async()=>({data:{public:false}}), from:()=>({upload:async (key,payload)=>{uploaded.push({key,payload});return{error:null};}})};
+  const s3 = {
+    archiveTenantJsonReport: async ({tenantId, reportId, body}) => {
+      if (!archive) return {archived:false};
+      const key = 'exports/' + tenantId + '/' + reportId + '.json';
+      uploaded.push({key, payload: JSON.stringify(body)});
+      return {archived:true, key};
+    },
+    deleteTenantS3Object: async () => {},
+  };
   const api = load('app/api/field-reports/route.ts', {
-    '@supabase/supabase-js': {createClient:()=>({storage})},
+    '@/lib/aws/s3': s3,
     '@/lib/supabase/mvp-data': {body:r=>r.json(),canWrite:()=>writer,checkedId:v=>v,
       fieldFor:async(s,i)=>{if(i!==field) throw new ScopeError('FIELD_NOT_FOUND',404);return{id:field,tenant_id:tenant,name:'North field',geometry};},
       ok:(value,status=200)=>Response.json(value,{status}),errorResponse:e=>Response.json({error:e.code},{status:e.status ?? 503})},
@@ -108,7 +116,7 @@ test('changed boundary, absent geometry, unknown processor and inconsistent prov
 test('private archive preserves JSON and report view; retry is idempotent',async()=>{
   const {api,uploaded}=runtime({archive:true});
   const result=await api.POST(request());assert.equal(result.status,201);assert.equal(uploaded.length,1);
-  assert.equal(uploaded[0].key,tenant+'/'+id+'.json');
+  assert.equal(uploaded[0].key,'exports/'+tenant+'/'+id+'.json');
   const stored=await (await api.GET(new Request('http://fixture/reports?id='+id))).json();
   assert.deepEqual(stored.report.payload,JSON.parse(uploaded[0].payload));assert.ok(review.isFieldReview(stored.report.payload));
   assert.equal((await api.POST(request())).status,200);assert.equal(uploaded.length,1);

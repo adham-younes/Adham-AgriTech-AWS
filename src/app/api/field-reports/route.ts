@@ -1,4 +1,4 @@
-import { createClient } from '@supabase/supabase-js';
+import { archiveTenantJsonReport, deleteTenantS3Object } from '@/lib/aws/s3';
 import { observationBoundaryHash, PROCESSOR_VERSION } from '@/lib/supabase/observations';
 import { fieldReviewObservation, reviewLimitations, reviewObservationColumns, scoutingRecord, vegetationRecord } from '@/lib/reports/field-review';
 import {
@@ -155,23 +155,13 @@ export async function POST(request: Request) {
         ...(type === 'scouting' ? {} : { field_scouting_notes: notes }) };
     }
 
-    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-    if (url !== 'https://utuhqykvoqurmqzpovuu.supabase.co' || !key)
-      return ok({ report, archived: false });
-    const storage = createClient(url, key, {
-      auth: { persistSession: false, autoRefreshToken: false },
-    }).storage;
-    const bucket = await storage.getBucket('exports');
-    if (!bucket.data || bucket.data.public !== false)
-      return ok({ report, archived: false });
-    const object = field.tenant_id + '/' + id + '.json';
-    const files = storage.from('exports');
-    const uploaded = await files.upload(object, JSON.stringify(report), {
-      contentType: 'application/json',
-      upsert: false,
-    });
-    if (uploaded.error) return ok({ report, archived: false });
+    let archived: { archived: boolean; bucket?: string; key?: string } = { archived: false };
+    try {
+      archived = await archiveTenantJsonReport({ tenantId: field.tenant_id, reportId: id, body: report });
+    } catch {
+      archived = { archived: false };
+    }
+    if (!archived.archived || !archived.key) return ok({ report, archived: false });
     const inserted = await scope.supabase
       .from('reports')
       .insert({
@@ -181,7 +171,7 @@ export async function POST(request: Request) {
         farm_id: field.farm_id,
         report_type: type,
         generated_by: scope.userId,
-        storage_path: object,
+        storage_path: archived.key,
         status: 'ready',
         metadata,
         payload: report,
@@ -189,7 +179,7 @@ export async function POST(request: Request) {
       .select('id')
       .single();
     if (inserted.error || !inserted.data) {
-      if (inserted.error?.code) await files.remove([object]);
+      await deleteTenantS3Object(field.tenant_id, archived.key).catch(() => undefined);
       return ok({ report, archived: false });
     }
     return ok({ id, archived: true }, 201);

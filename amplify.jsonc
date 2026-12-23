@@ -1,0 +1,35 @@
+{
+  // AWS Amplify Gen 3 configuration for Adham AgriTech.
+  // Verified against the AWS Amplify Gen 3 CLI (aws amplifygen3) on 2026-12-23.
+  // - App: adham-agritech, account 959442875784, region eu-north-1 (Europe / Stockholm).
+  // - us-east-1 is blocked by the organization SCP p-1tkod72r for amplifygen3: always deploy here.
+  // - The backend block provisions the managed PostgreSQL backend (PostGIS + pgvector) and
+  //   applies every file in migrations/ (<14-digit timestamp>_<description>.sql).
+  // - Environment values and secrets are NOT stored here: see AWS_ENVIRONMENT_SETUP.md
+  //   (aws amplifygen3 var set / var set --secret).
+  "name": "adham-agritech",
+  "deploy": {
+    "install": "npm ci --no-audit --no-fund",
+    "build": "npx @aws-amplifygen3/adapter-nextjs",
+    "output_directory": ".amplify"
+  },
+  "env": {
+    "preview": {
+      "backend": {
+        "database": {
+          "maxBackendCapacityUnits": 1,
+          "backupRetentionDays": 1
+        }
+      }
+    },
+    "production": {
+      "backend": {
+        "database": {
+          "maxBackendCapacityUnits": 2,
+          "backupRetentionDays": 7
+        }
+      }
+    }
+  },
+  "backend": {}
+}

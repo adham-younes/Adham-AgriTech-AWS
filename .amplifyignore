@@ -1,0 +1,16 @@
+# Large unused stock media kept in the repository but not needed in the source
+# upload to AWS Amplify Gen 3 (none of these files are referenced by src/).
+# The files stay in git untouched; this only trims the deploy archive
+# (~150 MB -> ~14 MB), which matters because the upload is a single PUT.
+public/images/library/generated-9258309.png
+public/images/generated-9258309.png
+public/images/library/ai-generated-8851632.png
+public/images/ai-generated-8851632.png
+public/images/library/istockphoto-1387815816-640_adpp_is.mp4
+public/images/library/istockphoto-2173432058-640_adpp_is.mp4
+public/images/library/istockphoto-1620386550-640_adpp_is.mp4
+public/assets/images/real_photos/drone-overview.mp4
+public/assets/images/real_photos/greenhouse-insights.mp4
+public/assets/images/real_photos/greenhouse-lights.png
+public/images/modern-farming-8836913_1280.png
+public/images/library/modern-farming-8836913_1280.png

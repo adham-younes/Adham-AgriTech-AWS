@@ -8,7 +8,7 @@ export async function middleware(request: NextRequest) {
 
   if (!path.startsWith("/api/")) return updateSession(request)
 
-  if (process.env.NODE_ENV === "production" && /^\/api\/(?:test(?:-|\/)|debug\/|migrations\/|platform-test(?:\/|$)|mapbox\/validate(?:\/|$))/.test(path)) {
+  if (process.env.NODE_ENV === "production" && /^\/api\/(?:test(?:-|\/)|debug\/|migrations\/|platform-test(?:\/|$))/.test(path)) {
     return new NextResponse(null, { status: 404 })
   }
 
@@ -29,8 +29,17 @@ export async function middleware(request: NextRequest) {
   }
 
   const publicRead = path.startsWith("/api/knowledge-hub/") ||
-    ["/api/weather", "/api/agricultural-knowledge", "/api/ai-assistant/providers"].includes(path)
-  if (path === "/api/auth/signup" || (publicRead && readOnly)) return NextResponse.next()
+    ["/api/weather", "/api/agricultural-knowledge", "/api/ai-assistant/providers", "/api/aws/health"].includes(path)
+  const publicAuth = [
+    "/api/auth/signup",
+    "/api/auth/login",
+    "/api/auth/logout",
+    "/api/auth/session",
+    "/api/auth/update",
+    "/api/auth/forgot-password",
+    "/api/auth/reset-password",
+  ].includes(path)
+  if (publicAuth || (publicRead && readOnly)) return NextResponse.next()
 
   return updateSession(request, true)
 }

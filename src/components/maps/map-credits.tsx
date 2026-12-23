@@ -6,15 +6,15 @@ import { useMap } from 'react-leaflet'
 
 const observationCredit = '<a href="/data-credits">Contains modified Copernicus Sentinel data</a>'
 
-export function MapCredits({ mapbox = false, measurement = false, ar }: {
-  mapbox?: boolean; measurement?: boolean; ar: boolean
+export function MapCredits({ measurement = false, ar }: {
+  measurement?: boolean; ar: boolean
 }) {
   const map = useMap()
   const host = useRef<HTMLDivElement>(null)
   const id = useId()
   const [narrow, setNarrow] = useState(() => map.getSize().x < 440)
   const [open, setOpen] = useState(false)
-  const compact = narrow && mapbox
+  const compact = false
   useEffect(() => {
     const resize = () => setNarrow(map.getSize().x < 440)
     map.on('resize', resize)
@@ -41,7 +41,6 @@ export function MapCredits({ mapbox = false, measurement = false, ar }: {
   const frame = map.getContainer().parentElement
   return frame ? createPortal(
     <div dir="ltr" className="map-credits">
-      {mapbox && <a className="map-credits-logo" href="https://www.mapbox.com/" aria-label="Mapbox"><img src="/mapbox-logo.svg" width="88" height="23" alt="Mapbox" /></a>}
       <div className="map-credits-links">
         <div ref={host} id={id} hidden={compact && !open} />
         {compact && <button type="button" aria-label={ar ? 'حقوق الخريطة' : 'Map credits'} aria-expanded={open}

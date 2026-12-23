@@ -1,4 +1,4 @@
-import type { SupabaseClient, User } from "@supabase/supabase-js"
+import type { SupabaseClient, User } from "@/lib/db/compat"
 import { redirect } from "next/navigation"
 
 type ProfileRow = {

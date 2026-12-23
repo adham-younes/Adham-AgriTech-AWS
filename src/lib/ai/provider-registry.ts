@@ -57,7 +57,7 @@ export class AIProviderRegistry {
         isAvailable: true,
         capabilities: { vision: false },
       })
-      const visionModel = trim(process.env.GROQ_VISION_MODEL) || "qwen/qwen3.8-27b"
+      const visionModel = trim(process.env.GROQ_VISION_MODEL) || "meta-llama/llama-4-scout-17b-16e-instruct"
       providers.push({
         id: "groq-vision", name: "Groq Vision", modelId: visionModel,
         getModel: () => groqClient(visionModel), isAvailable: true, capabilities: { vision: true },

@@ -1,5 +1,5 @@
 import 'server-only';
-import type { SupabaseClient } from '@supabase/supabase-js';
+import type { SupabaseClient } from '@/lib/db/compat';
 import { analyzeWithAgents } from '@/lib/ai/mvp-advisor';
 import { finishReport, routeSpecialists, satelliteSource, type SpecialistReport } from '@/lib/ai/specialist-report';
 import { reviewObservationColumns, summarizeProjectedObservation } from '@/lib/reports/field-review';

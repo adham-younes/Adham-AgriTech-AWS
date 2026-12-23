@@ -75,13 +75,6 @@ export default function VerifiedCompanion({ isOpen, onClose }: CompanionProps) {
   const [account, setAccount] = useState<string | null | undefined>(undefined)
 
   useEffect(() => {
-    if (
-      !process.env.NEXT_PUBLIC_SUPABASE_URL ||
-      !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-    ) {
-      setAccount(null);
-      return;
-    }
     const auth = createClient().auth;
     let expected: string | null | undefined = undefined;
     let generation = 0;
@@ -96,7 +89,7 @@ export default function VerifiedCompanion({ isOpen, onClose }: CompanionProps) {
       clearTimeout(deferred);
       setAccount(next ? undefined : null);
       if (!next) return;
-      // Keep verification outside Supabase's auth-state callback lock.
+      // Keep verification outside the auth-state callback so listeners never block each other.
       deferred = setTimeout(() => {
         auth
           .getUser()

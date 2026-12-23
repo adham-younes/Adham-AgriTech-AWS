@@ -139,10 +139,10 @@ export function DashboardNavigation({ directory = false }: { directory?: boolean
                   active ? (pathname === path ? 'page' : 'location') : undefined
                 }
                 className={cn(
-                  'flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary',
+                  'flex min-h-11 items-center gap-3 rounded-xl border border-transparent px-3 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary [&_svg]:shrink-0',
                   active
-                    ? 'bg-primary text-primary-foreground'
-                    : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-accent-foreground'
+                    ? 'border-white/10 bg-white/[0.06] text-white [&_svg]:text-primary'
+                    : 'text-sidebar-foreground/75 hover:bg-white/[0.04] hover:text-white'
                 )}
               >
                 <Icon aria-hidden='true' className='h-5 w-5 shrink-0' />

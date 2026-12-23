@@ -76,9 +76,10 @@ export function accountError(error: unknown, fallback: AccountMessage): AccountM
   if (typeof error !== "object" || !error) return fallback
   if ("status" in error && error.status === 429) return "rateLimited"
   if ("code" in error) {
-    if (error.code === "invalid_credentials") return "invalidLogin"
+    if (error.code === "invalid_credentials" || error.code === "INVALID_CREDENTIALS") return "invalidLogin"
     if (error.code === "email_not_confirmed") return "unconfirmed"
-    if (error.code === "weak_password") return "weakPassword"
+    if (error.code === "weak_password" || error.code === "WEAK_PASSWORD") return "weakPassword"
+    if (error.code === "RATE_LIMITED") return "rateLimited"
   }
   return fallback
 }

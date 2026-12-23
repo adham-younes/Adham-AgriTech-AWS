@@ -8,15 +8,17 @@ export function validateApiKeys(): {
   missing: string[]
   warnings: string[]
 } {
-  const required = ["NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_ANON_KEY"]
+  const required = ["AUTH_SESSION_SECRET"]
 
   const optional = [
+    "GROQ_API_KEY",
+    "GROQ_MODEL",
+    "GROQ_VISION_MODEL",
     "OPENWEATHER_API_KEY",
-    "OPENAI_API_KEY",
-    "ESD_CLIENT_ID",
-    "ESD_CLIENT_SECRET",
-    "ESD_AUTH_URL",
-    "ESD_API_BASE_URL"
+    "RESEND_API_KEY",
+    "AUTH_EMAIL_FROM",
+    "AWS_S3_BUCKET",
+    "PLANT_ID_API_KEY"
   ]
 
   const exposed = ["NEXT_PUBLIC_INFURA_API_KEY", "NEXT_PUBLIC_ETHERSCAN_API_KEY"]

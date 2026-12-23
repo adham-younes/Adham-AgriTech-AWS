@@ -32,7 +32,9 @@ async function detectLanguage(): Promise<Lang> {
     const jar = await cookies()
     const stored = jar.get("adham-agritech-language")?.value
     if (stored === "en" || stored === "ar") return stored
-  } catch { }
+  } catch (error) {
+    if (error && typeof error === "object" && (error as { digest?: string }).digest === "DYNAMIC_SERVER_USAGE") throw error
+  }
   try {
     const h = await headers()
     const al = h.get("accept-language")?.toLowerCase() || ""
@@ -126,7 +128,7 @@ export default async function DashboardPage() {
         <h1 className="text-3xl sm:text-4xl font-bold text-foreground">
           {t.dash_title}
         </h1>
-        {fieldsCount !== null && fieldsCount > 0 && <div className="mt-4"><FieldMapLinks ar={ar} fieldId={fieldsCount === 1 ? savedFields[0]?.id : null} /></div>}
+        {fieldsCount != null && fieldsCount > 0 && <div className="mt-4"><FieldMapLinks ar={ar} fieldId={fieldsCount === 1 ? savedFields[0]?.id : null} /></div>}
       </div>
 
       <div className="dashboard-metrics">

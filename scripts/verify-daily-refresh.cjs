@@ -55,7 +55,7 @@ test('provider and large-window failures stay retryable, partial footprint means
   assert.equal((await run('FIELD_NOT_FULLY_COVERED')).status,'no_scene');
 });
 test('worker accepts no malformed or absent credential and never creates a service client',async()=>{
-  const route=load('app/api/jobs/daily-field-review/route.ts',{'@supabase/supabase-js':{createClient(){throw Error('unexpected client')}},'@/lib/jobs/field-refresh':engine});
+  const route=load('app/api/jobs/daily-field-review/route.ts',{'@/lib/db/server-client':{createServiceDbClient(){throw Error('unexpected client')}},'@/lib/jobs/field-refresh':engine});
   for(const auth of ['', 'Bearer arbitrary','Bearer '+'a'.repeat(63),'Bearer '+'a'.repeat(65)]){
     const req=new Request('https://example.invalid/api/jobs/daily-field-review',{method:'POST',headers:{authorization:auth}});
     assert.equal((await route.POST(req)).status,401);

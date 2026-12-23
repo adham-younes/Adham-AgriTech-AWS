@@ -1,4 +1,4 @@
-import type { SupabaseClient } from "@supabase/supabase-js"
+import type { SupabaseClient } from "@/lib/db/compat"
 import { createClient as createSupabaseServerClient } from "@/lib/supabase/server"
 
 export interface FieldImageryRecord {

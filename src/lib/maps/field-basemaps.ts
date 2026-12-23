@@ -1,7 +1,7 @@
 import type { StyleSpecification } from "maplibre-gl"
 import { geoapifyAtlasTiles, geoapifyAttribution } from "./geoapify-atlas"
 
-export type FieldBasemapId = "mapbox" | "satellite" | "geoapify" | "osm"
+export type FieldBasemapId = "satellite" | "geoapify" | "osm"
 type ReferenceTiles = {
   id: string; tiles: string; attribution: string; maxNativeZoom: number; minZoom?: number
   bounds?: [number, number, number, number]
@@ -30,14 +30,7 @@ export const photographicLayers: ReferenceTiles[] = [
 ]
 
 const streetTiles = geoapifyAtlasTiles(process.env.NEXT_PUBLIC_AGRITECH_GEOAPIFY_MAP_KEY)
-const displayToken = process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN?.trim() ?? ""
-export const mapboxSatellite: Basemap | null = /^pk\.[\w-]+\.[\w-]+$/.test(displayToken) ? {
-  id: "mapbox", url: "https://api.mapbox.com/v4/mapbox.satellite/{z}/{x}/{y}.jpg90?access_token=" + encodeURIComponent(displayToken),
-  attribution: '<a href="https://www.mapbox.com/about/maps/">© Mapbox</a> · <a href="https://www.maxar.com/">© Maxar</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://www.mapbox.com/contribute/">Improve this map</a>',
-  label: { ar: "صور الأقمار الصناعية · Mapbox", en: "Mapbox Satellite" },
-} : null
 export const fieldBasemaps: Basemap[] = [
-  ...(mapboxSatellite ? [mapboxSatellite] : []),
   { id: "satellite", url: photographicLayers[0].tiles, attribution: photographicLayers[0].attribution,
     label: { ar: "صور الأقمار الصناعية", en: "Satellite imagery" } },
   ...(streetTiles ? [{
@@ -63,7 +56,7 @@ export function fieldBasemapStyle(): StyleSpecification {
     }])),
     layers: sources.map(s => ({
       id: s.id, source: s.id, type: "raster", ...(s.minZoom && { minzoom: s.minZoom }),
-      layout: { visibility: (mapboxSatellite ? s.id === "mapbox" : photographicLayers.some(p => p.id === s.id)) ? "visible" : "none" },
+      layout: { visibility: photographicLayers.some(p => p.id === s.id) ? "visible" : "none" },
     })),
   }
 }
