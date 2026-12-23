@@ -308,7 +308,7 @@ export function SatelliteMap({
             )}
             <FocusLocation position={located} />
             {onLocationSelect && <LocationPicker onSelect={selectPoint} />}
-          <MapCredits mapbox={basemap.active.id === "mapbox"} measurement={Boolean(measurementOverlay && measurementBoundary)} ar={lang === "ar"} />
+          <MapCredits measurement={Boolean(measurementOverlay && measurementBoundary)} ar={lang === "ar"} />
         </MapContainer>
       </div>
     </div>

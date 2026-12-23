@@ -31,27 +31,6 @@ export async function POST(request: Request) {
       })
     }
 
-    // Test Mapbox tiles (if token available)
-    const mapboxToken = process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN
-    if (mapboxToken) {
-      try {
-        const mapboxUrl = `https://api.mapbox.com/styles/v1/mapbox/satellite-v9/tiles/10/537/374?access_token=${mapboxToken}`
-        const mapboxResponse = await fetch(mapboxUrl)
-        mapTests.push({
-          provider: "Mapbox",
-          url: mapboxUrl,
-          status: mapboxResponse.status,
-          ok: mapboxResponse.ok,
-          contentType: mapboxResponse.headers.get("content-type")
-        })
-      } catch (error) {
-        mapTests.push({
-          provider: "Mapbox",
-          error: error instanceof Error ? error.message : "Unknown error"
-        })
-      }
-    }
-
     // Test Sentinel tiles (if configured)
     const sentinelUrl = process.env.NEXT_PUBLIC_SENTINEL_TILE_URL
     if (sentinelUrl) {
@@ -102,7 +81,6 @@ export async function POST(request: Request) {
       },
       providers: {
         esri: "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-        mapbox: mapboxToken ? `https://api.mapbox.com/styles/v1/mapbox/satellite-v9/tiles/{z}/{x}/{y}?access_token=${mapboxToken}` : null,
         sentinel: sentinelUrl || null
       },
       zoom: {
@@ -121,8 +99,8 @@ export async function POST(request: Request) {
         testField: testField
       },
       recommendations: {
-        primaryProvider: mapTests.find(t => t.provider === "Esri")?.ok ? "Esri" : 
-                        mapTests.find(t => t.provider === "Mapbox")?.ok ? "Mapbox" : "None",
+        primaryProvider: mapTests.find(t => t.provider === "Esri")?.ok ? "Esri" :
+                        mapTests.find(t => t.provider === "Sentinel")?.ok ? "Sentinel" : "None",
         workingProviders: mapTests.filter(t => t.ok).map(t => t.provider),
         failedProviders: mapTests.filter(t => !t.ok && !t.error).map(t => t.provider),
         coordinatesValid: coordValidation.validLat && coordValidation.validLng,

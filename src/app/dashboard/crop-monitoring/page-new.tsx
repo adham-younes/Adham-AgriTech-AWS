@@ -4,7 +4,7 @@ import type React from "react"
 import { useEffect, useMemo, useState } from "react"
 import dynamic from "next/dynamic"
 import type { GeoJSON } from "geojson"
-import { createBrowserClient } from "@supabase/ssr"
+import { createBrowserClient } from "@/lib/supabase/browser-client"
 import {
   Card,
   CardContent,
@@ -61,10 +61,7 @@ const FarmAnalyticsMap = dynamic(
 export default function CropMonitoringLivePage() {
   const supabase = useMemo(
     () =>
-      createBrowserClient(
-        process.env.NEXT_PUBLIC_SUPABASE_URL!,
-        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-      ),
+      createBrowserClient(),
     [],
   )
 

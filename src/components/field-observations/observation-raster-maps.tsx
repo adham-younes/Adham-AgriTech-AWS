@@ -2,12 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import { latLngBounds } from 'leaflet';
-import { GeoJSON, MapContainer, TileLayer, ScaleControl, useMap, useMapEvents } from 'react-leaflet';
+import { GeoJSON, MapContainer, ScaleControl, useMap, useMapEvents } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { Polygon } from 'geojson';
 import type { SpectralIndex } from '@/lib/geospatial/earth-search';
 import { MapCredits } from '../maps/map-credits';
-import { mapboxSatellite } from '@/lib/maps/field-basemaps';
 import { PhotographicTiles } from '../maps/photographic-tiles';
 import { ProjectedRaster, type ProjectedImage } from '../maps/projected-raster';
 import { useArabic } from './shared';
@@ -27,7 +26,6 @@ function FieldViewport({ polygon, onPoint }: Pick<MapProps, 'polygon' | 'onPoint
 function ObservationMap({ url, corners, polygon, onPoint, resolutionM }: MapProps & { resolutionM?: number }) {
   const ar = useArabic();
   const [opacity, setOpacity] = useState(82);
-  const [fallback, setFallback] = useState(false);
   const first = corners[0];
   if (!first) return null;
   return <div className="isolate overflow-hidden rounded-lg border border-border">
@@ -43,9 +41,8 @@ function ObservationMap({ url, corners, polygon, onPoint, resolutionM }: MapProp
       className="relative isolate overflow-hidden [&_.leaflet-control-attribution]:max-w-full [&_.leaflet-control-attribution]:text-[10px] [&_.leaflet-bottom]:max-w-full">
       <MapContainer center={[first[1], first[0]]} zoom={15} maxZoom={19} minZoom={1}
         scrollWheelZoom={false} className={'h-[clamp(310px,52vh,440px)] w-full' + (onPoint ? ' cursor-crosshair' : '')}>
-        {mapboxSatellite && !fallback ? <TileLayer url={mapboxSatellite.url} attribution={mapboxSatellite.attribution}
-          referrerPolicy="origin" maxZoom={19} eventHandlers={{tileerror: () => setFallback(true)}} /> : <PhotographicTiles />}
-        <MapCredits mapbox={Boolean(mapboxSatellite) && !fallback} measurement ar={ar} />
+        <PhotographicTiles />
+        <MapCredits measurement ar={ar} />
         <FieldViewport polygon={polygon} onPoint={onPoint} />
         <ProjectedRaster url={url} corners={corners} polygon={polygon} opacity={opacity / 100} />
         <GeoJSON key={JSON.stringify(polygon)} data={polygon} pane="markerPane" interactive={false}

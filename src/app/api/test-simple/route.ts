@@ -28,8 +28,9 @@ export async function PATCH(request: Request) {
   
   try {
     const env = {
-      SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL ? "SET" : "MISSING",
-      SUPABASE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY ? "SET" : "MISSING",
+      AUTH_SESSION_SECRET: process.env.AUTH_SESSION_SECRET ? "SET" : "MISSING",
+      GROQ_API_KEY: process.env.GROQ_API_KEY ? "SET" : "MISSING",
+      AWS_S3_BUCKET: process.env.AWS_S3_BUCKET ? "SET" : "MISSING",
       NODE_ENV: process.env.NODE_ENV
     }
     

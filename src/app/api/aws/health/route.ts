@@ -18,13 +18,14 @@ export async function GET() {
     ? await checkPostgresHealth()
     : { connected: false, error: "NOT_CONFIGURED" }
 
-  const healthy =
-    summary.warnings.length === 0 &&
-    (!databaseConfigured || database.connected)
+  const healthy = databaseConfigured && database.connected
+  const blockingWarnings = summary.warnings.filter((warning) =>
+    warning.startsWith("PROTECTED_DATA_LAKE_BUCKET_SELECTED") || warning.startsWith("AWS_PROFILE_IN_HOSTED_RUNTIME")
+  )
 
   return NextResponse.json(
     {
-      status: healthy ? (databaseConfigured ? "operational" : "unconfigured") : "degraded",
+      status: healthy && blockingWarnings.length === 0 ? "operational" : databaseConfigured ? "degraded" : "unconfigured",
       checkedAt: new Date().toISOString(),
       aws: summary,
       database: {
@@ -35,7 +36,10 @@ export async function GET() {
       },
     },
     {
-      status: healthy ? 200 : 503,
+      // A healthy or intentionally unconfigured runtime answers 200; only an
+      // unexpected degraded state (for example DB configured but unreachable)
+      // returns 503 for probes and uptime checks.
+      status: !databaseConfigured || (healthy && blockingWarnings.length === 0) ? 200 : 503,
       headers: { "Cache-Control": "no-store" },
     }
   )

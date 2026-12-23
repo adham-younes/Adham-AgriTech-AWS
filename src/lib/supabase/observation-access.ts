@@ -1,5 +1,5 @@
 import "server-only"
-import type {SupabaseClient} from "@supabase/supabase-js"
+import type {SupabaseClient} from "@/lib/db/compat"
 import {resolveTenantScope,ScopeError} from "./tenant-scope"
 import {fieldFor,canWrite} from "./mvp-data"
 import {observationBoundaryHash} from "./observations"

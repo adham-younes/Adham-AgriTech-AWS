@@ -128,7 +128,7 @@ export function FieldBoundaryEditor({ value, onChange, onAreaChange, initialCent
               dragend(event) { const {lng,lat} = event.target.getLatLng().wrap(); moveCorner(r,i,lng,lat) },
             }} />
         ))}
-        <MapCredits mapbox={basemap.active.id === "mapbox"} ar={ar} />
+        <MapCredits ar={ar} />
         </MapContainer>
     </div>
     <div className="flex flex-wrap items-center gap-2">

@@ -1,4 +1,4 @@
-import type { SupabaseClient } from "@supabase/supabase-js"
+import type { SupabaseClient } from "@/lib/db/compat"
 
 import { AIProviderRegistry } from "@/lib/ai/provider-registry"
 import { isEOSDAConfigured } from "@/lib/services/eosda"
@@ -45,7 +45,7 @@ async function resolveSupabase(options: HealthCheckOptions): Promise<SupabaseCli
   try {
     return await createSupabaseServerClient()
   } catch (error) {
-    console.error("[HealthCheck] Unable to create Supabase client", error)
+    console.error("[HealthCheck] Unable to create database client", error)
     return null
   }
 }
@@ -58,7 +58,7 @@ function resolveWritableSupabase(options: HealthCheckOptions): SupabaseClient | 
   try {
     return createServiceSupabaseClient()
   } catch (error) {
-    console.error("[HealthCheck] Unable to create service-role Supabase client", error)
+    console.error("[HealthCheck] Unable to create service database client", error)
     return null
   }
 }
@@ -69,9 +69,9 @@ async function checkSupabase(options: HealthCheckOptions): Promise<ServiceHealth
   if (!client) {
     return {
       id: "supabase",
-      label: "قاعدة البيانات (Supabase)",
+      label: "قاعدة البيانات (PostgreSQL على AWS)",
       status: "down",
-      details: "Supabase client could not be initialised. تأكد من المفاتيح العامة.",
+      details: "تعذّر تهيئة اتصال قاعدة البيانات على AWS.",
       checkedAt,
     }
   }
@@ -85,10 +85,10 @@ async function checkSupabase(options: HealthCheckOptions): Promise<ServiceHealth
     const responseTimeMs = Date.now() - startedAt
 
     if (error) {
-      console.error("[HealthCheck] Supabase query failed", error)
+      console.error("[HealthCheck] Database query failed", error)
       return {
         id: "supabase",
-        label: "قاعدة البيانات (Supabase)",
+        label: "قاعدة البيانات (PostgreSQL على AWS)",
         status: "degraded",
         details: error.message,
         responseTimeMs,
@@ -98,7 +98,7 @@ async function checkSupabase(options: HealthCheckOptions): Promise<ServiceHealth
 
     return {
       id: "supabase",
-      label: "قاعدة البيانات (Supabase)",
+      label: "قاعدة البيانات (PostgreSQL على AWS)",
       status: "operational",
       details: "Connection healthy",
       responseTimeMs,
@@ -106,10 +106,10 @@ async function checkSupabase(options: HealthCheckOptions): Promise<ServiceHealth
       checkedAt,
     }
   } catch (error: any) {
-    console.error("[HealthCheck] Supabase check failed", error)
+    console.error("[HealthCheck] Database check failed", error)
     return {
       id: "supabase",
-      label: "قاعدة البيانات (Supabase)",
+      label: "قاعدة البيانات (PostgreSQL على AWS)",
       status: "down",
       details: error?.message ?? "Unexpected error",
       checkedAt,

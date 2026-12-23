@@ -136,7 +136,7 @@ test('only explicit HTTP 429 retries after submission; ambiguous delivery is iso
 });
 test('worker requires a single-use ticket before opening its service client', async () => {
   const route=load('app/api/jobs/field-observation-interpretation/route.ts',{
-    '@supabase/supabase-js':{createClient(){throw Error('unexpected service client');}},'@/lib/jobs/field-interpretation':{},
+    '@/lib/db/server-client':{createServiceDbClient(){throw Error('unexpected service client');}},'@/lib/jobs/field-interpretation':{},
   });
   for (const auth of ['', 'Bearer '+field,'Bearer '+'0'.repeat(63)]) {
     const res=await route.POST(new Request('https://example.invalid',{method:'POST',headers:{authorization:auth}}));assert.equal(res.status,401);

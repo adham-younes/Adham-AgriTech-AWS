@@ -5,7 +5,7 @@ import { usePageField } from "@/components/dashboard/field-navigation"
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import { useSearchParams } from 'next/navigation'
-import { createBrowserClient } from '@supabase/ssr'
+import { createBrowserClient } from '@/lib/supabase/browser-client'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -79,14 +79,9 @@ export default function AIAssistantPage() {
 
   const supabase = useMemo(() => {
     try {
-      const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-      const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-      if (!url || !anonKey) {
-        return null
-      }
-      return createBrowserClient(url, anonKey)
+      return createBrowserClient()
     } catch (error) {
-      console.warn('[AI Assistant] Supabase client unavailable:', error)
+      console.warn('[AI Assistant] Data client unavailable:', error)
       return null
     }
   }, [])

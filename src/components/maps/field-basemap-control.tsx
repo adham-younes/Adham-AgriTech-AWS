@@ -22,7 +22,6 @@ export function useFieldBasemap() {
   const tileFailed = useCallback((id?: string) => {
     if (id !== selected.current) return
     const previous = selected.current
-    if (previous === "mapbox") choose("satellite")
     if (previous === "geoapify") choose("osm")
     setFailed(previous)
   }, [choose])
@@ -69,7 +68,7 @@ export function FieldBasemapControl({ control, lang, readOnly = false }: {
       </select>
     </>}
     {failed && <span role="status" className="text-xs text-muted-foreground">
-      {failed === "mapbox" ? (ar ? "تُعرض الصور البديلة لتعذّر تحميل Mapbox." : "Mapbox could not load. Showing alternative imagery.") : failed === "satellite" ? (ar ? "تعذّر تحميل بعض صور الخلفية. يمكنك اختيار خريطة الشوارع." : "Some imagery tiles could not load. You can switch to the street map.") : failed === "osm" ? (ar ? "تعذّر تحميل خلفية الخريطة." : "Map background tiles are unavailable.")
+      {failed === "satellite" ? (ar ? "تعذّر تحميل بعض صور الخلفية. يمكنك اختيار خريطة الشوارع." : "Some imagery tiles could not load. You can switch to the street map.") : failed === "osm" ? (ar ? "تعذّر تحميل خلفية الخريطة." : "Map background tiles are unavailable.")
         : (ar ? "تعذّر تحميل الخلفية المختارة. يتم عرض خريطة الشوارع." : "The chosen background failed to load. Showing the street map.")}
     </span>}
   </div>

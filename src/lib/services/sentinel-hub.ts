@@ -7,7 +7,7 @@ const clientSecret = process.env.VITE_SENTINEL_HUB_CLIENT_SECRET || process.env.
 const configId = process.env.VITE_SENTINEL_HUB_CONFIG_ID || process.env.SENTINEL_HUB_CONFIG_ID
 
 const disableFlag = (process.env.DISABLE_SENTINEL ?? "").trim().toLowerCase()
-// Treat missing credentials or config as a hard disable so the app always falls back to Mapbox/EOSDA/Esri
+// Treat missing credentials or config as a hard disable so the app always falls back to the free reference imagery providers
 const sentinelDisabled =
   disableFlag === "1" ||
   disableFlag === "true" ||

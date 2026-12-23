@@ -181,12 +181,12 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           id: data.user.id,
           email: data.user.email!,
           name: data.user.user_metadata?.name || undefined,
-          role: data.user.user_metadata?.role || "farmer",
+          role: (data.user.user_metadata?.role || "farmer") as User["role"],
           created_at: data.user.created_at
         }
 
         dispatch({ type: "SET_USER", payload: userData })
-        await loadUserData()
+        await loadUserData(data.user.id)
       }
     } catch (error: any) {
       dispatch({ type: "SET_ERROR", payload: error.message })
@@ -208,8 +208,9 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   }
 
   // Load user data
-  const loadUserData = async () => {
-    if (!state.user) return
+  const loadUserData = async (explicitUserId?: string) => {
+    const userId = explicitUserId ?? state.user?.id
+    if (!userId) return
 
     try {
       dispatch({ type: "SET_LOADING", payload: true })
@@ -218,7 +219,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       const { data: farms, error: farmsError } = await supabase
         .from("farms")
         .select("*")
-        .eq("user_id", state.user.id)
+        .eq("user_id", userId)
         .order("created_at", { ascending: false })
 
       if (farmsError) throw farmsError
@@ -384,12 +385,12 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
             id: session.user.id,
             email: session.user.email!,
             name: session.user.user_metadata?.name || undefined,
-            role: session.user.user_metadata?.role || "farmer",
+            role: (session.user.user_metadata?.role || "farmer") as User["role"],
             created_at: session.user.created_at
           }
 
           dispatch({ type: "SET_USER", payload: userData })
-          await loadUserData()
+          await loadUserData(session.user.id)
         }
       } catch (error: any) {
         console.error("Session check error:", error)
@@ -406,12 +407,12 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
             id: session.user.id,
             email: session.user.email!,
             name: session.user.user_metadata?.name || undefined,
-            role: session.user.user_metadata?.role || "farmer",
+            role: (session.user.user_metadata?.role || "farmer") as User["role"],
             created_at: session.user.created_at
           }
 
           dispatch({ type: "SET_USER", payload: userData })
-          await loadUserData()
+          await loadUserData(session.user.id)
         } else if (event === 'SIGNED_OUT') {
           dispatch({ type: "RESET_STATE" })
         }

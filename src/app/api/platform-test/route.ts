@@ -175,9 +175,9 @@ export async function GET(request: Request) {
 
     // Test 5: Environment Variables
     const envVars = {
-      NEXT_PUBLIC_SUPABASE_URL: !!process.env.NEXT_PUBLIC_SUPABASE_URL,
-      NEXT_PUBLIC_SUPABASE_ANON_KEY: !!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-      SUPABASE_SERVICE_ROLE_KEY: !!process.env.SUPABASE_SERVICE_ROLE_KEY,
+      AUTH_SESSION_SECRET: !!process.env.AUTH_SESSION_SECRET,
+      GROQ_API_KEY: !!process.env.GROQ_API_KEY,
+      AWS_S3_BUCKET: !!process.env.AWS_S3_BUCKET,
       NEXT_PUBLIC_EOSDA_API_KEY: !!process.env.NEXT_PUBLIC_EOSDA_API_KEY,
       NEXT_PUBLIC_EOSDA_API_URL: !!process.env.NEXT_PUBLIC_EOSDA_API_URL,
       NEXT_PUBLIC_SATELLITE_PROVIDER: process.env.NEXT_PUBLIC_SATELLITE_PROVIDER,

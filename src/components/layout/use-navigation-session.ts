@@ -2,57 +2,50 @@
 
 import { useEffect, useState } from "react"
 
-const projectUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-const authKey = projectUrl ? `sb-${new URL(projectUrl).hostname.split(".")[0]}-auth-token` : null
-
 export function useNavigationSession() {
   const [signedIn, setSignedIn] = useState(false)
   useEffect(() => {
-    if (!authKey || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return
-    const cookieName = authKey
     let active = true
-    let loading = false
-    let unsubscribe: (() => void) | undefined
+    let channel: BroadcastChannel | undefined
 
-    async function subscribeIfSignedIn() {
-      if (!active || loading || unsubscribe) return
-      // A cookie is only a reason to load the SDK. Auth events determine the label.
-      const hasCookie = document.cookie.split(";").some(part => {
-        const name = part.trimStart().split("=", 1)[0]
-        return name === cookieName || name.startsWith(cookieName + ".")
-      })
-      if (!hasCookie) return
-      loading = true
+    async function sync() {
+      if (!active) return
       try {
-        const { createClient } = await import("@/lib/supabase/client")
-        if (!active) return
-        const { data: { subscription } } = createClient().auth.onAuthStateChange((_event, session) => {
-          if (active) setSignedIn(Boolean(session?.user))
-        })
-        unsubscribe = () => subscription.unsubscribe()
-      } finally {
-        loading = false
+        const response = await fetch("/api/auth/session", { cache: "no-store", credentials: "same-origin" })
+        if (!response.ok) {
+          if (active) setSignedIn(false)
+          return
+        }
+        const payload = (await response.json()) as { user?: unknown; session?: unknown }
+        if (active) setSignedIn(Boolean(payload.user || payload.session))
+      } catch {
+        // Keep the last known state when the network is briefly unavailable.
       }
     }
 
-    function sync() {
-      if (document.visibilityState === "visible") void subscribeIfSignedIn().catch(() => {})
+    function onStorage() {
+      void sync()
     }
-    sync()
-    window.addEventListener("focus", sync)
-    document.addEventListener("visibilitychange", sync)
-    // Supabase broadcasts sign-in/out across tabs using the project's storage key.
-    let channel: BroadcastChannel | undefined
-    try { channel = new BroadcastChannel(cookieName) } catch {
+    function onVisible() {
+      if (document.visibilityState === "visible") void sync()
+    }
+
+    void sync()
+    window.addEventListener("focus", onStorage)
+    window.addEventListener("storage", onStorage)
+    document.addEventListener("visibilitychange", onVisible)
+    try {
+      channel = new BroadcastChannel("agritech-auth")
+      channel.addEventListener("message", onStorage)
+    } catch {
       // Focus and visibility events still synchronize the label in restricted contexts.
     }
-    channel?.addEventListener("message", sync)
     return () => {
       active = false
-      unsubscribe?.()
       channel?.close()
-      window.removeEventListener("focus", sync)
-      document.removeEventListener("visibilitychange", sync)
+      window.removeEventListener("focus", onStorage)
+      window.removeEventListener("storage", onStorage)
+      document.removeEventListener("visibilitychange", onVisible)
     }
   }, [])
   return signedIn

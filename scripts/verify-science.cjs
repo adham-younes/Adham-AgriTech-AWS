@@ -74,7 +74,7 @@ test("forecast full eight unique 3-hourly samples form a complete local day",()=
 });
 
 const {summarizeObservation}=load("lib/ai/observation-evidence.ts");
-const {observationBoundaryHash}=load("lib/supabase/observations.ts",{"server-only":{},"@supabase/supabase-js":{},"@/lib/geospatial/field-polygon":g});
+const {observationBoundaryHash}=load("lib/supabase/observations.ts",{"server-only":{},"@/lib/db/server-client":{createServiceDbClient(){throw Error("unexpected service client")}},"@/lib/geospatial/field-polygon":g});
 const scene="TEST_SCENE_1", captured="2026-11-25T08:33:22.395Z";
 const validIndex={quality:"valid",mean:.6,insidePixels:10,validPixels:5,coverage:.5,resolutionM:10,overlay:{raw:"not for AI"}};
 const optical=(changes={})=>({kind:"optical",source_key:scene,captured_at:captured,payload:{result:{source:"Copernicus Sentinel-2 L2A / Earth Search",sceneId:scene,capturedAt:captured,status:"verified",indices:{NDVI:validIndex},...changes}}});

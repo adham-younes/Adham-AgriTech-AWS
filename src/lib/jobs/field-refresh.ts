@@ -1,5 +1,5 @@
 import "server-only"
-import type { SupabaseClient } from "@supabase/supabase-js"
+import type { SupabaseClient } from "@/lib/db/compat"
 import type { Polygon } from "geojson"
 import { analyzeSentinel2, searchFieldScenes, type FieldSpectralResult, type Scene } from "@/lib/geospatial/earth-search"
 import { validateFieldPolygon } from "@/lib/geospatial/field-polygon"

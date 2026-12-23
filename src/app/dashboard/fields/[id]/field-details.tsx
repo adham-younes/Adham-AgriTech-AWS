@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react"
 import { WorkspaceFieldMap } from "@/components/maps/workspace-field-map"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
-import { createBrowserClient } from "@supabase/ssr"
+import { createBrowserClient } from "@/lib/supabase/browser-client"
 
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -29,10 +29,7 @@ export default function FieldDetails({ field, children, unavailable = false, can
   const [soilLabel, setSoilLabel] = useState<{ ar?: string | null; en?: string | null } | null>(null)
   const [archive, setArchive] = useState<ArchivedReading[]>([])
 
-  const supabase = createBrowserClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-  )
+  const supabase = createBrowserClient()
 
   const parseMaybeNumber = (value: unknown) =>
     typeof value === "string"

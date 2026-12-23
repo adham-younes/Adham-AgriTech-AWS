@@ -27,20 +27,17 @@ const item={id:product,collection:'sentinel-2-l2a'};
 const token=(v='fixture-token')=>Response.json({access_token:v,expires_in:600});
 function service(settings, fetch) {return load('geospatial/cdse-catalog.ts',settings,fetch).corroborateCdseScenes;}
 
-test('both Next build paths exclude private Mapbox values and preserve the server credential', () => {
-  const publicToken = 'pk.' + Buffer.from('{"u":"fixture"}').toString('base64url') + '.fixture';
+test('Next build paths never expose private provider tokens to the browser', () => {
   const readBuildValues = [
     "import config from './next.config.mjs';",
-    "const key = 'NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN';",
+    "const key = 'NEXT_PUBLIC_AGRITECH_GEOAPIFY_MAP_KEY';",
     "console.log(JSON.stringify([config.env[key], process.env[key], process.env.MAPBOX_SECRET_TOKEN]));",
   ].join('\n');
-  for (const [configured, expected] of [['sk.fixture', ''], [publicToken, publicToken]]) {
-    const output = execFileSync(process.execPath, ['--input-type=module', '-e', readBuildValues], {
-      cwd: path.join(__dirname, '..'), encoding: 'utf8',
-      env: { MAPBOX_BROWSER_DISPLAY_TOKEN: configured, NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN: 'sk.legacy', MAPBOX_SECRET_TOKEN: 'server-fixture' },
-    });
-    assert.deepEqual(JSON.parse(output), [expected, expected, 'server-fixture']);
-  }
+  const output = execFileSync(process.execPath, ['--input-type=module', '-e', readBuildValues], {
+    cwd: path.join(__dirname, '..'), encoding: 'utf8',
+    env: { NEXT_PUBLIC_AGRITECH_GEOAPIFY_MAP_KEY: 'public-fixture', MAPBOX_SECRET_TOKEN: 'server-fixture' },
+  });
+  assert.deepEqual(JSON.parse(output), ['public-fixture', 'public-fixture', 'server-fixture']);
 });
 test('atlas tiles are absent without the new browser key, and safely encode the supplied provider key',()=>{
   const {geoapifyAtlasTiles}=load('maps/geoapify-atlas.ts',{NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN:'old',NEXT_PUBLIC_MAPTILER_KEY:'old'});
@@ -65,12 +62,15 @@ test('field maps open on licensed photographs, keep global coverage below region
     assert.doesNotMatch(JSON.stringify(style), /legacy-unused|invalid\.test|mapbox|maptiler/i);
   }
 });
-test('configured public display token selects Mapbox Satellite and preserves the alternative photography', () => {
-  const { fieldBasemaps, fieldBasemapStyle } = load('maps/field-basemaps.ts', {NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN:'pk.public.signature'});
-  assert.equal(fieldBasemaps[0].id, 'mapbox');
-  assert.match(fieldBasemaps[0].url, /api\.mapbox\.com\/v4\/mapbox\.satellite/);
-  assert.equal(fieldBasemaps[1].id, 'satellite');
-  assert.deepEqual(fieldBasemapStyle().layers.filter(layer => layer.layout.visibility === 'visible').map(layer => layer.id), ['mapbox']);
+test('legacy Mapbox and MapTiler variables are ignored and never leak into the style', () => {
+  const { fieldBasemaps, fieldBasemapStyle } = load('maps/field-basemaps.ts', {
+    NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN: 'pk.public.signature',
+    MAPBOX_BROWSER_DISPLAY_TOKEN: 'pk.other.signature',
+  });
+  assert.deepEqual(fieldBasemaps.map(base => base.id), ['satellite', 'osm']);
+  assert.equal(fieldBasemaps[0].url.includes('mapbox'), false);
+  assert.deepEqual(fieldBasemapStyle().layers.filter(layer => layer.layout.visibility === 'visible').map(layer => layer.id), ['satellite', 'annual-rgb', 'us-ortho']);
+  assert.doesNotMatch(JSON.stringify(fieldBasemapStyle()), /mapbox|pk\.public/i);
 });
 test('licensed photo requires an approved origin, a verified imagery style and attribution matching its view', async () => {
   const tile = 'https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';

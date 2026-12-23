@@ -1,6 +1,4 @@
-import type { SupabaseClient } from "@supabase/supabase-js"
-
-type DbClient = SupabaseClient<any, any, any>
+import type { SupabaseClient as DbClient } from "@/lib/db/compat"
 
 export type CropCategoryRecord = {
   id: number
