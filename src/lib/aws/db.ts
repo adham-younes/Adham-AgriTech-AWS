@@ -2,29 +2,60 @@ import "server-only"
 
 import { Pool, type PoolClient, type QueryResult, type QueryResultRow } from "pg"
 
-import { getAwsRuntimeConfig } from "./config"
+import { getAwsRuntimeConfig, hasAmplifyBackendConnection } from "./config"
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 let poolInstance: Pool | null = null
+let poolPromise: Promise<Pool> | null = null
 
-export function getPostgresPool(): Pool {
-  if (poolInstance) return poolInstance
-
+async function createPool(): Promise<Pool> {
   const cfg = getAwsRuntimeConfig()
-  if (!cfg.databaseUrl) {
-    throw new Error("DATABASE_URL is not configured for AWS PostgreSQL connection")
+
+  if (hasAmplifyBackendConnection()) {
+    // AWS Amplify Gen 3 backend: short-lived credentials for the branch database
+    // through the AWS Sign-In token minted by @aws-amplifygen3/db-js.
+    const { createDatabaseConnector } = await import("@aws-amplifygen3/db-js")
+    const connector = createDatabaseConnector()
+    const amplifyPgConfig = await connector.pgConfig()
+    return new Pool({ ...amplifyPgConfig, max: cfg.databasePoolMax })
   }
 
-  poolInstance = new Pool({
+  if (!cfg.databaseUrl) {
+    throw new Error(
+      "No database is configured: set AMPLIFY_BACKEND_BRANCH_ARN (Amplify Gen 3 backend) or DATABASE_URL (Amazon RDS / PostgreSQL)"
+    )
+  }
+
+  return new Pool({
     connectionString: cfg.databaseUrl,
     max: cfg.databasePoolMax,
     idleTimeoutMillis: 30_000,
     connectionTimeoutMillis: 10_000,
     ssl: cfg.databaseSslMode === "disable" ? false : { rejectUnauthorized: true },
   })
+}
 
-  return poolInstance
+/**
+ * Returns the shared PostgreSQL pool.
+ * - On an Amplify Gen 3 backend deployment, credentials come from @aws-amplifygen3/db-js
+ *   (AMPLIFY_BACKEND_BRANCH_ARN / AMPLIFY_BACKEND_URL).
+ * - Otherwise it uses DATABASE_URL (Amazon RDS or any standard PostgreSQL).
+ */
+export async function getPostgresPool(): Promise<Pool> {
+  if (poolInstance) return poolInstance
+  if (!poolPromise) {
+    poolPromise = createPool()
+      .then((pool) => {
+        poolInstance = pool
+        return pool
+      })
+      .catch((error) => {
+        poolPromise = null
+        throw error
+      })
+  }
+  return poolPromise
 }
 
 /**
@@ -39,7 +70,7 @@ export async function withTenantTransaction<T>(
     throw new Error("Invalid application user UUID for tenant-scoped transaction")
   }
 
-  const client = await getPostgresPool().connect()
+  const client = await (await getPostgresPool()).connect()
   try {
     await client.query("BEGIN")
     await client.query("SELECT set_config('app.current_user_id', $1, true)", [appUserId])
@@ -58,7 +89,7 @@ export async function queryDb<T extends QueryResultRow = QueryResultRow>(
   text: string,
   params: unknown[] = []
 ): Promise<QueryResult<T>> {
-  return getPostgresPool().query<T>(text, params)
+  return (await getPostgresPool()).query<T>(text, params)
 }
 
 export async function checkPostgresHealth(): Promise<{
@@ -100,5 +131,6 @@ export async function closePostgresPool(): Promise<void> {
   if (poolInstance) {
     await poolInstance.end()
     poolInstance = null
+    poolPromise = null
   }
 }

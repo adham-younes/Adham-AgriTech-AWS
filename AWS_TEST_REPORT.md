@@ -10,9 +10,10 @@
 
 | Check | Command | Exit Code | Result |
 |---|---|---:|---|
+| Next.js route type generation | `npx next typegen` | `0` | **PASS** — generates `next-env.d.ts` and `.next/types/routes.d.ts` on a fresh checkout |
 | TypeScript Strict Check | `npm run type-check` | `0` | **PASS** — 0 errors (was 91 errors before `tsconfig.json` excluded `database/` and `infra/`) |
-| Unit & AWS Security Tests | `npm test` | `0` | **PASS** — **116/116 passed** (108 existing domain tests + 8 new AWS adapter/security tests in `scripts/verify-aws-adapters.cjs`) |
-| Production Build | `npm run build` | `0` | **PASS** — full Next.js 15.5.29 build succeeded, including `/api/aws/health` and `/api/aws/storage/presign` |
+| Unit & AWS Security Tests | `npm test` | `0` | **PASS** — **119/119 passed** (108 existing domain tests + 11 new AWS adapter/security tests in `scripts/verify-aws-adapters.cjs`) |
+| Production Build | `npm run build` | `0` | **PASS** — full Next.js 15.5.29 build succeeded (96/96 pages), including `/api/aws/health` and `/api/aws/storage/presign` |
 | Client Bundle Secret Scan | `rg` over `.next/static` | `0` | **PASS** — zero secret variable names or protected bucket IDs leaked into client JS |
 | Supabase Reference Audit | `node scripts/audit-supabase-refs.mjs --summary` | `0` | **PASS** (baseline recorded below) |
 
@@ -58,7 +59,7 @@ total: 156 files
 
 - Live AWS STS identity check against account `959442875784` (AWS CLI not installed in VM).
 - Live inspection of `adham-agritech-2027-data-lake-959442875784`.
-- Live PostgreSQL 17 + PostGIS + pgvector migration execution against AWS (local `docker-compose.yml` + `migrations/0001–0004.sql` ready to run).
+- Live PostgreSQL 17 + PostGIS + pgvector migration execution against AWS (local `docker-compose.yml` + `migrations/20261223000001–20261223000004` ready to run).
 - Live S3 upload/download round-trip test against a dedicated private app bucket.
 - Live Cognito JWT authentication & Amplify Gen 3 preview deployment health check.
 - Live Amazon Bedrock Converse invocation (gated by `BEDROCK_ENABLED=false` until access/pricing approved).

@@ -71,7 +71,7 @@ Grant read-only discovery + Amplify preview deploy permissions only; require exp
 ## 3. Multi-Tenant Isolation & Defense in Depth
 
 1. **Application Layer:** Every API route (including `/api/aws/storage/presign`) verifies the authenticated user's membership in `organizationId` before touching data or generating S3 URLs. Client-supplied tenant IDs are never trusted alone.
-2. **Database Layer (Force RLS):** `migrations/0003_rls_and_tenant_isolation.sql` enables `FORCE ROW LEVEL SECURITY` on all 16 tenant-scoped tables plus `organizations`, `memberships`, `users`, `audit_logs`, `knowledge_documents`, and `knowledge_chunks`. `withTenantTransaction()` sets `app.current_user_id` transaction-locally and rejects non-UUIDs before opening a DB connection.
+2. **Database Layer (Force RLS):** `migrations/20261223000003_rls_and_tenant_isolation.sql` enables `FORCE ROW LEVEL SECURITY` on all 16 tenant-scoped tables plus `organizations`, `memberships`, `users`, `audit_logs`, `knowledge_documents`, and `knowledge_chunks`. `withTenantTransaction()` sets `app.current_user_id` transaction-locally and rejects non-UUIDs before opening a DB connection.
 3. **Storage Layer (Private S3):**
    - Block all public access (`BlockPublicAcls`, `IgnorePublicAcls`, `BlockPublicPolicy`, `RestrictPublicBuckets`).
    - Default SSE-S3 (`AES256`) or SSE-KMS encryption.
@@ -89,5 +89,5 @@ Grant read-only discovery + Amplify preview deploy permissions only; require exp
 
 - **5 Supabase Edge Functions had `verify_jwt: false`:** Replaced by SQS-triggered Lambda workers (`infra/lambda/*.ts`) authenticating via Secrets Manager `INTERNAL_JOB_TOKEN` with no public anonymous trigger.
 - **`field_scheduler` non-RLS tables:** Consolidated into RLS-protected `public.processing_jobs`.
-- **Supabase Advisor warnings** (callable `SECURITY DEFINER`, disabled leaked password protection, extension schema placement): Resolved in `migrations/0001–0003.sql` (`extensions` schema, fixed `search_path`, Cognito/Amplify password policies).
+- **Supabase Advisor warnings** (callable `SECURITY DEFINER`, disabled leaked password protection, extension schema placement): Resolved in `migrations/20261223000001–20261223000003` (`extensions` schema, fixed `search_path`, Cognito/Amplify password policies).
 - **Still pending before production:** Rotate all 39 redacted provider credentials tracked in `database/environment/recovery-status.json`; confirm no secrets exist in client bundles via CI check.

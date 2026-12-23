@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server"
 
 import { checkPostgresHealth } from "@/lib/aws/db"
-import { getAwsReadinessSummary, getAwsRuntimeConfig } from "@/lib/aws/config"
+import { getAwsReadinessSummary, getAwsRuntimeConfig, hasAmplifyBackendConnection } from "@/lib/aws/config"
 
 export const dynamic = "force-dynamic"
 
@@ -12,18 +12,19 @@ export const dynamic = "force-dynamic"
 export async function GET() {
   const summary = getAwsReadinessSummary()
   const cfg = getAwsRuntimeConfig()
+  const databaseConfigured = Boolean(cfg.databaseUrl) || hasAmplifyBackendConnection()
 
-  const database = cfg.databaseUrl
+  const database = databaseConfigured
     ? await checkPostgresHealth()
     : { connected: false, error: "NOT_CONFIGURED" }
 
   const healthy =
     summary.warnings.length === 0 &&
-    (!cfg.databaseUrl || database.connected)
+    (!databaseConfigured || database.connected)
 
   return NextResponse.json(
     {
-      status: healthy ? (cfg.databaseUrl ? "operational" : "unconfigured") : "degraded",
+      status: healthy ? (databaseConfigured ? "operational" : "unconfigured") : "degraded",
       checkedAt: new Date().toISOString(),
       aws: summary,
       database: {

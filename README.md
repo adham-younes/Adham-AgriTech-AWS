@@ -45,7 +45,7 @@ LOCAL_DB_PASSWORD="<strong-local-password>" docker compose up -d db
 docker compose exec db pg_isready -U adham_local -d adham_agritech
 ```
 
-Migrations in `migrations/0001–0004.sql` apply automatically on first startup. To re-run manually against a target DB:
+Migrations in `migrations/20261223000001–20261223000004` apply automatically on first startup. To re-run manually against a target DB:
 
 ```bash
 DATABASE_URL="postgresql://..." ./scripts/run-migrations-local.sh

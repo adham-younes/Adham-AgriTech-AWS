@@ -32,3 +32,7 @@ database/private-storage/
 *.backup
 *.sql.gz
 *.tar.gz
+
+# Next.js generated files
+next-env.d.ts
+*.tsbuildinfo

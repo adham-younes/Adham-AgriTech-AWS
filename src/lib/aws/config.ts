@@ -35,6 +35,7 @@ export interface AwsRuntimeConfig {
   ssmParameterPrefix?: string
   amplifyAppId?: string
   amplifyBackendUrl?: string
+  amplifyBackendBranchArn?: string
   sqsRefreshQueueUrl?: string
   sqsInterpretationQueueUrl?: string
 }
@@ -73,6 +74,7 @@ export function getAwsRuntimeConfig(): AwsRuntimeConfig {
     ssmParameterPrefix: trimEnv("AWS_SSM_PARAMETER_PREFIX"),
     amplifyAppId: trimEnv("AWS_AMPLIFY_APP_ID"),
     amplifyBackendUrl: trimEnv("AMPLIFY_BACKEND_URL"),
+    amplifyBackendBranchArn: trimEnv("AMPLIFY_BACKEND_BRANCH_ARN"),
     sqsRefreshQueueUrl: trimEnv("AWS_SQS_REFRESH_QUEUE_URL"),
     sqsInterpretationQueueUrl: trimEnv("AWS_SQS_INTERPRETATION_QUEUE_URL"),
   }
@@ -80,6 +82,15 @@ export function getAwsRuntimeConfig(): AwsRuntimeConfig {
 
 export function isProtectedDataLakeBucket(bucketName: string): boolean {
   return bucketName.trim() === PROTECTED_DATA_LAKE_BUCKET
+}
+
+/**
+ * True when the app runs on an AWS Amplify Gen 3 backend deployment: the
+ * deployment injects AMPLIFY_BACKEND_BRANCH_ARN (cloud) or AMPLIFY_BACKEND_URL
+ * (local stack), and @aws-amplifygen3/db-js mints short-lived DB credentials.
+ */
+export function hasAmplifyBackendConnection(): boolean {
+  return Boolean(trimEnv("AMPLIFY_BACKEND_BRANCH_ARN") || trimEnv("AMPLIFY_BACKEND_URL"))
 }
 
 /**
@@ -95,7 +106,8 @@ export function getAwsReadinessSummary() {
     region: cfg.region,
     accountId: cfg.accountId,
     appEnv: cfg.appEnv,
-    databaseConfigured: Boolean(cfg.databaseUrl),
+    databaseConfigured: Boolean(cfg.databaseUrl) || hasAmplifyBackendConnection(),
+    amplifyBackendConfigured: hasAmplifyBackendConnection(),
     s3Configured: Boolean(cfg.s3Bucket && !isProtectedDataLakeBucket(cfg.s3Bucket)),
     cognitoConfigured: Boolean(cfg.cognitoUserPoolId && cfg.cognitoClientId),
     bedrockConfigured: cfg.bedrockEnabled && Boolean(cfg.bedrockModelId),

@@ -86,4 +86,4 @@ LOCAL_DB_PASSWORD="<strong-local-password>" docker compose up -d db
 docker compose exec db pg_isready -U adham_local -d adham_agritech
 ```
 
-`migrations/0001–0004.sql` are mounted read-only into `/docker-entrypoint-initdb.d` and applied automatically on first container initialization.
+`infra/local-db/init/00_run_migrations.sh` is mounted into `/docker-entrypoint-initdb.d`; on first container initialization it creates the local `extensions` schema and applies every file in `migrations/` in filename order (the Amplify backend already provides `extensions`, which is why the migration itself must not create it).

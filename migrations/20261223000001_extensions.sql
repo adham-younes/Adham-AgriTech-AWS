@@ -1,12 +1,16 @@
 -- =============================================================================
--- Migration 0001: Required PostgreSQL Extensions (AWS Amplify Gen 3 & RDS PG 17)
+-- Migration 20261223000001: Required PostgreSQL Extensions
 -- =============================================================================
--- Compatible with both AWS Amplify Gen 3 managed PostgreSQL 17 (extensions schema)
--- and Amazon RDS / Aurora PostgreSQL 17 / local Docker PostGIS.
--- Note: pg_cron is intentionally NOT enabled here because Amplify Gen 3 disallows
--- pg_cron; scheduled jobs use Amazon EventBridge + AWS Lambda + SQS instead.
-
-create schema if not exists extensions;
+-- Compatible with the AWS Amplify Gen 3 managed PostgreSQL backend (extensions
+-- schema) and with Amazon RDS / Aurora PostgreSQL / local PostGIS.
+--
+-- Rules for the Amplify Gen 3 backend (verified 2026-12-23):
+-- - Only extensions on the backend allowlist can be created, always with
+--   `with schema extensions cascade`.
+-- - `extensions` is a platform schema that already exists; a migration must
+--   not create it.
+-- - pg_cron is NOT allowed on Amplify Gen 3; scheduled jobs use Amazon
+--   EventBridge + SQS + AWS Lambda instead.
 
 -- Geospatial types, spatial indexing (GIST), and GeoJSON conversion
 create extension if not exists "postgis" with schema extensions cascade;
@@ -21,14 +25,3 @@ create extension if not exists "pgcrypto" with schema extensions cascade;
 -- Trigram text search & case-insensitive text (Arabic + English labels)
 create extension if not exists "pg_trgm" with schema extensions cascade;
 create extension if not exists "citext" with schema extensions cascade;
-
--- Ensure extensions schema is resolvable without explicit qualification
-do $$
-begin
-  if not exists (
-    select 1 from pg_settings where name = 'search_path' and setting like '%extensions%'
-  ) then
-    -- Session-level only (Amplify/RDS non-superuser safe); configure DB search_path in RDS/Amplify console if needed.
-    perform set_config('search_path', current_setting('search_path') || ', extensions', false);
-  end if;
-end $$;

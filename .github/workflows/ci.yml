@@ -26,6 +26,9 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
+      - name: Generate Next.js route types (next-env.d.ts and .next/types)
+        run: npx next typegen
+
       - name: Type-check
         run: npm run type-check
 

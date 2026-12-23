@@ -42,7 +42,7 @@ For automated AWS deployments, configure **GitHub OIDC federation** (`aws-action
    ```bash
    aws amplifygen3 deploy --env preview --profile adham-project
    ```
-2. Verify migrations applied (`0001_extensions.sql` through `0004_seed_open_reference_data.sql`).
+2. Verify migrations applied (`20261223000001_extensions.sql` through `20261223000004_seed_open_reference_data.sql`).
 3. Verify health endpoint:
    ```bash
    curl -fsS https://<PREVIEW_URL>/api/aws/health | jq .

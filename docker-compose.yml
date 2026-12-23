@@ -20,7 +20,8 @@ services:
       - "127.0.0.1:5432:5432"
     volumes:
       - adham_pgdata:/var/lib/postgresql/data
-      - ./migrations:/docker-entrypoint-initdb.d:ro
+      - ./infra/local-db/init/00_run_migrations.sh:/docker-entrypoint-initdb.d/00_run_migrations.sh:ro
+      - ./migrations:/migrations:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U adham_local -d adham_agritech"]
       interval: 5s

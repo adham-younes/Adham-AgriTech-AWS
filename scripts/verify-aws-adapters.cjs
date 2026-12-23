@@ -190,6 +190,7 @@ test("AWS health endpoint never leaks DATABASE_URL or secrets", async () => {
         warnings: [],
       }),
       getAwsRuntimeConfig: () => ({ databaseUrl: undefined }),
+      hasAmplifyBackendConnection: () => false,
     },
     "@/lib/aws/db": {
       checkPostgresHealth: async () => ({ connected: false }),
@@ -205,4 +206,107 @@ test("AWS health endpoint never leaks DATABASE_URL or secrets", async () => {
   assert.equal(json.status, "unconfigured")
   assert.ok(!text.includes("SECRET"))
   assert.ok(!text.includes("postgresql://"))
+})
+
+test("AWS health endpoint treats an Amplify Gen 3 backend deployment as database-configured", async () => {
+  const { NextResponse } = require("next/server")
+  const healthRoute = loadTs("app/api/aws/health/route.ts", {
+    "next/server": { NextResponse },
+    "@/lib/aws/config": {
+      getAwsReadinessSummary: () => ({
+        region: "eu-north-1",
+        accountId: "959442875784",
+        appEnv: "preview",
+        databaseConfigured: true,
+        amplifyBackendConfigured: true,
+        s3Configured: false,
+        cognitoConfigured: false,
+        bedrockConfigured: false,
+        secretsManagerConfigured: false,
+        ssmConfigured: false,
+        warnings: [],
+      }),
+      getAwsRuntimeConfig: () => ({ databaseUrl: undefined }),
+      hasAmplifyBackendConnection: () => true,
+    },
+    "@/lib/aws/db": {
+      checkPostgresHealth: async () => ({
+        connected: true,
+        postgisVersion: "3.5.0",
+        pgvectorVersion: "0.8.0",
+        latencyMs: 12,
+      }),
+    },
+  })
+
+  const res = await healthRoute.GET()
+  assert.equal(res.status, 200)
+  const json = JSON.parse(await res.text())
+  assert.equal(json.status, "operational")
+  assert.equal(json.database.connected, true)
+  assert.equal(json.database.postgisVersion, "3.5.0")
+  assert.equal(json.database.pgvectorVersion, "0.8.0")
+})
+
+test("Postgres uses @aws-amplifygen3/db-js credentials when an Amplify backend deployment is present", async () => {
+  const created = []
+  class FakePool {
+    constructor(config) {
+      created.push(config)
+    }
+    async connect() {
+      return { async query() { return { rows: [] } }, release() {} }
+    }
+    async query() {
+      return { rows: [{ ok: 1, postgis_version: "3.5.0", vector_version: "0.8.0" }] }
+    }
+    async end() {}
+  }
+  const { getPostgresPool, checkPostgresHealth } = loadTs("lib/aws/db.ts", {
+    pg: { Pool: FakePool },
+    "@aws-amplifygen3/db-js": {
+      createDatabaseConnector: () => ({
+        pgConfig: async () => ({
+          host: "db.branch.eu-north-1.amplify.local",
+          port: 5432,
+          user: "amplify_admin",
+          database: "postgres",
+          password: async () => "ephemeral-signin-token",
+          ssl: { rejectUnauthorized: true },
+          max: 5,
+          idleTimeoutMillis: 30000,
+          connectionTimeoutMillis: 15000,
+        }),
+      }),
+    },
+  }, {
+    DATABASE_URL: "postgresql://should-not-be-used@localhost:5432/ignored",
+    AMPLIFY_BACKEND_BRANCH_ARN: "arn:aws:amplifygen3:eu-north-1:959442875784:app/adham-agritech/environment/preview/branch/source-upload",
+  })
+
+  await getPostgresPool()
+  assert.equal(created.length, 1)
+  assert.equal(created[0].host, "db.branch.eu-north-1.amplify.local")
+  assert.equal(created[0].user, "amplify_admin")
+  assert.equal(created[0].connectionString, undefined)
+  assert.equal(created[0].max, 10)
+
+  const health = await checkPostgresHealth()
+  assert.equal(health.connected, true)
+  assert.equal(health.postgisVersion, "3.5.0")
+  assert.equal(health.pgvectorVersion, "0.8.0")
+})
+
+test("Postgres fails with a clear error when neither an Amplify backend nor DATABASE_URL is configured", async () => {
+  const { queryDb } = loadTs("lib/aws/db.ts", {
+    pg: {
+      Pool: class {
+        constructor() {
+          throw new Error("Pool must not be constructed without database configuration")
+        }
+      },
+    },
+  }, {})
+
+  await assert.rejects(() => queryDb("select 1"), /No database is configured/)
 })
