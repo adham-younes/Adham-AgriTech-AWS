@@ -1,0 +1,31 @@
+# Local reproducible PostgreSQL 17 + PostGIS + pgvector environment
+# Usage:
+#   LOCAL_DB_PASSWORD=<strong-local-password> docker compose up -d db
+#   docker compose exec db pg_isready -U adham_local -d adham_agritech
+#
+# Never commit real passwords or mount production data into this container.
+
+services:
+  db:
+    build:
+      context: ./infra/local-db
+      dockerfile: Dockerfile
+    container_name: adham-agritech-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: adham_agritech
+      POSTGRES_USER: adham_local
+      POSTGRES_PASSWORD: ${LOCAL_DB_PASSWORD:-local_dev_change_me}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - adham_pgdata:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U adham_local -d adham_agritech"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  adham_pgdata:

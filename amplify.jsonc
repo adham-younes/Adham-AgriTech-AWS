@@ -1,0 +1,40 @@
+{
+  // AWS Amplify (Gen 3) configuration for Adham AgriTech
+  // Verified against AWS Amplify User Guide (Dec 2026):
+  // - Europe (Stockholm) eu-north-1 supports SSR hosting + managed PostgreSQL 17 backends
+  // - Next.js 15.5.15+ is supported (repo uses 15.5.29)
+  // - Allowed PostgreSQL extensions include postgis, postgis_raster, vector (pgvector), pg_trgm, uuid-ossp, pgcrypto
+  // - pg_cron is NOT allowed in Amplify backends: use EventBridge + AWS Lambda instead
+  // - Keep total environment variable JSON size under 4 KB; store secrets in AWS Secrets Manager
+  "framework": "nextjs",
+  "build": {
+    "install": "npm ci --no-audit --no-fund",
+    "command": "npm run type-check && npm test && npm run build"
+  },
+  "backend": {
+    "database": {
+      // Basic plan max: 1 BCU, 1 day backup (no PITR). Upgrade to Pro (4 BCU, 7d PITR) before production.
+      "maxCapacity": 1,
+      "backupRetentionDays": 1
+    }
+  },
+  "environments": {
+    "preview": {
+      "backend": {
+        "database": {
+          "maxCapacity": 1,
+          "backupRetentionDays": 1
+        }
+      }
+    },
+    "production": {
+      "backend": {
+        "database": {
+          // Requires Pro plan (up to 4 BCU, 7d PITR) or Pro Plus (up to 16 BCU, 14d PITR)
+          "maxCapacity": 2,
+          "backupRetentionDays": 7
+        }
+      }
+    }
+  }
+}

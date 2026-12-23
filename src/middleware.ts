@@ -29,7 +29,7 @@ export async function middleware(request: NextRequest) {
   }
 
   const publicRead = path.startsWith("/api/knowledge-hub/") ||
-    ["/api/weather", "/api/agricultural-knowledge", "/api/ai-assistant/providers"].includes(path)
+    ["/api/weather", "/api/agricultural-knowledge", "/api/ai-assistant/providers", "/api/aws/health"].includes(path)
   if (path === "/api/auth/signup" || (publicRead && readOnly)) return NextResponse.next()
 
   return updateSession(request, true)

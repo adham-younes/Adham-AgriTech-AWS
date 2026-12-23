@@ -1,57 +1,86 @@
-# Adham AgriTech
+# Adham AgriTech — AWS-Native Agricultural Intelligence SaaS
 
-Recovery copy of the source uploaded to Vercel Production deployment
-dpl_24vWNh4PhtorAMUHowRgawxom1rz (created 26 November 2026).
+Agentic AI Agricultural Intelligence SaaS platform for farms, agricultural organizations, agronomists, and consultants across **Egypt** (initial market), **GCC**, and **North Africa**.
 
-This copy was recovered from the deployment's CLI-uploaded source tree, not from
-the old GitHub repository. Vercel reported the deployment source as cli; it did
-not include a Git commit SHA or branch reference. The source root contained 510
-files and approximately 156 MB.
+- **Languages:** Arabic (RTL, default) & English (LTR)
+- **Domain:** `https://adham-agritech.com`
+- **Target AWS Account:** `959442875784` | **Region:** `eu-north-1` (Europe / Stockholm)
+- **Current State:** Migrating from recovered Vercel/Supabase deployment (`dpl_24vWNh4PhtorAMUHowRgawxom1rz`) to **AWS Amplify Gen 3 (Next.js 15 SSR + PostgreSQL 17 with PostGIS & pgvector)**, **private Amazon S3**, **Amazon Bedrock (gated)**, **EventBridge/SQS/Lambda**, **Secrets Manager/SSM**, and **CloudWatch**.
 
-## Local setup
+See [AWS_MIGRATION_STATUS.md](AWS_MIGRATION_STATUS.md) for live phase progress and remaining blockers.
 
-Requirements: Node.js compatible with the lockfile and npm.
+---
 
-    npm ci
-    cp .env.example .env.local
-    # Fill required credentials from the relevant providers.
-    npm run dev
+## Architecture Documentation
 
-The app's development command uses port 3003. Production build:
+| Document | Contents |
+|---|---|
+| [AWS_MIGRATION_AUDIT.md](AWS_MIGRATION_AUDIT.md) | Phase 0 repository, Supabase dependency, security & risk audit |
+| [AWS_ARCHITECTURE.md](AWS_ARCHITECTURE.md) | Verified AWS Amplify Gen 3 architecture & RDS fallback comparison |
+| [AWS_SERVICE_MAPPING.md](AWS_SERVICE_MAPPING.md) | Complete Supabase → AWS service mapping |
+| [AWS_ENVIRONMENT_SETUP.md](AWS_ENVIRONMENT_SETUP.md) | Environment templates, variable status & Amplify 4 KB secret guide |
+| [AWS_DATABASE_MIGRATION.md](AWS_DATABASE_MIGRATION.md) | PostgreSQL 17 + PostGIS + pgvector schema, RLS & cutover plan |
+| [AWS_SECURITY.md](AWS_SECURITY.md) | Least-privilege IAM templates, tenant isolation & secret hygiene |
+| [AWS_COST_MODEL.md](AWS_COST_MODEL.md) | Monthly cost estimates & approval checklist |
+| [AWS_DEPLOYMENT.md](AWS_DEPLOYMENT.md) | CI/CD, preview deploy, health check & rollback runbook |
+| [AWS_TEST_REPORT.md](AWS_TEST_REPORT.md) | Exact verification outputs (`type-check`, `test`, `build`, audit) |
 
-    npm run build
+---
 
-## Integrations
+## Local Development
 
-The project uses Supabase, maps/imagery providers (Mapbox, Geoapify, ArcGIS),
-Copernicus Data Space/Sentinel, weather services, EOSDA, Groq and Google AI/Vertex
-AI. See .env.example for variable names and database/environment/ for credential
-recovery status.
+Requirements: Node.js 22+, npm, and Docker (for local PostGIS + pgvector database).
 
-Credentials are intentionally not included in this repository. The Vercel CLI
-initially replaced 42 secret values with [SENSITIVE]. The ArcGIS and Geoapify map
-keys were recovered from Vercel, and the public Supabase URL and anon key were
-recovered through the connected Supabase project. These values are stored only
-in a local environment file outside this repository. After those recoveries,
-39 sensitive placeholders remain in that local Vercel-pulled file; the exact
-variable names are listed in database/environment/recovery-status.json.
-The Mapbox browser/server tokens, Supabase service-role key, Groq, Copernicus,
-Google AI/Vertex, EOSDA and internal job secrets still require secure retrieval
-or rotation. Mapbox-backed views and server integrations cannot be considered
-fully restored until their missing credentials are supplied.
+```bash
+npm ci --no-audit --no-fund
+cp .env.local.example .env.local
+# Fill only verified local or sandbox values — never commit .env.local.
+npm run dev   # http://localhost:3003
+```
 
-## Database materials
+### Local PostgreSQL 17 + PostGIS + pgvector
 
-See database/README.md. This repository contains database schema metadata and
-generated types, not production user rows or private storage objects. The original
-Supabase project remains unchanged.
+```bash
+LOCAL_DB_PASSWORD="<strong-local-password>" docker compose up -d db
+docker compose exec db pg_isready -U adham_local -d adham_agritech
+```
 
-## Safety and deployment
+Migrations in `migrations/0001–0004.sql` apply automatically on first startup. To re-run manually against a target DB:
 
-- .env* files (except .env.example) are ignored by Git.
-- Do not commit service-role keys, provider secrets, OAuth credentials, database
-  passwords, storage exports or private user data.
-- This repository is a source recovery handoff for future AWS work. No AWS
-  resources were provisioned and no Vercel Production deployment was changed.
-- Review environment variables, database policies, Edge Function authentication,
-  deployment commands and AWS replacements before any deployment.
+```bash
+DATABASE_URL="postgresql://..." ./scripts/run-migrations-local.sh
+```
+
+---
+
+## AWS Authentication (Local)
+
+Use IAM Identity Center (never root credentials or permanent IAM access keys):
+
+```bash
+aws configure sso --profile adham-project   # Account 959442875784, eu-north-1
+aws sso login --profile adham-project
+aws sts get-caller-identity --profile adham-project
+```
+
+Hosted AWS runtimes use IAM execution roles via the AWS SDK v3 default credential chain.
+
+---
+
+## Testing & Verification
+
+```bash
+npm run type-check                        # TypeScript strict check
+npm test                                  # Domain + AWS adapter security tests
+node scripts/audit-supabase-refs.mjs      # Classify remaining Supabase refs
+npm run build                             # Next.js 15 production build
+```
+
+---
+
+## Key Safety Rules
+
+- `.env*` files (except `*.example`) are ignored by Git. Never commit secrets, tokens, or private user data.
+- Protected bucket `adham-agritech-2027-data-lake-959442875784` is blocked from application writes in `src/lib/aws/s3.ts`.
+- `BEDROCK_ENABLED` defaults to `false` until model access, EU inference profiles, and pricing are approved.
+- Production DNS (`adham-agritech.com`) and the original Supabase project (`database/README.md`) remain untouched until explicit cutover approval.

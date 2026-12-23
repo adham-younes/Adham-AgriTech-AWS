@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Type-check, Test, Audit & Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Type-check
+        run: npm run type-check
+
+      - name: Run unit & AWS adapter verification tests
+        run: npm test
+
+      - name: Audit Supabase references
+        run: node scripts/audit-supabase-refs.mjs --summary
+
+      - name: Production build (Next.js)
+        env:
+          APP_ENV: preview
+          AWS_REGION: eu-north-1
+          AWS_ACCOUNT_ID: "959442875784"
+          BEDROCK_ENABLED: "false"
+        run: npm run build
+        # Note: Amplify Hosting deployments should use GitHub OIDC federation
+        # (aws-actions/configure-aws-credentials with role-to-assume) — never static keys.
